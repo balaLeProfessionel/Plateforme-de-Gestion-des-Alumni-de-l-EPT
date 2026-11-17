@@ -1,0 +1,138 @@
+// Briques de style partagées par les sections de la page d'accueil.
+// Des mixins seulement : chaque feuille n'embarque que ce qu'elle utilise (budget de 6 kB par composant).
+//   @use '../vitrine' as *;
+@use 'responsive' as *;
+
+@mixin conteneur {
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @include a-partir-de(tablette) { padding-inline: 2rem; }
+}
+
+@mixin rythme-section {
+  padding-block: 5rem;
+
+  @include a-partir-de(bureau) { padding-block: 8rem; }
+}
+
+@mixin titre-section {
+  margin: 0;
+  color: var(--ept-primary-dark);
+  font-family: var(--ept-font-vitrine);
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@mixin chapo {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--ept-text-secondary);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@mixin focus($couleur: var(--ept-focus-clair)) {
+  &:focus-visible {
+    outline: 3px solid $couleur;
+    outline-offset: 3px;
+  }
+}
+
+@mixin bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.125rem;
+  padding: 0 1.75rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: 600 1rem var(--ept-font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+
+  &:hover { transform: translateY(-2px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover { transform: none; }
+  }
+}
+
+@mixin bouton-bleu {
+  @include bouton;
+  @include focus;
+  background: var(--ept-primary);
+  color: var(--ept-text-on-dark);
+
+  &:hover { background: var(--ept-primary-dark); }
+}
+
+@mixin bouton-ciel {
+  @include bouton;
+  @include focus(var(--ept-sky));
+  background: var(--ept-sky);
+  color: var(--ept-primary-dark);
+
+  &:hover { background: var(--ept-surface); }
+}
+
+@mixin bouton-contour {
+  @include bouton;
+  @include focus;
+  border-color: var(--ept-primary);
+  color: var(--ept-primary);
+
+  &:hover { background: var(--ept-primary); color: var(--ept-text-on-dark); }
+}
+
+@mixin bouton-trait-clair {
+  @include bouton;
+  @include focus(var(--ept-sky));
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--ept-text-on-dark);
+
+  &:hover { background: var(--ept-surface); color: var(--ept-primary-dark); }
+}
+
+@mixin lien {
+  @include focus;
+  color: var(--ept-primary);
+  font-weight: 600;
+  text-underline-offset: 5px;
+
+  &:hover { color: var(--ept-primary-dark); }
+}
+
+// Les deux boucles du logo EPT, en forme de photo.
+@mixin arche {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px 999px 1.75rem 1.75rem;
+}
+
+// Cadre d'une photo `ngSrc` en mode `fill` : le parent doit être positionné.
+@mixin cadre-photo {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+
+  img { object-fit: cover; }
+}
+
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

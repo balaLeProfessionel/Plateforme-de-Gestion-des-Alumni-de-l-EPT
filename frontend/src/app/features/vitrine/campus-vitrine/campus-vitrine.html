@@ -1,0 +1,29 @@
+<section id="ecole" class="campus" aria-labelledby="titre-campus">
+  <div class="texte">
+    <h2 id="titre-campus">Le campus reste le vôtre.</h2>
+    <p class="chapo">
+      Retrouvailles de promotion, conférences, remises de diplômes&nbsp;: les diplômés reviennent à Thiès.
+      La plateforme annonce chaque rendez-vous.
+    </p>
+    <dl class="reperes">
+      @for (repere of reperes; track repere.titre) {
+        <div>
+          <dt>{{ repere.titre }}</dt>
+          <dd>{{ repere.texte }}</dd>
+        </div>
+      }
+    </dl>
+    <a class="lien" routerLink="/" fragment="actualites">Voir les prochains événements</a>
+  </div>
+
+  <div class="collage">
+    <figure class="grande">
+      <img [ngSrc]="photos.grande.src" [alt]="photos.grande.alt" fill sizes="(min-width: 861px) 40vw, 90vw" />
+      <figcaption class="lieu"><i class="pi pi-map-marker" aria-hidden="true"></i>Thiès, Sénégal</figcaption>
+    </figure>
+    <figure class="ronde">
+      <img [ngSrc]="photos.ronde.src" [alt]="photos.ronde.alt" fill sizes="(min-width: 861px) 18vw, 40vw"
+        [style.object-position]="photos.ronde.cadrage" />
+    </figure>
+  </div>
+</section>

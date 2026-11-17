@@ -1,13 +1,16 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 
+import { EvenementPublic, TemoignagePublic } from '../../../core/services/models/vitrine.model';
+import { PHOTOS_PROMOTIONS } from '../contenu-vitrine';
 import { PageVitrine } from './page-vitrine';
 
 describe('PageVitrine', () => {
   let fixture: ComponentFixture<PageVitrine>;
   let page: HTMLElement;
+  let http: HttpTestingController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -18,122 +21,49 @@ describe('PageVitrine', () => {
     fixture = TestBed.createComponent(PageVitrine);
     await fixture.whenStable();
     page = fixture.nativeElement as HTMLElement;
+    http = TestBed.inject(HttpTestingController);
   });
+
+  async function repondre(evenements: EvenementPublic[], temoignages: TemoignagePublic[]): Promise<void> {
+    http.expectOne('/api/public/evenements').flush(evenements);
+    http.expectOne('/api/public/temoignages').flush(temoignages);
+    await fixture.whenStable();
+  }
 
   it('a un seul titre de premier niveau', () => {
     const titres = page.querySelectorAll('h1');
     expect(titres.length).toBe(1);
-    expect(titres[0].textContent).toContain('Le réseau des diplômés de l’EPT');
-  });
-
-  it('mène à la connexion et à l inscription', () => {
-    const cibles = Array.from(page.querySelectorAll('a')).map((lien) => lien.getAttribute('href'));
-    expect(cibles).toContain('/connexion');
-    expect(cibles).toContain('/inscription');
-  });
-
-  it('organise l en-tete en deux barres', () => {
-    const barreEcole = page.querySelector<HTMLElement>('.barre-ecole');
-    expect(barreEcole?.querySelectorAll('app-liens-ecole a').length).toBe(4);
-    expect(barreEcole?.querySelector('a[href="/annuaire-diplomes"]')?.textContent).toContain('Annuaire des diplômés');
-    expect(barreEcole?.querySelector('form[role="search"] label')?.textContent).toContain('Rechercher sur le site');
-    expect(barreEcole?.querySelector('a[href="/connexion"]')?.textContent).toContain('Se connecter');
-
-    const barrePrincipale = page.querySelector<HTMLElement>('.barre-principale');
-    const boutons = Array.from(barrePrincipale?.querySelectorAll('.declencheur') ?? []);
-    expect(boutons.map((bouton) => bouton.textContent?.trim())).toEqual(['Communauté', 'Actualité', 'Carrière', 'Offres d’emploi', 'Partenariats']);
-    expect(barrePrincipale?.querySelector('.bouton-rejoindre')?.textContent).toContain('Nous rejoindre');
-    expect(barrePrincipale?.querySelector('.bouton-rejoindre')?.getAttribute('href')).toBe('/inscription');
-  });
-
-  it('ouvre et referme le menu des rubriques', async () => {
-    const bouton = page.querySelector<HTMLButtonElement>('.bouton-menu');
-    const rubriques = page.querySelector<HTMLElement>('.rubriques');
-    expect(bouton?.getAttribute('aria-expanded')).toBe('false');
-    expect(bouton?.getAttribute('aria-controls')).toBe(rubriques?.id);
-    expect(bouton?.getAttribute('aria-label')).toBe('Menu des rubriques');
-
-    bouton?.click();
-    await fixture.whenStable();
-    expect(bouton?.getAttribute('aria-expanded')).toBe('true');
-    expect(rubriques?.classList.contains('ouvert')).toBe(true);
-
-    bouton?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    await fixture.whenStable();
-    expect(bouton?.getAttribute('aria-expanded')).toBe('false');
-    expect(rubriques?.classList.contains('ouvert')).toBe(false);
-  });
-
-  it('ouvre une seule liste deroulante a la fois et la referme avec Echap', async () => {
-    const boutons = Array.from(page.querySelectorAll<HTMLButtonElement>('.declencheur'));
-    const panneau = (bouton: HTMLButtonElement) => page.querySelector<HTMLElement>(`#${bouton.getAttribute('aria-controls')}`);
-    expect(boutons.every((bouton) => bouton.getAttribute('aria-expanded') === 'false')).toBe(true);
-
-    boutons[0].click();
-    await fixture.whenStable();
-    expect(boutons[0].getAttribute('aria-expanded')).toBe('true');
-    expect(panneau(boutons[0])?.hidden).toBe(false);
-
-    boutons[3].click();
-    await fixture.whenStable();
-    expect(panneau(boutons[0])?.hidden).toBe(true);
-    expect(panneau(boutons[3])?.hidden).toBe(false);
-
-    boutons[3].focus();
-    boutons[3].dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    await fixture.whenStable();
-    expect(panneau(boutons[3])?.hidden).toBe(true);
-    expect(document.activeElement === boutons[3] || !document.contains(boutons[3])).toBe(true);
-  });
-
-  it('referme la liste au clic en dehors', async () => {
-    const bouton = page.querySelector<HTMLButtonElement>('.declencheur');
-    bouton?.click();
-    await fixture.whenStable();
-    expect(bouton?.getAttribute('aria-expanded')).toBe('true');
-
-    document.body.click();
-    await fixture.whenStable();
-    expect(bouton?.getAttribute('aria-expanded')).toBe('false');
-  });
-
-  it('annonce ce qui n est pas encore disponible et ce qui demande une connexion', () => {
-    const offres = page.querySelector('#menu-offres');
-    expect(offres?.querySelector('a[href="/offres-emploi"]')?.textContent).toContain('À venir');
-    expect(page.querySelector('#menu-actualite a[href="/evenements"]')?.textContent).toContain('Après connexion');
-    expect(page.querySelector('#menu-carriere a[href="/stages"]')?.textContent).toContain('À venir');
-    expect(page.querySelector('#menu-carriere a[href="/insertion"]')?.textContent).toContain('À venir');
-    expect(page.querySelector('#menu-communaute a[href="/mentorat"]')?.textContent).toContain('Après connexion');
-    expect(page.querySelector('#menu-communaute a[href="/annuaire-diplomes"]')).not.toBeNull();
-    expect(page.querySelector('#menu-actualite a[href="/#actualites"]')?.textContent).toContain('Prochains événements');
-    expect(page.querySelector('#menu-partenariats a[href="/conventions"]')?.textContent).toContain('À venir');
-    expect(page.querySelector('#menu-partenariats a[href="/inscription"]')?.textContent).toContain('Créer un compte organisme');
+    expect(titres[0].textContent).toContain('Les diplômés de Polytechnique Thiès se retrouvent ici.');
   });
 
   it('suit l ordre voulu de la page', async () => {
-    const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/public/evenements').flush([
-      { titre: 'Forum', lieu: 'Campus', dateDebut: '2030-01-15T09:00:00Z', urlImage: null }
-    ]);
-    http.expectOne('/api/public/temoignages').flush([
-      { nom: 'Awa Sow', promotion: 'D2018', fonction: 'Ingénieure', organisation: 'Kër Data', pays: 'Sénégal', texte: 'Un propos.', urlPhoto: null }
-    ]);
-    await fixture.whenStable();
+    await repondre(
+      [{ titre: 'Forum', lieu: 'Campus', dateDebut: '2030-01-15T09:00:00Z', urlImage: null }],
+      [{ nom: 'Awa Sow', promotion: 'D2018', fonction: 'Ingénieure', organisation: 'Kër Data', pays: 'Sénégal', texte: 'Un propos.', urlPhoto: null }]
+    );
 
     const titres = Array.from(page.querySelectorAll('h1, main h2')).map((titre) => titre.textContent?.trim());
     expect(titres).toEqual([
-      'Le réseau des diplômés de l’EPT', 'Sur la plateforme', 'Actualités', 'L’EPT en chiffres', 'Témoignages', 'Rejoindre le réseau'
+      'Les diplômés de Polytechnique Thiès se retrouvent ici.',
+      'Le campus reste le vôtre.',
+      'Un seul endroit pour le réseau de l’école.',
+      'Par où commencer ?',
+      'Plus de cinquante ans de promotions.',
+      'Prochains rendez-vous.',
+      'Témoignages',
+      'Rejoignez l’annuaire de votre école.'
     ]);
     expect(page.querySelector('#actualites li')?.textContent).toContain('Forum');
-    const temoignage = page.querySelector('#temoignages figure');
-    expect(temoignage?.querySelector('blockquote')?.textContent).toContain('Un propos.');
-    expect(temoignage?.querySelector('figcaption')?.textContent).toContain('Awa Sow');
-    expect(temoignage?.querySelector('figcaption')?.textContent).toContain('(D2018)');
-    expect(page.querySelector('.note-verification')?.textContent).toContain('@ept.edu.sn');
+    expect(page.querySelector('#temoignages figcaption')?.textContent).toContain('Awa Sow (D2018)');
+  });
+
+  it('garde les ancres des autres pages et de la recherche sur le site', () => {
+    for (const ancre of ['ecole', 'plateforme', 'profils', 'promotions', 'actualites', 'rejoindre']) {
+      expect(page.querySelector(`#${ancre}`), ancre).not.toBeNull();
+    }
   });
 
   it('ne garde pas de section vide ni en erreur', async () => {
-    const http = TestBed.inject(HttpTestingController);
     http.expectOne('/api/public/evenements').flush([]);
     http.expectOne('/api/public/temoignages').flush({}, { status: 500, statusText: 'Erreur' });
     await fixture.whenStable();
@@ -142,23 +72,141 @@ describe('PageVitrine', () => {
     expect(page.querySelector('#temoignages')).toBeNull();
   });
 
-  it('donne une icone et un lien utile a chaque fonctionnalite', () => {
-    const blocs = Array.from(page.querySelectorAll('#plateforme .fonction'));
-    expect(blocs.every((bloc) => bloc.querySelector('i.pi') && bloc.querySelector('h3'))).toBe(true);
-    expect(blocs.map((bloc) => bloc.querySelector('a')?.getAttribute('href'))).toEqual([
-      '/annuaire-diplomes', '/mentorat', '/#actualites', '/inscription'
-    ]);
-    expect(blocs[1].querySelector('a')?.textContent).toContain('Se connecter');
+  describe('en-tête', () => {
+    it('mène aux rubriques, à la recherche, à la connexion et à l inscription', () => {
+      const liens = Array.from(page.querySelectorAll<HTMLAnchorElement>('.rubriques a'));
+      expect(liens.map((lien) => lien.getAttribute('href'))).toEqual([
+        '/annuaire-diplomes', '/mentorat', '/#actualites', '/stages', '/#ecole', '/connexion', '/inscription'
+      ]);
+      const barre = page.querySelector<HTMLElement>('.barre');
+      expect(barre?.querySelector('a[href="/recherche"]')?.getAttribute('aria-label')).toBe('Rechercher sur le site');
+      expect(barre?.querySelector('.bouton-connexion')?.getAttribute('href')).toBe('/connexion');
+      expect(barre?.querySelector('.bouton-inscription')?.getAttribute('href')).toBe('/inscription');
+    });
+
+    it('annonce ce qui demande une connexion et ce qui n est pas encore disponible', () => {
+      expect(page.querySelector('.rubriques a[href="/mentorat"]')?.textContent).toContain('(après connexion)');
+      expect(page.querySelector('.rubriques a[href="/stages"]')?.textContent).toContain('(à venir)');
+    });
+
+    it('ouvre le menu, le referme avec Echap et rend le focus au bouton', async () => {
+      const bouton = page.querySelector<HTMLButtonElement>('.bouton-menu');
+      const rubriques = page.querySelector<HTMLElement>('.rubriques');
+      expect(bouton?.getAttribute('aria-expanded')).toBe('false');
+      expect(bouton?.getAttribute('aria-controls')).toBe(rubriques?.id);
+
+      bouton?.click();
+      await fixture.whenStable();
+      expect(bouton?.getAttribute('aria-expanded')).toBe('true');
+      expect(rubriques?.classList.contains('ouvert')).toBe(true);
+
+      bouton?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await fixture.whenStable();
+      expect(bouton?.getAttribute('aria-expanded')).toBe('false');
+      expect(rubriques?.classList.contains('ouvert')).toBe(false);
+      expect(document.activeElement === bouton || !document.contains(bouton)).toBe(true);
+    });
+
+    it('referme le menu au clic en dehors', async () => {
+      const bouton = page.querySelector<HTMLButtonElement>('.bouton-menu');
+      bouton?.click();
+      await fixture.whenStable();
+
+      document.body.click();
+      await fixture.whenStable();
+      expect(bouton?.getAttribute('aria-expanded')).toBe('false');
+    });
   });
 
-  it('garde le libelle de la banniere', () => {
-    expect(page.querySelector('.banniere a[href="/inscription"]')?.textContent).toContain('Rejoindre le réseau');
+  describe('bannière', () => {
+    let navigate: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    });
+
+    async function chercher(texte: string): Promise<void> {
+      const champ = page.querySelector<HTMLInputElement>('#recherche-diplome');
+      if (!champ) throw new Error('Champ de recherche absent');
+      champ.value = texte;
+      champ.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+      page.querySelector('.banniere form')?.dispatchEvent(new Event('submit', { cancelable: true }));
+    }
+
+    it('nomme le champ de recherche', () => {
+      expect(page.querySelector('label[for="recherche-diplome"]')?.textContent).toContain('Rechercher un diplômé');
+    });
+
+    it('cherche un diplômé dans l annuaire public', async () => {
+      await chercher('  Diallo ');
+      expect(navigate).toHaveBeenCalledWith(['/annuaire-diplomes'], { queryParams: { recherche: 'Diallo' } });
+    });
+
+    it('ouvre l annuaire sans critère sous trois lettres', async () => {
+      await chercher('Di');
+      expect(navigate).toHaveBeenCalledWith(['/annuaire-diplomes'], { queryParams: {} });
+    });
+
+    it('marque le nombre de diplômés comme provisoire', () => {
+      expect(page.querySelector('.pastille small')?.textContent).toContain('chiffre provisoire');
+    });
   });
 
-  it('presente les chiffres cles, les fonctionnalites et les etapes', () => {
-    expect(page.querySelectorAll('.chiffres li').length).toBe(4);
-    expect(page.querySelectorAll('#plateforme .fonction').length).toBe(4);
-    expect(page.querySelectorAll('.etapes li').length).toBe(3);
+  describe('volets de la plateforme', () => {
+    const boutons = () => Array.from(page.querySelectorAll<HTMLButtonElement>('#plateforme h3 button'));
+
+    it('ouvre un seul volet à la fois', async () => {
+      expect(boutons().map((bouton) => bouton.getAttribute('aria-expanded'))).toEqual(['true', 'false', 'false', 'false']);
+
+      boutons()[2].click();
+      await fixture.whenStable();
+      expect(boutons().map((bouton) => bouton.getAttribute('aria-expanded'))).toEqual(['false', 'false', 'true', 'false']);
+      expect(page.querySelector(`#${boutons()[2].getAttribute('aria-controls')}`)?.hasAttribute('inert')).toBe(false);
+      expect(page.querySelector(`#${boutons()[0].getAttribute('aria-controls')}`)?.hasAttribute('inert')).toBe(true);
+    });
+
+    it('ouvre un volet quand le clavier y arrive', async () => {
+      boutons()[1].dispatchEvent(new FocusEvent('focus'));
+      await fixture.whenStable();
+      expect(boutons()[1].getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('mène chaque volet à sa page et signale ce qui n est pas disponible', () => {
+      const liens = Array.from(page.querySelectorAll<HTMLAnchorElement>('#plateforme .detail a'));
+      expect(liens.map((lien) => lien.getAttribute('href'))).toEqual(['/annuaire-diplomes', '/mentorat', '/#actualites', '/stages']);
+      expect(liens[1].textContent).toContain('(après connexion)');
+      expect(page.querySelectorAll('#plateforme .bientot').length).toBe(1);
+    });
+  });
+
+  it('propose une entrée par profil', () => {
+    const liens = Array.from(page.querySelectorAll<HTMLAnchorElement>('#profils a'));
+    expect(liens.map((lien) => lien.getAttribute('href'))).toEqual(['/inscription', '/connexion', '/inscription']);
+  });
+
+  describe('promotions', () => {
+    it('affiche une photo par promotion et fait défiler la pellicule avec les flèches', () => {
+      const pellicule = page.querySelector<HTMLElement>('#pellicule-promotions');
+      expect(pellicule?.querySelectorAll('li').length).toBe(PHOTOS_PROMOTIONS.length);
+      if (!pellicule) return;
+
+      const scrollBy = vi.fn();
+      pellicule.scrollBy = scrollBy;
+      page.querySelector<HTMLButtonElement>('[aria-label="Photos suivantes"]')?.click();
+      page.querySelector<HTMLButtonElement>('[aria-label="Photos précédentes"]')?.click();
+      expect(scrollBy.mock.calls.map(([options]) => (options as ScrollToOptions).left)).toEqual([440, -440]);
+    });
+
+    it('écrit l année de création sans séparateur et signale les chiffres provisoires', () => {
+      const valeurs = Array.from(page.querySelectorAll('.chiffres dd')).map((dd) => dd.textContent?.trim());
+      expect(valeurs).toContain('1973');
+      expect(page.querySelector('.chiffres .note')?.textContent).toContain('provisoires');
+    });
+  });
+
+  it('rappelle la règle de vérification des comptes', () => {
+    expect(page.querySelector('#rejoindre .note-verification')?.textContent).toContain('@ept.edu.sn');
   });
 
   it('signale le lien externe qui s ouvre dans un nouvel onglet', () => {
@@ -167,17 +215,21 @@ describe('PageVitrine', () => {
     expect(externe?.textContent).toContain('(nouvel onglet)');
   });
 
-  it('nomme chaque icone de l ecole, dans l en-tete et le pied de page', () => {
-    for (const zone of ['app-entete-vitrine', 'app-pied-vitrine']) {
-      const liens = Array.from(page.querySelectorAll<HTMLAnchorElement>(`${zone} app-liens-ecole a`));
-      expect(liens.map((lien) => lien.getAttribute('aria-label'))).toEqual([
-        'LinkedIn de l’EPT (nouvel onglet)',
-        'Facebook de l’EPT (nouvel onglet)',
-        'YouTube de l’EPT (nouvel onglet)',
-        'Écrire à l’EPT (contact@ept.sn)'
-      ]);
-      expect(liens[3].getAttribute('href')).toBe('mailto:contact@ept.sn');
-      expect(liens[3].hasAttribute('target')).toBe(false);
-    }
+  it('nomme chaque icône de l école dans le pied de page', () => {
+    const liens = Array.from(page.querySelectorAll<HTMLAnchorElement>('app-pied-vitrine app-liens-ecole a'));
+    expect(liens.map((lien) => lien.getAttribute('aria-label'))).toEqual([
+      'LinkedIn de l’EPT (nouvel onglet)',
+      'Facebook de l’EPT (nouvel onglet)',
+      'YouTube de l’EPT (nouvel onglet)',
+      'Écrire à l’EPT (contact@ept.sn)'
+    ]);
+    expect(liens[3].getAttribute('href')).toBe('mailto:contact@ept.sn');
+    expect(liens[3].hasAttribute('target')).toBe(false);
+  });
+
+  it('liste les rubriques à venir dans le pied de page', () => {
+    const bientot = Array.from(page.querySelectorAll<HTMLAnchorElement>('app-pied-vitrine nav[aria-label="Bientôt"] a'));
+    expect(bientot.map((lien) => lien.getAttribute('href'))).toEqual(['/stages', '/mobilites', '/conventions', '/partenariats', '/offres-emploi']);
+    expect(bientot.every((lien) => lien.textContent?.includes('(à venir)'))).toBe(true);
   });
 });

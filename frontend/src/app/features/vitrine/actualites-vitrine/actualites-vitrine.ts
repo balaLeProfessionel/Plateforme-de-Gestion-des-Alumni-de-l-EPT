@@ -5,12 +5,11 @@ import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 
 import { ContenuPublicService } from '../../../core/services/vitrine/contenu-public';
-import { VisuelEvenement } from '../../../shared/images/visuel-evenement';
 
-/** Pour l'instant, les actualités de l'école sont ses événements. */
+/** Pour l'instant, les actualités de l'école sont ses événements ; la date tient lieu de visuel. */
 @Component({
   selector: 'app-actualites-vitrine',
-  imports: [DatePipe, RouterLink, VisuelEvenement],
+  imports: [DatePipe, RouterLink],
   templateUrl: './actualites-vitrine.html',
   styleUrl: './actualites-vitrine.scss',
 })
