@@ -3,7 +3,7 @@ import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VOLETS_PLATEFORME } from '../contenu-vitrine';
 
-/** Les modules de la plateforme en volets photo : un seul est ouvert à la fois. */
+/** Les modules de la plateforme en volets photo : un seul est ouvert à la fois, au survol, au clic ou au focus. */
 @Component({
   selector: 'app-fonctionnalites-vitrine',
   imports: [NgOptimizedImage, RouterLink],

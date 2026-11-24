@@ -7,7 +7,7 @@
 
     <ul class="volets">
       @for (volet of volets; track volet.titre; let index = $index) {
-        <li class="volet" [class.ouvert]="index === actif()" (mouseenter)="ouvrir(index)">
+        <li class="volet" [class.ouvert]="index === actif()" (mouseenter)="ouvrir(index)" (focusin)="ouvrir(index)">
           <img [ngSrc]="volet.photo.src" alt="" fill sizes="(min-width: 861px) 55vw, 100vw"
             [style.object-position]="volet.photo.cadrage" />
           <span class="voile"></span>
@@ -15,9 +15,10 @@
           <div class="corps">
             <h3>
               <button type="button" [attr.aria-expanded]="index === actif()" [attr.aria-controls]="'volet-' + index"
-                (click)="ouvrir(index)" (focus)="ouvrir(index)">{{ volet.titre }}</button>
+                (click)="ouvrir(index)">{{ volet.titre }}</button>
             </h3>
-            <div class="detail" [id]="'volet-' + index" [attr.inert]="index === actif() ? null : ''">
+            <!-- Pas d'inert : le lien reste atteignable au clavier et focusin ouvre son volet. -->
+            <div class="detail" [id]="'volet-' + index">
               <div>
                 @if (volet.precision === 'À venir') { <span class="bientot">Bientôt disponible</span> }
                 <p>{{ volet.description }}</p>

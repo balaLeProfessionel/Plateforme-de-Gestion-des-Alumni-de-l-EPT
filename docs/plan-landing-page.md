@@ -68,10 +68,10 @@ Tous dans `frontend/src/app/features/vitrine/`. Un composant par section, sans `
 | Composant | État | Contenu et comportement |
 |---|---|---|
 | `entete-vitrine` | refonte | Barre flottante collante (logo, cinq liens, « Se connecter », « Créer mon compte »). Bouton « Menu » sous le palier bureau, avec `aria-expanded`, fermeture par Échap et au clic extérieur (logique existante à conserver). Lien d'évitement conservé. |
-| `banniere-vitrine` | refonte | `h1`, texte, recherche d'un diplômé, lien « Créer mon compte », trois arches, pastille de la devise (SVG), pastille des diplômés. |
+| `banniere-vitrine` | refonte | `h1`, texte, liens « Rechercher un diplômé » (annuaire) et « Créer mon compte », trois arches, pastille de la devise (SVG), pastille des diplômés. |
 | `bandeau-devise` | nouveau | Bandeau défilant « Sagesse, Devoir, Depuis 1973, École Polytechnique de Thiès », en CSS seul, `aria-hidden`. |
 | `campus-vitrine` | nouveau | Titre, texte, trois repères (promotion, filière, comptes vérifiés), collage de deux photos, étiquette « Thiès, Sénégal ». |
-| `fonctionnalites-vitrine` | refonte | Quatre volets photo. Signal `voletActif` ; un volet s'ouvre au survol, au focus et au clic. Chaque volet est un `<button>` avec `aria-expanded`. Sous le palier bureau, les volets s'empilent. |
+| `fonctionnalites-vitrine` | refonte | Quatre volets photo. Signal `voletActif` ; un volet s'ouvre au survol, au clic et dès que le focus entre dedans (`focusin`). Chaque volet est un `<button>` avec `aria-expanded` ; pas d'`inert`, pour que chaque lien reste atteignable au clavier. Sous le palier bureau, les volets s'empilent. |
 | `profils-vitrine` | nouveau | « Par où commencer ? » : trois liens (diplômé vers `/inscription`, étudiant vers `/connexion`, organisme vers `/inscription`). |
 | `promotions-vitrine` | nouveau | Pellicule horizontale (`role="region"`, focus clavier, deux boutons fléchés qui appellent `scrollBy`), puis les chiffres. |
 | `actualites-vitrine` | refonte | Trois cartes dont la date est le visuel. Données inchangées : `ContenuPublicService.prochainsEvenements()`. Section masquée s'il n'y a aucun événement, `aria-busy` pendant le chargement. `VisuelEvenement` n'est plus utilisé ici. |

@@ -2,9 +2,16 @@
 
 <header class="barre">
   <a class="marque" routerLink="/" aria-label="EPT Alumni, accueil">
-    <img src="/images/logo-ept.png" alt="" width="46" height="46" />
+    <img ngSrc="/images/logo-ept-104.png" alt="" width="46" height="46" />
     <span>EPT Alumni</span>
   </a>
+
+  <!-- Avant les liens dans le code : au clavier, Tab passe du bouton au menu ouvert. L ordre affiché vient du CSS. -->
+  <button class="bouton-menu" type="button" aria-controls="rubriques-entete"
+    [attr.aria-expanded]="menuMobileOuvert()" (click)="basculerMenuMobile()">
+    <i class="pi" [class.pi-bars]="!menuMobileOuvert()" [class.pi-times]="menuMobileOuvert()" aria-hidden="true"></i>
+    Menu
+  </button>
 
   <nav class="rubriques" id="rubriques-entete" aria-label="Navigation principale" [class.ouvert]="menuMobileOuvert()">
     <ul>
@@ -27,10 +34,5 @@
     </a>
     <a class="bouton-connexion" routerLink="/connexion">Se connecter</a>
     <a class="bouton-inscription" routerLink="/inscription">Créer mon compte</a>
-    <button class="bouton-menu" type="button" aria-controls="rubriques-entete"
-      [attr.aria-expanded]="menuMobileOuvert()" (click)="basculerMenuMobile()">
-      <i class="pi" [class.pi-bars]="!menuMobileOuvert()" [class.pi-times]="menuMobileOuvert()" aria-hidden="true"></i>
-      Menu
-    </button>
   </div>
 </header>

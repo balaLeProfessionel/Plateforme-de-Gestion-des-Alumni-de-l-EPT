@@ -6,14 +6,10 @@
       proposez du mentorat aux étudiants et suivez les événements du campus.
     </p>
 
-    <form class="recherche" role="search" novalidate (submit)="rechercher($event)">
-      <label class="sr-only" for="recherche-diplome">Rechercher un diplômé par son nom</label>
-      <input id="recherche-diplome" type="search" autocomplete="off" placeholder="Nom, 3 lettres minimum"
-        [formField]="formulaire.recherche" />
-      <button type="submit">Rechercher</button>
-    </form>
-
-    <p class="inscription">Pas encore de compte ? <a routerLink="/inscription">Créer mon compte</a></p>
+    <div class="actions">
+      <a class="principal" routerLink="/annuaire-diplomes">Rechercher un diplômé</a>
+      <a class="secondaire" routerLink="/inscription">Créer mon compte</a>
+    </div>
   </div>
 
   <div class="arches">

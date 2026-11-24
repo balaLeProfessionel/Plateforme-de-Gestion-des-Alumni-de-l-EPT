@@ -6,17 +6,20 @@
         <p class="chapo">Depuis 1973, chaque promotion laisse sa photo. Faites défiler pour remonter le temps.</p>
       </div>
       <div class="actions">
-        <button class="fleche" type="button" aria-label="Photos précédentes" aria-controls="pellicule-promotions" (click)="defiler(-1)">
+        <button class="fleche" type="button" aria-label="Photos précédentes" aria-controls="pellicule-promotions"
+          [attr.aria-disabled]="auDebut()" (click)="defiler(-1)">
           <i class="pi pi-arrow-left" aria-hidden="true"></i>
         </button>
-        <button class="fleche" type="button" aria-label="Photos suivantes" aria-controls="pellicule-promotions" (click)="defiler(1)">
+        <button class="fleche" type="button" aria-label="Photos suivantes" aria-controls="pellicule-promotions"
+          [attr.aria-disabled]="aLaFin()" (click)="defiler(1)">
           <i class="pi pi-arrow-right" aria-hidden="true"></i>
         </button>
         <a class="bouton" routerLink="/annuaire-diplomes">Retrouver ma promotion</a>
       </div>
     </div>
 
-    <ul #pellicule id="pellicule-promotions" class="pellicule" tabindex="0" aria-label="Photos des promotions, à faire défiler horizontalement">
+    <ul #pellicule id="pellicule-promotions" class="pellicule" tabindex="0" aria-label="Photos des promotions, à faire défiler horizontalement"
+      (scroll)="mesurer()">
       @for (photo of photos; track photo.src) {
         <li>
           <figure>

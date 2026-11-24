@@ -24,48 +24,29 @@
 h1 {
   margin: 0;
   color: var(--ept-primary-dark);
-  font: 800 clamp(2.375rem, 5.5vw, 5.375rem) / 0.95 var(--ept-font-vitrine);
+  // Plafond à 4.95rem : au-delà, « Les diplômés de » ne tient plus sur une ligne de la colonne.
+  font: 800 clamp(2.375rem, 5.5vw, 4.95rem) / 0.95 var(--ept-font-vitrine);
   letter-spacing: -0.025em;
   text-wrap: balance;
+  // Coupure des mots seulement là où « Polytechnique » ne tiendrait pas sur une ligne.
   hyphens: auto;
+
+  @include a-partir-de(tablette) { hyphens: manual; }
 }
 
 .chapo { @include chapo; font-size: 1.2rem; max-width: 48ch; }
 
-.recherche {
+.actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-width: 34rem;
-  padding: 0.4375rem;
-  border-radius: 1.625rem;
-  background: var(--ept-surface);
-  box-shadow: var(--ept-ombre-vitrine);
-
-  input {
-    flex: 1;
-    min-width: 0;
-    min-height: 3rem;
-    padding: 0 1.25rem;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ept-primary-dark);
-    font: 400 1rem var(--ept-font-body);
-
-    &::placeholder { color: var(--ept-text-secondary); }
-    &:focus-visible { outline: 3px solid var(--ept-focus-clair); outline-offset: 0; }
-  }
-
-  button { @include bouton-bleu; min-height: 3rem; }
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.inscription {
-  margin: 0;
-  color: var(--ept-text-secondary);
+.principal { @include bouton-bleu; }
+.secondaire { @include bouton-contour; }
 
-  a { @include lien; }
-}
+.principal,
+.secondaire { min-height: 3.25rem; padding-inline: 1.5rem; }
 
 // Trois photos en arches, posées sur un disque bleu pâle.
 .arches {
@@ -101,7 +82,7 @@ h1 {
 .devise {
   position: absolute;
   right: 0;
-  top: -4%;
+  top: -9%;
   z-index: 2;
   width: 6.5rem;
   height: 6.5rem;
@@ -153,7 +134,8 @@ h1 {
   .arche-2 { animation-delay: 0.12s; }
   .arche-3 { animation-delay: 0.24s; }
   .pastille { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards; }
-  .devise { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards, tourne 28s linear 1.3s infinite; }
+  // Un seul tour : un mouvement de plus de 5 s sans fin demanderait un bouton pause (WCAG 2.2.2).
+  .devise { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards, tourne 4.5s cubic-bezier(0.4, 0, 0.2, 1) 1.3s; }
 }
 
 @keyframes monte { from { transform: translateY(4.5rem); } }
@@ -161,8 +143,7 @@ h1 {
 @keyframes tourne { to { transform: rotate(360deg); } }
 
 @include a-partir-de(tablette) {
-  .recherche { flex-direction: row; border-radius: 999px; }
-  .devise { width: 8.625rem; height: 8.625rem; right: -2%; }
+  .devise { width: 7.25rem; height: 7.25rem; right: -2%; }
   .pastille { left: -1.75rem; }
 }
 
@@ -174,4 +155,8 @@ h1 {
   }
 
   .arches { gap: 1rem; }
+}
+
+@include a-partir-de(large) {
+  .devise { width: 8.625rem; height: 8.625rem; }
 }

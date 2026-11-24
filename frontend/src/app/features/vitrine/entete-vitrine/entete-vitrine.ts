@@ -1,4 +1,4 @@
-import { LowerCasePipe } from '@angular/common';
+import { LowerCasePipe, NgOptimizedImage } from '@angular/common';
 import { Component, ElementRef, inject, signal } from '@angular/core';
 import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
 import { LIENS_NAVIGATION } from '../contenu-vitrine';
@@ -6,7 +6,7 @@ import { LIENS_NAVIGATION } from '../contenu-vitrine';
 /** Barre flottante des pages publiques ; sous le palier large, les liens passent dans le menu. */
 @Component({
   selector: 'app-entete-vitrine',
-  imports: [LowerCasePipe, RouterLink, RouterLinkActive],
+  imports: [LowerCasePipe, NgOptimizedImage, RouterLink, RouterLinkActive],
   templateUrl: './entete-vitrine.html',
   styleUrl: './entete-vitrine.scss',
   host: {

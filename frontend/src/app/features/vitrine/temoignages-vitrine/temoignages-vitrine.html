@@ -9,7 +9,7 @@
             <figure class="diapositive" [class.active]="index === indexActif()">
               <div class="portrait">
                 @if (temoignage.urlPhoto; as url) {
-                  <img [src]="url" [alt]="'Portrait de ' + temoignage.nom" width="380" height="505" loading="lazy" />
+                  <img [ngSrc]="url" [alt]="'Portrait de ' + temoignage.nom" fill sizes="(min-width: 861px) 25vw, 90vw" />
                 } @else {
                   <app-avatar-membre [nom]="temoignage.nom" roleMembre="ALUMNI" [taille]="8" />
                 }

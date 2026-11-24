@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
@@ -8,7 +9,7 @@ import { AvatarMembre } from '../../../shared/images/avatar-membre';
 /** Carrousel des témoignages : le visiteur le fait défiler lui-même, sans défilement automatique. */
 @Component({
   selector: 'app-temoignages-vitrine',
-  imports: [AvatarMembre],
+  imports: [AvatarMembre, NgOptimizedImage],
   templateUrl: './temoignages-vitrine.html',
   styleUrl: './temoignages-vitrine.scss',
 })

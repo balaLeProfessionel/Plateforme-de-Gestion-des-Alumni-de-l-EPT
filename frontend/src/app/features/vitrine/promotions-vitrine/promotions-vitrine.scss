@@ -46,6 +46,15 @@ h2 { @include titre-section; color: var(--ept-text-on-dark); }
   transition: background 0.2s, color 0.2s;
 
   &:hover { background: var(--ept-surface); color: var(--ept-primary-dark); }
+
+  // aria-disabled plutôt que disabled : la flèche garde le focus clavier au bout de la pellicule.
+  &[aria-disabled='true'] {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.6);
+    cursor: default;
+
+    &:hover { background: transparent; color: rgba(255, 255, 255, 0.6); }
+  }
 }
 
 .bouton { @include bouton-ciel; }
@@ -57,7 +66,10 @@ h2 { @include titre-section; color: var(--ept-text-on-dark); }
   align-items: flex-end;
   gap: 1.25rem;
   margin: 3.5rem 0 0;
-  padding: 0.375rem max(1.25rem, calc((100% - 73.5rem) / 2)) 1.75rem;
+  --marge-pellicule: max(1.25rem, calc((100% - 73.5rem) / 2));
+  padding: 0.375rem var(--marge-pellicule) 1.75rem;
+  // La première photo s'aligne sur le texte, et non sur le bord de l'écran.
+  scroll-padding-inline: var(--marge-pellicule);
   overflow-x: auto;
   list-style: none;
   scroll-snap-type: x proximity;
@@ -121,5 +133,5 @@ figcaption { color: var(--ept-sky); font: 700 1.2rem var(--ept-font-vitrine); }
   .promotions { border-radius: 3rem 3rem 0 0; }
   .cadre { height: 25rem; }
   .arche { height: 28.75rem; }
-  .pellicule { padding-inline: max(2rem, calc((100% - 73.5rem) / 2)); }
+  .pellicule { --marge-pellicule: max(2rem, calc((100% - 73.5rem) / 2)); }
 }

@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter } from '@angular/router';
 
 import { EvenementPublic, TemoignagePublic } from '../../../core/services/models/vitrine.model';
 import { PHOTOS_PROMOTIONS } from '../contenu-vitrine';
@@ -107,6 +107,11 @@ describe('PageVitrine', () => {
       expect(document.activeElement === bouton || !document.contains(bouton)).toBe(true);
     });
 
+    it('place le bouton Menu juste avant les liens qu il ouvre, pour la tabulation', () => {
+      const bouton = page.querySelector('.bouton-menu');
+      expect(bouton?.nextElementSibling?.id).toBe('rubriques-entete');
+    });
+
     it('referme le menu au clic en dehors', async () => {
       const bouton = page.querySelector<HTMLButtonElement>('.bouton-menu');
       bouton?.click();
@@ -119,33 +124,13 @@ describe('PageVitrine', () => {
   });
 
   describe('bannière', () => {
-    let navigate: ReturnType<typeof vi.spyOn>;
-
-    beforeEach(() => {
-      navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    });
-
-    async function chercher(texte: string): Promise<void> {
-      const champ = page.querySelector<HTMLInputElement>('#recherche-diplome');
-      if (!champ) throw new Error('Champ de recherche absent');
-      champ.value = texte;
-      champ.dispatchEvent(new Event('input'));
-      await fixture.whenStable();
-      page.querySelector('.banniere form')?.dispatchEvent(new Event('submit', { cancelable: true }));
-    }
-
-    it('nomme le champ de recherche', () => {
-      expect(page.querySelector('label[for="recherche-diplome"]')?.textContent).toContain('Rechercher un diplômé');
-    });
-
-    it('cherche un diplômé dans l annuaire public', async () => {
-      await chercher('  Diallo ');
-      expect(navigate).toHaveBeenCalledWith(['/annuaire-diplomes'], { queryParams: { recherche: 'Diallo' } });
-    });
-
-    it('ouvre l annuaire sans critère sous trois lettres', async () => {
-      await chercher('Di');
-      expect(navigate).toHaveBeenCalledWith(['/annuaire-diplomes'], { queryParams: {} });
+    it('mène à l annuaire et à l inscription', () => {
+      const liens = Array.from(page.querySelectorAll<HTMLAnchorElement>('.banniere .actions a'));
+      expect(liens.map((lien) => [lien.textContent?.trim(), lien.getAttribute('href')])).toEqual([
+        ['Rechercher un diplômé', '/annuaire-diplomes'],
+        ['Créer mon compte', '/inscription']
+      ]);
+      expect(page.querySelector('.banniere form')).toBeNull();
     });
 
     it('marque le nombre de diplômés comme provisoire', () => {
@@ -162,12 +147,12 @@ describe('PageVitrine', () => {
       boutons()[2].click();
       await fixture.whenStable();
       expect(boutons().map((bouton) => bouton.getAttribute('aria-expanded'))).toEqual(['false', 'false', 'true', 'false']);
-      expect(page.querySelector(`#${boutons()[2].getAttribute('aria-controls')}`)?.hasAttribute('inert')).toBe(false);
-      expect(page.querySelector(`#${boutons()[0].getAttribute('aria-controls')}`)?.hasAttribute('inert')).toBe(true);
+      expect(page.querySelector('#plateforme li.ouvert h3')?.textContent).toContain('Événements');
     });
 
-    it('ouvre un volet quand le clavier y arrive', async () => {
-      boutons()[1].dispatchEvent(new FocusEvent('focus'));
+    it('laisse chaque lien atteignable au clavier et ouvre son volet quand il reçoit le focus', async () => {
+      expect(page.querySelectorAll('#plateforme [inert]').length).toBe(0);
+      page.querySelector<HTMLAnchorElement>('#plateforme .detail a[href="/mentorat"]')?.focus();
       await fixture.whenStable();
       expect(boutons()[1].getAttribute('aria-expanded')).toBe('true');
     });
@@ -186,15 +171,36 @@ describe('PageVitrine', () => {
   });
 
   describe('promotions', () => {
-    it('affiche une photo par promotion et fait défiler la pellicule avec les flèches', () => {
+    it('affiche une photo par promotion et fait défiler la pellicule avec les flèches, sauf aux bornes', async () => {
       const pellicule = page.querySelector<HTMLElement>('#pellicule-promotions');
       expect(pellicule?.querySelectorAll('li').length).toBe(PHOTOS_PROMOTIONS.length);
       if (!pellicule) return;
 
       const scrollBy = vi.fn();
       pellicule.scrollBy = scrollBy;
-      page.querySelector<HTMLButtonElement>('[aria-label="Photos suivantes"]')?.click();
-      page.querySelector<HTMLButtonElement>('[aria-label="Photos précédentes"]')?.click();
+      Object.defineProperty(pellicule, 'scrollWidth', { value: 3000 });
+      Object.defineProperty(pellicule, 'clientWidth', { value: 1000 });
+      const precedent = page.querySelector<HTMLButtonElement>('[aria-label="Photos précédentes"]');
+      const suivant = page.querySelector<HTMLButtonElement>('[aria-label="Photos suivantes"]');
+
+      const defilerA = async (position: number) => {
+        pellicule.scrollLeft = position;
+        pellicule.dispatchEvent(new Event('scroll'));
+        await fixture.whenStable();
+      };
+
+      await defilerA(0);
+      expect(precedent?.getAttribute('aria-disabled')).toBe('true');
+      precedent?.click();
+      suivant?.click();
+
+      await defilerA(1000);
+      expect(precedent?.getAttribute('aria-disabled')).toBe('false');
+      precedent?.click();
+
+      await defilerA(2000);
+      expect(suivant?.getAttribute('aria-disabled')).toBe('true');
+      suivant?.click();
       expect(scrollBy.mock.calls.map(([options]) => (options as ScrollToOptions).left)).toEqual([440, -440]);
     });
 
