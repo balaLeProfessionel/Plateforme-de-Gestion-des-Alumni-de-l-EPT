@@ -8,6 +8,8 @@
 .temoignages {
   @include conteneur;
   @include rythme-section;
+  // L'espace avant l'appel final est porté par celui-ci : il suit parfois directement le bloc sombre.
+  padding-bottom: 0;
 }
 
 .cadre {

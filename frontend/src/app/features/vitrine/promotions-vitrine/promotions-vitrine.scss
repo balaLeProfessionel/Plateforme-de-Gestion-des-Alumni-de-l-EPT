@@ -5,7 +5,9 @@
 
 .promotions {
   @include rythme-section;
-  border-radius: 2rem 2rem 0 0;
+  // Arrondi des quatre côtés : le bloc se termine proprement même sans actualités ;
+  // quand elles sont là, elles remontent sous cet arrondi (voir actualites-vitrine).
+  border-radius: 2rem;
   background: var(--ept-primary-dark);
   color: var(--ept-text-on-dark);
 }
@@ -130,7 +132,7 @@ figcaption { color: var(--ept-sky); font: 700 1.2rem var(--ept-font-vitrine); }
 }
 
 @include a-partir-de(bureau) {
-  .promotions { border-radius: 3rem 3rem 0 0; }
+  .promotions { border-radius: 3rem; }
   .cadre { height: 25rem; }
   .arche { height: 28.75rem; }
 }

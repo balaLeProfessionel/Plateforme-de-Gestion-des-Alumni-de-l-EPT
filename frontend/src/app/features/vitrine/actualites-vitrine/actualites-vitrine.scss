@@ -7,6 +7,9 @@
 .actualites {
   @include conteneur;
   max-width: none;
+  // Remonte sous l'arrondi bas des promotions : le fond foncé continue sans couture.
+  margin-top: -2rem;
+  padding-top: 2rem;
   padding-bottom: 5rem;
   border-radius: 0 0 2rem 2rem;
   background: var(--ept-primary-dark);
@@ -77,7 +80,7 @@ h3 {
 p { margin: 0; color: var(--ept-text-secondary); font-size: 0.95rem; }
 
 @include a-partir-de(bureau) {
-  .actualites { padding-bottom: 8rem; border-radius: 0 0 3rem 3rem; }
+  .actualites { margin-top: -3rem; padding-top: 3rem; padding-bottom: 8rem; border-radius: 0 0 3rem 3rem; }
   .fond { padding: 5.5rem 4.5rem; border-radius: 3rem; }
   .cartes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

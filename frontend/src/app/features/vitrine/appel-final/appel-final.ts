@@ -29,7 +29,9 @@ import { PHOTO_APPEL_FINAL } from '../contenu-vitrine';
     @use 'responsive' as *;
     @use '../vitrine' as *;
 
-    :host { @include conteneur; display: block; }
+    // Toujours un espace au-dessus : la carte ne colle ni au bloc sombre ni aux témoignages.
+    :host { @include conteneur; display: block; margin-top: 4rem; }
+    @include a-partir-de(bureau) { :host { margin-top: 6rem; } }
 
     section {
       position: relative;
