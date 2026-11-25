@@ -74,13 +74,65 @@ export const CHIFFRES_ACCUEIL: readonly ChiffreAccueil[] = [
   { valeur: ANNEE_CREATION, libelle: 'année de création de l’école', provisoire: false, annee: true }
 ];
 
-/** Liens de la barre de navigation publique. */
-export const LIENS_NAVIGATION: readonly LienVitrine[] = [
-  { libelle: 'Annuaire', lien: '/annuaire-diplomes' },
-  { libelle: 'Mentorat', lien: '/mentorat', precision: 'Après connexion' },
-  { libelle: 'Événements', lien: '/', fragment: 'actualites' },
-  { libelle: 'Stages et mobilités', lien: '/stages', precision: 'À venir' },
-  { libelle: 'L’école', lien: '/', fragment: 'ecole' }
+/** Rubriques de la barre de navigation publique, chacune avec sa liste déroulante. */
+export interface LienRubrique {
+  libelle: string;
+  lien: string;
+  fragment?: string;
+  /** Précision affichée sous le libellé, pour ne pas présenter comme disponible ce qui ne l'est pas. */
+  precision?: 'À venir' | 'Après connexion';
+}
+
+export interface MenuRubrique {
+  id: string;
+  libelle: string;
+  liens: readonly LienRubrique[];
+}
+
+export const MENUS_ENTETE: readonly MenuRubrique[] = [
+  {
+    id: 'communaute',
+    libelle: 'Communauté',
+    liens: [
+      { libelle: 'Annuaire des diplômés', lien: '/annuaire-diplomes' },
+      { libelle: 'Mentorat', lien: '/mentorat', precision: 'Après connexion' },
+      { libelle: 'Messagerie et espace communautaire', lien: '/messagerie', precision: 'À venir' }
+    ]
+  },
+  {
+    id: 'actualite',
+    libelle: 'Actualité',
+    liens: [
+      { libelle: 'Prochains événements', lien: '/', fragment: 'actualites' },
+      { libelle: 'Tous les événements', lien: '/evenements', precision: 'Après connexion' }
+    ]
+  },
+  {
+    id: 'carriere',
+    libelle: 'Carrière',
+    liens: [
+      { libelle: 'Stages', lien: '/stages', precision: 'Après connexion' },
+      { libelle: 'Mobilités', lien: '/mobilites', precision: 'Après connexion' },
+      { libelle: 'Insertion professionnelle', lien: '/insertion', precision: 'À venir' }
+    ]
+  },
+  {
+    id: 'offres',
+    libelle: 'Offres d’emploi',
+    liens: [
+      { libelle: 'Consulter les offres', lien: '/offres-emploi', precision: 'À venir' },
+      { libelle: 'Publier une offre', lien: '/publier-offre', precision: 'À venir' }
+    ]
+  },
+  {
+    id: 'partenariats',
+    libelle: 'Partenariats',
+    liens: [
+      { libelle: 'Partenariats de l’école', lien: '/partenariats', precision: 'À venir' },
+      { libelle: 'Conventions', lien: '/conventions', precision: 'À venir' },
+      { libelle: 'Créer un compte organisme', lien: '/inscription' }
+    ]
+  }
 ];
 
 // Photos provisoires (dossier `public/images/vitrine/`) : un fichier par emplacement, à remplacer

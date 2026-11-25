@@ -73,20 +73,18 @@ describe('PageVitrine', () => {
   });
 
   describe('en-tête', () => {
-    it('mène aux rubriques, à la recherche, à la connexion et à l inscription', () => {
-      const liens = Array.from(page.querySelectorAll<HTMLAnchorElement>('.rubriques a'));
-      expect(liens.map((lien) => lien.getAttribute('href'))).toEqual([
-        '/annuaire-diplomes', '/mentorat', '/#actualites', '/stages', '/#ecole', '/connexion', '/inscription'
-      ]);
-      const barre = page.querySelector<HTMLElement>('.barre');
-      expect(barre?.querySelector('a[href="/recherche"]')?.getAttribute('aria-label')).toBe('Rechercher sur le site');
-      expect(barre?.querySelector('.bouton-connexion')?.getAttribute('href')).toBe('/connexion');
-      expect(barre?.querySelector('.bouton-inscription')?.getAttribute('href')).toBe('/inscription');
-    });
+    it('organise l en-tete en deux barres', () => {
+      const barreEcole = page.querySelector<HTMLElement>('.barre-ecole');
+      expect(barreEcole?.querySelectorAll('app-liens-ecole a').length).toBe(4);
+      expect(barreEcole?.querySelector('a[href="/annuaire-diplomes"]')?.textContent).toContain('Annuaire des diplômés');
+      expect(barreEcole?.querySelector('form[role="search"] label')?.textContent).toContain('Rechercher sur le site');
+      expect(barreEcole?.querySelector('a[href="/connexion"]')?.textContent).toContain('Se connecter');
 
-    it('annonce ce qui demande une connexion et ce qui n est pas encore disponible', () => {
-      expect(page.querySelector('.rubriques a[href="/mentorat"]')?.textContent).toContain('(après connexion)');
-      expect(page.querySelector('.rubriques a[href="/stages"]')?.textContent).toContain('(à venir)');
+      const barrePrincipale = page.querySelector<HTMLElement>('.barre-principale');
+      const boutons = Array.from(barrePrincipale?.querySelectorAll('.declencheur') ?? []);
+      expect(boutons.map((bouton) => bouton.textContent?.trim())).toEqual(['Communauté', 'Actualité', 'Carrière', 'Offres d’emploi', 'Partenariats']);
+      expect(barrePrincipale?.querySelector('.bouton-rejoindre')?.textContent).toContain('Nous rejoindre');
+      expect(barrePrincipale?.querySelector('.bouton-rejoindre')?.getAttribute('href')).toBe('/inscription');
     });
 
     it('ouvre le menu, le referme avec Echap et rend le focus au bouton', async () => {
@@ -94,6 +92,7 @@ describe('PageVitrine', () => {
       const rubriques = page.querySelector<HTMLElement>('.rubriques');
       expect(bouton?.getAttribute('aria-expanded')).toBe('false');
       expect(bouton?.getAttribute('aria-controls')).toBe(rubriques?.id);
+      expect(bouton?.getAttribute('aria-label')).toBe('Menu des rubriques');
 
       bouton?.click();
       await fixture.whenStable();
@@ -107,19 +106,47 @@ describe('PageVitrine', () => {
       expect(document.activeElement === bouton || !document.contains(bouton)).toBe(true);
     });
 
-    it('place le bouton Menu juste avant les liens qu il ouvre, pour la tabulation', () => {
-      const bouton = page.querySelector('.bouton-menu');
-      expect(bouton?.nextElementSibling?.id).toBe('rubriques-entete');
+    it('ouvre une seule liste deroulante a la fois et la referme avec Echap', async () => {
+      const boutons = Array.from(page.querySelectorAll<HTMLButtonElement>('.declencheur'));
+      const panneau = (bouton: HTMLButtonElement) => page.querySelector<HTMLElement>(`#${bouton.getAttribute('aria-controls')}`);
+      expect(boutons.every((bouton) => bouton.getAttribute('aria-expanded') === 'false')).toBe(true);
+
+      boutons[0].click();
+      await fixture.whenStable();
+      expect(boutons[0].getAttribute('aria-expanded')).toBe('true');
+      expect(panneau(boutons[0])?.hidden).toBe(false);
+
+      boutons[3].click();
+      await fixture.whenStable();
+      expect(panneau(boutons[0])?.hidden).toBe(true);
+      expect(panneau(boutons[3])?.hidden).toBe(false);
+
+      boutons[3].focus();
+      boutons[3].dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await fixture.whenStable();
+      expect(panneau(boutons[3])?.hidden).toBe(true);
+      expect(document.activeElement === boutons[3] || !document.contains(boutons[3])).toBe(true);
     });
 
-    it('referme le menu au clic en dehors', async () => {
-      const bouton = page.querySelector<HTMLButtonElement>('.bouton-menu');
+    it('referme la liste au clic en dehors', async () => {
+      const bouton = page.querySelector<HTMLButtonElement>('.declencheur');
       bouton?.click();
       await fixture.whenStable();
+      expect(bouton?.getAttribute('aria-expanded')).toBe('true');
 
       document.body.click();
       await fixture.whenStable();
       expect(bouton?.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('annonce ce qui n est pas encore disponible et ce qui demande une connexion', () => {
+      expect(page.querySelector('#menu-offres a[href="/offres-emploi"]')?.textContent).toContain('À venir');
+      expect(page.querySelector('#menu-actualite a[href="/evenements"]')?.textContent).toContain('Après connexion');
+      expect(page.querySelector('#menu-carriere a[href="/stages"]')?.textContent).toContain('Après connexion');
+      expect(page.querySelector('#menu-carriere a[href="/insertion"]')?.textContent).toContain('À venir');
+      expect(page.querySelector('#menu-communaute a[href="/mentorat"]')?.textContent).toContain('Après connexion');
+      expect(page.querySelector('#menu-actualite a[href="/#actualites"]')?.textContent).toContain('Prochains événements');
+      expect(page.querySelector('#menu-partenariats a[href="/inscription"]')?.textContent).toContain('Créer un compte organisme');
     });
   });
 
