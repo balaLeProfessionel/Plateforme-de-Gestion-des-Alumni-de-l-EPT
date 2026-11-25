@@ -67,7 +67,9 @@
   background: var(--ept-surface);
   box-shadow: var(--ept-ombre-vitrine);
 
-  &.ouvert { display: block; }
+  // Téléphone en paysage : le menu ouvert peut dépasser l'écran ; il défile alors sur place,
+  // car la barre collante ne bouge pas avec la page.
+  &.ouvert { display: block; max-height: calc(100dvh - 6.5rem); overflow-y: auto; overscroll-behavior: contain; }
 
   ul { margin: 0; padding: 0; list-style: none; }
   li + li { border-top: 1px solid var(--ept-border); }
@@ -110,7 +112,7 @@
   &:hover { background: var(--ept-primary-light); }
 }
 
-// Sur téléphone, connexion et inscription passent dans le menu.
+// Sous le palier bureau, connexion et inscription passent dans le menu.
 .bouton-connexion { @include bouton-contour; display: none; }
 .bouton-inscription { @include bouton-bleu; display: none; }
 
@@ -134,9 +136,13 @@
 
 @include a-partir-de(tablette) {
   .marque span { display: inline; }
-  .bouton-connexion, .bouton-inscription { display: inline-flex; }
+}
+
+// Les deux boutons ne tiennent à côté du bouton Menu qu'à partir de ce palier :
+// entre 561 et 860 px, ils repoussaient « Menu » hors de l'écran.
+@include a-partir-de(bureau) {
+  .bouton-connexion, .bouton-inscription { display: inline-flex; padding: 0 1.375rem; }
   .seulement-mobile { display: none; }
-  .bouton-connexion, .bouton-inscription { padding: 0 1.375rem; }
 }
 
 @include a-partir-de(large) {

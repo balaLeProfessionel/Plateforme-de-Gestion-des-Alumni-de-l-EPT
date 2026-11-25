@@ -133,5 +133,9 @@ figcaption { color: var(--ept-sky); font: 700 1.2rem var(--ept-font-vitrine); }
   .promotions { border-radius: 3rem 3rem 0 0; }
   .cadre { height: 25rem; }
   .arche { height: 28.75rem; }
+}
+
+// Même palier que la marge du conteneur (mixin conteneur) : la 1re photo reste alignée sur le texte.
+@include a-partir-de(tablette) {
   .pellicule { --marge-pellicule: max(2rem, calc((100% - 73.5rem) / 2)); }
 }
