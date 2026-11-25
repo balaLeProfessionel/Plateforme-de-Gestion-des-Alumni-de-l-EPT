@@ -27,6 +27,13 @@
         <span class="nom-marque">EPT Alumni</span>
       </a>
 
+      <!-- Avant les rubriques dans le code : au clavier, Tab passe du bouton au menu qu'il vient d'ouvrir
+           (après, il sautait le menu et le refermait). L'ordre affiché vient du CSS (propriété order). -->
+      <button class="bouton-menu" type="button" aria-label="Menu des rubriques" aria-controls="rubriques-entete"
+        [attr.aria-expanded]="menuMobileOuvert()" (click)="basculerMenuMobile()">
+        <i class="pi" [class.pi-bars]="!menuMobileOuvert()" [class.pi-times]="menuMobileOuvert()" aria-hidden="true"></i>
+      </button>
+
       <nav class="rubriques" id="rubriques-entete" aria-label="Rubriques" [class.ouvert]="menuMobileOuvert()">
         <ul class="liste-rubriques">
           @for (menu of menus; track menu.id) {
@@ -53,11 +60,6 @@
       </nav>
 
       <a class="bouton-rejoindre" routerLink="/inscription">Nous rejoindre</a>
-
-      <button class="bouton-menu" type="button" aria-label="Menu des rubriques" aria-controls="rubriques-entete"
-        [attr.aria-expanded]="menuMobileOuvert()" (click)="basculerMenuMobile()">
-        <i class="pi" [class.pi-bars]="!menuMobileOuvert()" [class.pi-times]="menuMobileOuvert()" aria-hidden="true"></i>
-      </button>
     </div>
   </div>
 </header>

@@ -73,11 +73,11 @@
   &[hidden] { display: none; }
 
   a {
+    // La mention reste à droite : c'est le libellé, s'il est long, qui passe sur deux lignes.
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.25rem 0.75rem;
+    gap: 0.75rem;
     min-height: 2.75rem;
     padding: 0.5rem 0.625rem;
     border-radius: var(--ept-radius-sm);
@@ -92,6 +92,7 @@
   }
 
   small {
+    flex: none;
     padding: 0.125rem 0.5rem;
     border-radius: 999px;
     background: var(--ept-bg);

@@ -152,6 +152,12 @@
   padding: 0.5rem var(--marge-entete);
 }
 
+/* Ordre affiché : logo, rubriques, Nous rejoindre, bouton Menu (le code place le bouton avant les rubriques). */
+.marque { order: 0; }
+.rubriques { order: 1; }
+.bouton-rejoindre { order: 2; }
+.bouton-menu { order: 3; }
+
 .marque {
   display: flex;
   align-items: center;

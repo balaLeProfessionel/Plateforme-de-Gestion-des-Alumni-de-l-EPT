@@ -106,6 +106,10 @@ describe('PageVitrine', () => {
       expect(document.activeElement === bouton || !document.contains(bouton)).toBe(true);
     });
 
+    it('place le bouton Menu juste avant les rubriques qu il ouvre, pour la tabulation', () => {
+      expect(page.querySelector('.bouton-menu')?.nextElementSibling?.id).toBe('rubriques-entete');
+    });
+
     it('ouvre une seule liste deroulante a la fois et la referme avec Echap', async () => {
       const boutons = Array.from(page.querySelectorAll<HTMLButtonElement>('.declencheur'));
       const panneau = (bouton: HTMLButtonElement) => page.querySelector<HTMLElement>(`#${bouton.getAttribute('aria-controls')}`);
