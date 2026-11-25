@@ -9,11 +9,13 @@ import { PHOTO_APPEL_FINAL } from '../contenu-vitrine';
   imports: [NgOptimizedImage, RouterLink],
   template: `
     <section id="rejoindre" aria-labelledby="titre-rejoindre">
-      <img [ngSrc]="photo.src" alt="" fill sizes="100vw" [style.object-position]="photo.cadrage" />
+      <div class="photo">
+        <img [ngSrc]="photo.src" alt="" fill sizes="(min-width: 861px) 100vw, 90vw" [style.object-position]="photo.cadrage" />
+      </div>
       <div class="texte">
         <h2 id="titre-rejoindre">Rejoignez l’annuaire de votre école.</h2>
         <p class="note-verification">
-          Avec une adresse &#64;ept.edu.sn ou &#64;ept.sn, un compte diplômé ou personnel est vérifié dès la confirmation de l’e-mail.
+          Avec une adresse &#64;ept.edu.sn ou &#64;ept.sn, un compte diplômé ou personnel est vérifié dès la confirmation de l’e&#8209;mail.
           Les autres comptes sont vérifiés par l’administration de l’EPT.
         </p>
         <div class="actions">
@@ -32,18 +34,26 @@ import { PHOTO_APPEL_FINAL } from '../contenu-vitrine';
     section {
       position: relative;
       overflow: hidden;
-      border-radius: 2rem;
+      border-radius: 1.75rem;
       background: var(--ept-primary-dark);
       color: var(--ept-text-on-dark);
+    }
+
+    // Petit écran : la photo forme un bandeau en tête de carte, fondu dans le bleu,
+    // et le texte se lit sur fond uni plutôt que sur le visage.
+    .photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      max-height: 20rem;
+      width: 100%;
 
       img { object-fit: cover; }
 
-      // Voile : le texte blanc reste lisible quelle que soit la photo.
       &::after {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, rgba(1, 34, 51, 0.94) 30%, rgba(1, 34, 51, 0.55) 75%, rgba(1, 34, 51, 0.3));
+        background: linear-gradient(180deg, rgba(1, 34, 51, 0) 35%, rgba(1, 34, 51, 0.7) 70%, var(--ept-primary-dark));
       }
     }
 
@@ -52,20 +62,38 @@ import { PHOTO_APPEL_FINAL } from '../contenu-vitrine';
       z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.625rem;
+      gap: 1.25rem;
       max-width: 47.5rem;
-      padding: 5rem 1.75rem;
+      margin-top: -2.5rem;
+      padding: 0 1.5rem 2rem;
     }
 
     h2 { @include titre-section; color: var(--ept-text-on-dark); }
-    p { max-width: 50ch; margin: 0; color: var(--ept-primary-light); font-size: 1.15rem; line-height: 1.6; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+    p { max-width: 50ch; margin: 0; color: var(--ept-primary-light); font-size: 1rem; line-height: 1.6; }
+    .actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.25rem; }
     .bouton-ciel { @include bouton-ciel; }
     .bouton-trait { @include bouton-trait-clair; }
 
+    @include a-partir-de(tablette) {
+      .texte { padding: 0 2.5rem 2.75rem; }
+      .actions { flex-direction: row; flex-wrap: wrap; }
+    }
+
+    // Grand écran : la photo remplit la carte, un voile garde le texte lisible.
     @include a-partir-de(bureau) {
       section { border-radius: 3rem; }
-      .texte { padding: 7.5rem 4.5rem; }
+
+      .photo {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+        max-height: none;
+
+        &::after { background: linear-gradient(90deg, rgba(1, 34, 51, 0.94) 30%, rgba(1, 34, 51, 0.55) 75%, rgba(1, 34, 51, 0.3)); }
+      }
+
+      .texte { gap: 1.625rem; margin-top: 0; padding: 7.5rem 4.5rem; }
+      p { font-size: 1.15rem; }
     }
   `,
 })
