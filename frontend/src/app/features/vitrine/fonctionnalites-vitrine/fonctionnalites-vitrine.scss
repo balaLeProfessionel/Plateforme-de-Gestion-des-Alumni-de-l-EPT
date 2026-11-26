@@ -93,7 +93,9 @@ button {
     z-index: 1;
     color: var(--ept-sky);
     font-weight: 600;
-    text-underline-offset: 5px;
+    text-decoration: none;
+
+    &:hover { color: var(--ept-text-on-dark); }
   }
 }
 

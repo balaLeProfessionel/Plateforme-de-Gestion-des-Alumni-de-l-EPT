@@ -107,7 +107,8 @@
   @include focus;
   color: var(--ept-primary);
   font-weight: 600;
-  text-underline-offset: 5px;
+  // Lien isolé, déjà distinct par sa graisse : pas de souligné (gardé pour les liens dans une phrase).
+  text-decoration: none;
 
   &:hover { color: var(--ept-primary-dark); }
 }

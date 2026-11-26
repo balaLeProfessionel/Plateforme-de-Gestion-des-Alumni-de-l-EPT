@@ -88,7 +88,8 @@
 
     &:hover { background: var(--ept-bg); color: var(--ept-primary); }
     &.a-venir span { color: var(--ept-text-secondary); }
-    &.courant { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+    // Page courante : pastille bleu clair plutôt qu'un souligné.
+    &.courant { background: var(--ept-primary-light); color: var(--ept-primary); font-weight: 600; }
   }
 
   small {

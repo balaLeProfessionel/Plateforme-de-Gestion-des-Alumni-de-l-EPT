@@ -74,7 +74,7 @@
   text-decoration: none;
   white-space: nowrap;
 
-  &:hover { text-decoration: underline; }
+  &:hover { color: var(--ept-sky); }
 }
 
 .lien-connexion:hover { text-decoration: none; }
