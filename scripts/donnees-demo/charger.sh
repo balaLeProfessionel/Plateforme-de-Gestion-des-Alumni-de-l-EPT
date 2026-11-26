@@ -21,15 +21,6 @@ tar -C "$temporaire" --exclude=photos-libres.sql -cf - . | MSYS_NO_PATHCONV=1 do
 docker exec -i alumni-db psql -q -U root -d alumni_db -v compte_modele="$compte_modele" < "$dossier/donnees-demo.sql"
 docker exec -i alumni-db psql -q -U root -d alumni_db -v compte_modele="$compte_modele" < "$dossier/donnees-demo-etendues.sql"
 docker exec -i alumni-db psql -q -U root -d alumni_db < "$dossier/donnees-demo-temoignages.sql"
-# Portraits photo des membres cités dans les témoignages : visages générés par IA (personnes qui n'existent pas),
-# à la place de leur portrait dessiné. Fichier <partie locale de l'email>.jpg ; même photo dans l'annuaire de démo.
-for portrait in "$dossier"/portraits-temoignages/*.jpg; do
-  email="$(basename "$portrait" .jpg)@demo.ept-alumni.invalid"
-  url_photo="$(docker exec alumni-db psql -tA -U root -d alumni_db -c "select url_photo from utilisateur where email = '$email'")"
-  if [ -n "$url_photo" ]; then
-    MSYS_NO_PATHCONV=1 docker exec -i alumni-api sh -c "cat > /data/alumni/photos/$(basename "$url_photo")" < "$portrait"
-  fi
-done
 # Fil d'actualité : publications, annonces, appels à projets, commentaires et « J'aime » des membres ci-dessus.
 docker exec -i alumni-db psql -q -U root -d alumni_db < "$dossier/donnees-demo-publications.sql"
 # Articles de fond et leur publication porteuse dans le fil.
