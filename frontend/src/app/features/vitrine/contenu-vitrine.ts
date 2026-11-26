@@ -174,7 +174,7 @@ export const VOLETS_PLATEFORME: readonly VoletPlateforme[] = [
     description: 'Recherchez un diplômé par nom, filière ou promotion. Chaque profil indique son rôle et le statut de son compte.',
     libelle: 'Rechercher un diplômé',
     lien: '/annuaire-diplomes',
-    photo: photo('volet-annuaire', '', '50% 35%')
+    photo: photo('volet-annuaire', '', '50% 55%')
   },
   {
     titre: 'Mentorat',
@@ -182,7 +182,7 @@ export const VOLETS_PLATEFORME: readonly VoletPlateforme[] = [
     libelle: 'Accéder au mentorat',
     lien: '/mentorat',
     precision: 'Après connexion',
-    photo: photo('volet-mentorat', '', '50% 30%')
+    photo: photo('volet-mentorat', '', '40% 35%')
   },
   {
     titre: 'Événements',
@@ -190,7 +190,7 @@ export const VOLETS_PLATEFORME: readonly VoletPlateforme[] = [
     libelle: 'Voir les prochains événements',
     lien: '/',
     fragment: 'actualites',
-    photo: photo('volet-evenements', '', '50% 30%')
+    photo: photo('volet-evenements', '', '50% 40%')
   },
   {
     titre: 'Stages et mobilités',
@@ -245,9 +245,9 @@ export const PHOTOS_PROMOTIONS_MIN = 4;
 
 export const PHOTOS_PROMOTIONS: readonly PhotoPromotion[] = [
   { ...photo('promotion-1', 'Deux étudiants en uniforme, pouce levé, avec le livret de l’école.'), forme: 'arche', legende: null },
-  { ...photo('promotion-2', 'Trois étudiants en polo de l’EPT devant l’auditorium.'), forme: 'carre', legende: null },
+  { ...photo('promotion-2', 'Des enseignants et des étudiants lors d’une cérémonie officielle à l’EPT.', '50% 40%'), forme: 'carre', legende: null },
   { ...photo('promotion-3', 'Une étudiante lit le livret de l’école.', '60% 50%'), forme: 'arche', legende: null },
-  { ...photo('promotion-4', 'Une étudiante devant l’auditorium de l’EPT.'), forme: 'paysage', legende: null },
+  { ...photo('promotion-4', 'Les élèves ingénieurs en uniforme, alignés sur la place du campus.'), forme: 'paysage', legende: null },
   { ...photo('promotion-5', 'Trois étudiants consultent un document.'), forme: 'arche', legende: null },
   { ...photo('promotion-6', 'Trois personnes échangent devant le logo de l’école.'), forme: 'carre', legende: null },
   { ...photo('promotion-7', 'Un étudiant en polo de l’EPT sur le campus.', '68% 50%'), forme: 'arche', legende: null }
