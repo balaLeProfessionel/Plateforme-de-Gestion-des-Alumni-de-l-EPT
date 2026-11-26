@@ -27,8 +27,11 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
   évaluations) et deux programmes de plus. Trois membres sur quatre ont un portrait.
 - Les portraits sont **dessinés** par `generer-visuels.py` (teint, coiffure, foulard, lunettes, tenue
   tirés au hasard) : aucune photo de personne réelle. Logos et visuels d'événements sont aussi générés.
-- Témoignages (`donnees-demo-temoignages.sql`) : 3 témoignages **fictifs** de membres de démonstration pour la
-  page d'accueil, à ne jamais charger en production. La table `temoignages` doit exister : le backend à jour
+- Témoignages (`donnees-demo-temoignages.sql`) : 5 témoignages **fictifs** de membres de démonstration pour la
+  page d'accueil, à ne jamais charger en production. Leurs auteurs ont un portrait photo
+  (`portraits-temoignages/`, un fichier par partie locale d'email) : **visages générés par IA** (FLUX.1-schnell),
+  de personnes qui n'existent pas, à ne jamais publier. Pour la mise en ligne, il faut de vrais témoignages
+  d'anciens, avec leur photo et leur accord. La table `temoignages` doit exister : le backend à jour
   doit avoir démarré au moins une fois.
 - Pour modifier les données étendues : éditer `generer-sql-etendu.py` puis
   `python generer-sql-etendu.py donnees-demo-etendues.sql visuels-etendus.json`.
