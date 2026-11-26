@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { EvenementPublic, TemoignagePublic } from '../../../core/services/models/vitrine.model';
+import { EvenementPublic } from '../../../core/services/models/vitrine.model';
 import { PHOTOS_PROMOTIONS } from '../contenu-vitrine';
 import { PageVitrine } from './page-vitrine';
 
@@ -24,9 +24,8 @@ describe('PageVitrine', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
-  async function repondre(evenements: EvenementPublic[], temoignages: TemoignagePublic[]): Promise<void> {
+  async function repondre(evenements: EvenementPublic[]): Promise<void> {
     http.expectOne('/api/public/evenements').flush(evenements);
-    http.expectOne('/api/public/temoignages').flush(temoignages);
     await fixture.whenStable();
   }
 
@@ -38,8 +37,7 @@ describe('PageVitrine', () => {
 
   it('suit l ordre voulu de la page', async () => {
     await repondre(
-      [{ titre: 'Forum', lieu: 'Campus', dateDebut: '2030-01-15T09:00:00Z', urlImage: null }],
-      [{ nom: 'Awa Sow', promotion: 'D2018', fonction: 'Ingénieure', organisation: 'Kër Data', pays: 'Sénégal', texte: 'Un propos.', urlPhoto: null }]
+      [{ titre: 'Forum', lieu: 'Campus', dateDebut: '2030-01-15T09:00:00Z', urlImage: null }]
     );
 
     const titres = Array.from(page.querySelectorAll('h1, main h2')).map((titre) => titre.textContent?.trim());
@@ -50,11 +48,9 @@ describe('PageVitrine', () => {
       'Par où commencer ?',
       'Plus de cinquante ans de promotions.',
       'Prochains rendez-vous.',
-      'Témoignages',
       'Rejoignez l’annuaire de votre école.'
     ]);
     expect(page.querySelector('#actualites li')?.textContent).toContain('Forum');
-    expect(page.querySelector('#temoignages figcaption')?.textContent).toContain('Awa Sow (D2018)');
   });
 
   it('garde les ancres des autres pages et de la recherche sur le site', () => {
@@ -65,11 +61,9 @@ describe('PageVitrine', () => {
 
   it('ne garde pas de section vide ni en erreur', async () => {
     http.expectOne('/api/public/evenements').flush([]);
-    http.expectOne('/api/public/temoignages').flush({}, { status: 500, statusText: 'Erreur' });
     await fixture.whenStable();
 
     expect(page.querySelector('#actualites')).toBeNull();
-    expect(page.querySelector('#temoignages')).toBeNull();
   });
 
   describe('en-tête', () => {

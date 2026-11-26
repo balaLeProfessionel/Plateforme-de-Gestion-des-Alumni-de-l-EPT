@@ -10,7 +10,6 @@ import { FonctionnalitesVitrine } from '../fonctionnalites-vitrine/fonctionnalit
 import { PiedVitrine } from '../pied-vitrine/pied-vitrine';
 import { ProfilsVitrine } from '../profils-vitrine/profils-vitrine';
 import { PromotionsVitrine } from '../promotions-vitrine/promotions-vitrine';
-import { TemoignagesVitrine } from '../temoignages-vitrine/temoignages-vitrine';
 
 /** Marge sous la barre blanche collante quand on arrive sur une ancre. */
 const MARGE_ANCRE_PX = 24;
@@ -20,7 +19,7 @@ const MARGE_ANCRE_PX = 24;
   selector: 'app-page-vitrine',
   imports: [
     EnteteVitrine, BanniereVitrine, BandeauDevise, CampusVitrine, FonctionnalitesVitrine, ProfilsVitrine,
-    PromotionsVitrine, ActualitesVitrine, TemoignagesVitrine, AppelFinal, PiedVitrine
+    PromotionsVitrine, ActualitesVitrine, AppelFinal, PiedVitrine
   ],
   templateUrl: './page-vitrine.html',
   styleUrl: './page-vitrine.scss',
