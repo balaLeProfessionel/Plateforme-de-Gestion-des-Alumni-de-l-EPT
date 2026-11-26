@@ -5,9 +5,11 @@ import { vi } from 'vitest';
 
 import { AuthService } from '../../core/services/auth/auth-service';
 import { CompteurInscriptions } from '../../core/services/admin/compteur-inscriptions';
+import { CompteurOffresAVerifier } from '../../core/services/stages/compteur-offres';
 import { CompteurSignalements } from '../../core/services/publications/moderation';
 import { CompteurDemandesMentorat } from '../../core/services/mentorat/compteur-demandes';
 import { NotificationService } from '../../core/services/notifications/notifications';
+import { CompteurMessages } from '../../core/services/messagerie/compteur-messages';
 import { EspaceMembre } from './espace-membre';
 
 // Le premier rendu de la barre latérale PrimeNG charge tout le module : seul, il prend
@@ -25,6 +27,10 @@ describe('Navigation de l’espace membre', () => {
   const signalementsEnAttente = signal(0);
   const actualiserSignalements = vi.fn();
   const notifications = { nonLues: signal(0), demarrer: vi.fn(), arreter: vi.fn() };
+  const messagesNonLus = signal(0);
+  const compteurMessages = { nombre: messagesNonLus, demarrer: vi.fn(), arreter: vi.fn(), actualiser: vi.fn() };
+  const offresAVerifier = signal(0);
+  const actualiserOffres = vi.fn();
 
   beforeEach(() => {
     utilisateur.set({ role: 'ALUMNI', nom: 'Diop', prenom: 'Awa' });
@@ -37,8 +43,12 @@ describe('Navigation de l’espace membre', () => {
     signalementsEnAttente.set(0);
     actualiserSignalements.mockClear();
     notifications.nonLues.set(0);
+    messagesNonLus.set(0);
+    compteurMessages.demarrer.mockClear();
     notifications.demarrer.mockClear();
     notifications.arreter.mockClear();
+    offresAVerifier.set(0);
+    actualiserOffres.mockClear();
     TestBed.configureTestingModule({
       imports: [EspaceMembre],
       providers: [
@@ -52,8 +62,10 @@ describe('Navigation de l’espace membre', () => {
         },
         { provide: CompteurDemandesMentorat, useValue: { nombre: demandesEnAttente, actualiser: actualiserCompteur } },
         { provide: CompteurInscriptions, useValue: { nombre: inscriptionsEnAttente, actualiser: actualiserInscriptions } },
+        { provide: CompteurOffresAVerifier, useValue: { nombre: offresAVerifier, actualiser: actualiserOffres } },
         { provide: CompteurSignalements, useValue: { nombre: signalementsEnAttente, actualiser: actualiserSignalements } },
-        { provide: NotificationService, useValue: notifications }
+        { provide: NotificationService, useValue: notifications },
+        { provide: CompteurMessages, useValue: compteurMessages }
       ]
     });
   });
@@ -65,7 +77,7 @@ describe('Navigation de l’espace membre', () => {
     const liens = [...racine.querySelectorAll('.barre-laterale nav a')]
       .map((lien) => lien.getAttribute('href'));
 
-    expect(liens).toEqual(['/accueil', '/annuaire', '/evenements', '/articles', '/mentorat']);
+    expect(liens).toEqual(['/accueil', '/annuaire', '/messagerie', '/evenements', '/articles', '/mentorat', '/stages', '/partenaires']);
     expect(racine.querySelector('.barre-laterale .marque')?.getAttribute('href')).toBe('/accueil');
     expect([...racine.querySelectorAll('.barre-laterale nav button[aria-disabled="true"]')]
       .map((lien) => lien.getAttribute('aria-label')))
@@ -158,6 +170,13 @@ describe('Navigation de l’espace membre', () => {
 
     expect(racine.querySelector('.menu-mobile a')?.getAttribute('href'))
       .toBe('/organisme/parametres');
+    expect(racine.querySelector('a[href="/mentorat"]')).toBeNull();
+    expect(racine.querySelector('a[href="/stages"]')).not.toBeNull();
+    // Un institut partenaire gère ses offres de mobilité ; il ne voit pas la liste des candidats.
+    expect(racine.querySelector('a[href="/mobilites/mes-offres"]')).not.toBeNull();
+    // Il suit ses conventions de partenariat avec l’EPT.
+    expect(racine.querySelector('a[href="/partenariats"]')).not.toBeNull();
+    expect(racine.querySelector('a[href="/partenaires"]')).toBeNull();
     expect(racine.querySelector('.menu-mobile a[aria-label="Paramètres du profil"]')).toBeNull();
     // Un organisme publie, écrit et organise ; le mentorat ne le concerne pas.
     expect(racine.querySelector('a[href="/mentorat"]')).toBeNull();
@@ -182,6 +201,19 @@ describe('Navigation de l’espace membre', () => {
     expect(racine.querySelector('.barre-laterale a[href="/mentorat"]')?.textContent)
       .toContain('3 demandes en attente');
     expect(racine.querySelector('.menu-mobile a[href="/mentorat"] .compteur')?.textContent?.trim()).toBe('3');
+  });
+
+  it('relève les messages non lus et les affiche sur la messagerie', () => {
+    messagesNonLus.set(4);
+    const fixture = TestBed.createComponent(EspaceMembre);
+    fixture.detectChanges();
+    const racine = fixture.nativeElement as HTMLElement;
+
+    expect(compteurMessages.demarrer).toHaveBeenCalledOnce();
+    expect(racine.querySelector('.barre-laterale a[href="/messagerie"]')?.textContent).toContain('4 messages non lus');
+    expect(racine.querySelector('.menu-mobile a[href="/messagerie"] .compteur')?.textContent?.trim()).toBe('4');
+    fixture.destroy();
+    expect(compteurMessages.arreter).toHaveBeenCalled();
   });
 
   it('n’allume qu’une rubrique du panneau mobile : le tableau de bord ne reste pas actif sur ses sous-pages', async () => {
@@ -214,10 +246,11 @@ describe('Navigation de l’espace membre', () => {
     expect(resynchroniser).toHaveBeenCalledOnce();
   });
 
-  it('range la navigation de l’administration par domaine, sans lien de profil indisponible', () => {
+  it('range la navigation de l’administration par domaine, avec « Mon compte » à la place du profil', () => {
     utilisateur.set({ role: 'ADMIN', nom: 'EPT', prenom: 'Admin' });
     inscriptionsEnAttente.set(4);
     signalementsEnAttente.set(2);
+    offresAVerifier.set(2);
     const fixture = TestBed.createComponent(EspaceMembre);
     fixture.detectChanges();
     const racine = fixture.nativeElement as HTMLElement;
@@ -226,17 +259,26 @@ describe('Navigation de l’espace membre', () => {
     expect(actualiserSignalements).toHaveBeenCalledOnce();
     expect(actualiserCompteur).not.toHaveBeenCalled();
     expect([...racine.querySelectorAll('.barre-laterale p-sidebar-group-label')].map((titre) => titre.textContent?.trim()))
-      .toEqual(['Pilotage', 'Membres', 'Contenus', 'Système', 'Plateforme', 'À découvrir bientôt']);
+      .toEqual(['Pilotage', 'Membres', 'Stages', 'Mobilités', 'Partenariats', 'Contenus', 'Système', 'Plateforme', 'À découvrir bientôt']);
     expect([...racine.querySelectorAll('.barre-laterale nav a')].map((lien) => lien.getAttribute('href'))).toEqual([
-      '/admin', '/admin/inscriptions', '/admin/comptes', '/admin/diplomes', '/admin/publications', '/admin/signalements',
-      '/evenements', '/mentorat/gestion-programmes', '/admin/journal', '/annuaire',
+      '/admin', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
+      '/admin/stages/offres', '/admin/stages/declarations', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux',
+      '/admin/partenariats', '/admin/partenariats/conventions', '/admin/partenariats/accords',
+      '/admin/publications', '/admin/signalements', '/admin/communautes', '/evenements', '/mentorat/gestion-programmes', '/admin/journal', '/annuaire', '/partenaires',
     ]);
     expect(racine.querySelector('.barre-laterale a[href="/admin/signalements"]')?.textContent).toContain('2 signalements à examiner');
     expect(racine.querySelector('.barre-laterale a[href="/admin/inscriptions"]')?.textContent).toContain('4 inscriptions à examiner');
+    expect(actualiserOffres).toHaveBeenCalledOnce();
+    expect(racine.querySelector('.barre-laterale a[href="/admin/stages/offres"]')?.textContent).toContain('2 offres à vérifier');
+    // La gestion des rôles existe déjà (Comptes) : elle n’est plus annoncée « à venir ».
+    expect(racine.querySelector('.barre-laterale')?.textContent).not.toContain('Rôles et accès');
     // Le panneau mobile reprend les rubriques d'administration ; Annuaire et Événements sont dans la barre du bas.
+    expect(racine.querySelector('.menu-mobile a[href="/admin/mon-compte"]')?.textContent?.trim()).toBe('Mon compte');
     expect([...racine.querySelectorAll('.menu-mobile a')].map((lien) => lien.getAttribute('href'))).toEqual([
-      '/admin', '/admin/inscriptions', '/admin/comptes', '/admin/diplomes', '/admin/publications', '/admin/signalements',
-      '/mentorat/gestion-programmes', '/admin/journal',
+      '/admin/mon-compte', '/admin', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
+      '/admin/stages/offres', '/admin/stages/declarations', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux',
+      '/admin/partenariats', '/admin/partenariats/conventions', '/admin/partenariats/accords',
+      '/admin/publications', '/admin/signalements', '/admin/communautes', '/mentorat/gestion-programmes', '/admin/journal', '/partenaires',
     ]);
     expect(racine.querySelector('.menu-mobile a[href="/admin/inscriptions"]')?.textContent).toContain('4 inscriptions à examiner');
     expect(racine.querySelectorAll('.navigation-mobile a')).toHaveLength(3);

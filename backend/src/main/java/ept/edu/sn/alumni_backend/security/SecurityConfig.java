@@ -3,6 +3,8 @@ package ept.edu.sn.alumni_backend.security;
 import ept.edu.sn.alumni_backend.admin.PermissionAdmin;
 import java.util.List;
 
+import jakarta.servlet.DispatcherType;
+
 import org.springframework.http.HttpMethod;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -74,6 +76,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                // Fin d'une réponse asynchrone (flux SSE) : la requête d'origine a déjà été authentifiée.
+                .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
                 .requestMatchers(
                     "/api/auth/register",
                     "/api/auth/login",
@@ -84,16 +88,27 @@ public class SecurityConfig {
                     "/api/auth/renvoyer-otp",
                     "/api/auth/refresh"
                 ).permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/public/annuaire", "/api/public/evenements", "/api/public/temoignages").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/public/annuaire", "/api/public/evenements", "/api/public/temoignages", "/api/public/filieres").permitAll()
                 .requestMatchers("/api/photos/**").permitAll()
                 .requestMatchers("/api/evenement-images/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/offre-images/**").permitAll()
                 // Administration : chaque domaine exige sa permission (voir PermissionAdmin).
                 .requestMatchers("/api/admin/tableau-de-bord").hasAuthority(PermissionAdmin.CONSULTER_TABLEAU_DE_BORD.name())
                 .requestMatchers("/api/admin/journal/**", "/api/admin/journal").hasAuthority(PermissionAdmin.CONSULTER_JOURNAL.name())
-                .requestMatchers("/api/admin/comptes/**", "/api/admin/comptes").hasAuthority(PermissionAdmin.GERER_COMPTES.name())
+                .requestMatchers("/api/admin/comptes/**", "/api/admin/comptes", "/api/admin/filieres/**", "/api/admin/filieres")
+                    .hasAuthority(PermissionAdmin.GERER_COMPTES.name())
                 .requestMatchers("/api/admin/signalements/**", "/api/admin/signalements").hasAuthority(PermissionAdmin.MODERER_PUBLICATIONS.name())
+                .requestMatchers("/api/admin/communautes/**", "/api/admin/communautes").hasAuthority(PermissionAdmin.GERER_COMMUNAUTES.name())
+                .requestMatchers("/api/admin/stages/**").hasAuthority(PermissionAdmin.GERER_STAGES.name())
+                .requestMatchers("/api/admin/mobilites/**").hasAuthority(PermissionAdmin.GERER_MOBILITES.name())
+                .requestMatchers("/api/admin/partenariats/**").hasAuthority(PermissionAdmin.GERER_PARTENARIATS.name())
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/stages/mes-offres", "/api/stages/mes-offres/**").hasRole("ORGANISME")
+                .requestMatchers("/api/mobilites/mes-offres", "/api/mobilites/mes-offres/**").hasRole("ORGANISME")
+                .requestMatchers("/api/mobilites/accueils", "/api/mobilites/accueils/**", "/api/mobilites/mes-mobilites").hasRole("ORGANISME")
                 .requestMatchers("/api/organisme/me").hasRole("ORGANISME")
+                .requestMatchers("/api/partenaires", "/api/partenaires/**").hasAnyRole("ETUDIANT", "ALUMNI", "PERSONNEL", "ADMIN")
+                .requestMatchers("/api/partenariats/conventions", "/api/partenariats/conventions/**", "/api/partenariats/accords", "/api/partenariats/accords/**", "/api/partenariats/mon-partenariat").hasRole("ORGANISME")
                 .requestMatchers("/api/formations/**", "/api/experiences/**")
                     .hasAnyRole("ETUDIANT", "ALUMNI", "PERSONNEL", "VISITEUR")
                 .anyRequest().authenticated()

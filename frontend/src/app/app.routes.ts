@@ -5,8 +5,10 @@ import {
   changementInitialRequisGuard, accueilAdministrationGuard,
   changementInitialSeulementGuard,
   roleGuard,
-  visiteurGuard
+  visiteurGuard,
+  visiteurMatch
 } from './core/guards/auth.guard';
+import { AuthService } from './core/services/auth/auth-service';
 import { titreProfil } from './features/profil/consultation-profil/titre-profil';
 
 // Rubriques de l'en-tête public dont le module n'est pas encore livré (voir `RUBRIQUES_A_VENIR`).
@@ -14,8 +16,6 @@ const RUBRIQUES_ROUTES = [
   ['messagerie', 'Messagerie et espace communautaire'],
   ['partenariats', 'Partenariats de l’école'],
   ['conventions', 'Conventions'],
-  ['stages', 'Stages'],
-  ['mobilites', 'Mobilités'],
   ['insertion', 'Insertion professionnelle'],
   ['offres-emploi', 'Offres d’emploi'],
   ['publier-offre', 'Publier une offre']
@@ -48,9 +48,27 @@ export const routes: Routes = [
     path,
     title: `EPT Alumni | ${titre}`,
     data: { rubrique: path },
+    // La messagerie existe dans l’espace membre : connecté, on passe à la route suivante au lieu de l’accueil.
+    canMatch: path === 'messagerie' ? [() => !inject(AuthService).estConnecte()] : [],
+    // Connecté, /partenariats mène à la rubrique de l'organisme (conventions-cadres) : la page d'attente ne vaut que sans compte.
+    ...(path === 'partenariats' ? { canMatch: [visiteurMatch] } : {}),
     canActivate: [visiteurGuard],
     loadComponent: () => import('./features/vitrine/page-bientot/page-bientot').then((m) => m.PageBientot)
   })),
+  {
+    // Sans compte : la rubrique invite à se connecter. Connecté, la route des membres (offres de mobilité) prend le relais.
+    path: 'mobilites',
+    title: 'EPT Alumni | Mobilités',
+    canMatch: [visiteurMatch],
+    loadComponent: () => import('./features/vitrine/page-mobilites/page-mobilites').then((m) => m.PageMobilites)
+  },
+  {
+    // Sans compte : la rubrique invite à se connecter (STA-02). Connecté, la route des membres prend le relais.
+    path: 'stages',
+    title: 'EPT Alumni | Stages',
+    canMatch: [visiteurMatch],
+    loadComponent: () => import('./features/vitrine/page-stages/page-stages').then((m) => m.PageStages)
+  },
   {
     path: 'connexion',
     loadComponent: () =>
@@ -72,6 +90,7 @@ export const routes: Routes = [
   },
   {
     path: 'premiere-connexion',
+    title: 'Définir votre mot de passe | EPT Alumni',
     canActivate: [authGuard, changementInitialSeulementGuard],
     loadComponent: () =>
       import('./features/auth/premiere-connexion/premiere-connexion').then(
@@ -210,6 +229,11 @@ export const routes: Routes = [
           import('./features/notifications/page-notifications/page-notifications').then((m) => m.PageNotifications)
       },
       {
+        path: 'messagerie',
+        canActivate: [authGuard, changementInitialRequisGuard],
+        loadChildren: () => import('./features/messagerie/messagerie.routes').then((m) => m.MESSAGERIE_ROUTES)
+      },
+      {
         path: 'annuaire',
         title: 'Annuaire | EPT Alumni',
         canActivate: [authGuard, changementInitialRequisGuard],
@@ -262,6 +286,28 @@ export const routes: Routes = [
         path: 'mentorat',
         canActivate: [authGuard, changementInitialRequisGuard],
         loadChildren: () => import('./features/mentorat/mentorat.routes').then((m) => m.MENTORAT_ROUTES)
+      },
+      {
+        path: 'stages',
+        canActivate: [authGuard, changementInitialRequisGuard],
+        loadChildren: () => import('./features/stages/stages.routes').then((m) => m.STAGES_ROUTES)
+      },
+      {
+        path: 'mobilites',
+        canActivate: [authGuard, changementInitialRequisGuard],
+        loadChildren: () => import('./features/mobilites/mobilites.routes').then((m) => m.MOBILITES_ROUTES)
+      },
+      {
+        path: 'partenaires',
+        title: 'Partenaires de l’EPT | EPT Alumni',
+        canActivate: [authGuard, changementInitialRequisGuard, roleGuard],
+        data: { roles: ['ETUDIANT', 'ALUMNI', 'PERSONNEL', 'ADMIN'] },
+        loadComponent: () => import('./features/partenaires/liste-partenaires/liste-partenaires').then((m) => m.ListePartenaires)
+      },
+      {
+        path: 'partenariats',
+        canActivate: [authGuard, changementInitialRequisGuard],
+        loadChildren: () => import('./features/partenariats/partenariats.routes').then((m) => m.PARTENARIATS_ROUTES)
       },
       {
         path: 'admin',

@@ -6,6 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin, map, switchMap, tap } from 'rxjs';
 
 import { AuthService } from '../../../core/services/auth/auth-service';
+import { MessagerieService } from '../../../core/services/messagerie/messagerie';
 import { participeAuMentorat } from '../../../core/services/models/mentorat.model';
 import {
   Experience,
@@ -19,6 +20,7 @@ import { AvatarMembre } from '../../../shared/images/avatar-membre';
 import { CompletudeProfil, EtapeCompletude, etapesCompletude } from '../../../shared/profil/completude-profil';
 import { OffreMentoratProfil } from '../../mentorat/offre-mentorat-profil/offre-mentorat-profil';
 import { FenetreParcours, ParcoursOuvert } from './fenetre-parcours/fenetre-parcours';
+import { libelleClasse } from '../../../core/services/models/classe.model';
 import { ElementParcours, FriseParcours, parametresEtape } from './frise-parcours/frise-parcours';
 import { ParcoursVide } from './parcours-vide';
 
@@ -54,6 +56,9 @@ export class ConsultationProfil {
 
   protected readonly profil = signal<ProfilAffiche | null>(null);
   protected readonly estMonProfil = signal(false);
+  private readonly messagerie = inject(MessagerieService);
+  protected readonly ouvertureMessagerie = signal(false);
+  protected readonly erreurMessagerie = signal<string | null>(null);
   protected readonly participeAuMentorat = participeAuMentorat;
   protected readonly enChargement = signal(true);
   protected readonly messageErreur = signal<string | null>(null);
@@ -83,6 +88,8 @@ export class ConsultationProfil {
     if (!profil) return [];
     const tuiles: Tuile[] = [];
     if (profil.anneeSortie) tuiles.push({ libelle: 'Promotion', valeur: String(profil.anneeSortie), icone: 'pi-graduation-cap' });
+    const classe = libelleClasse(profil.classe);
+    if (classe) tuiles.push({ libelle: 'Classe', valeur: classe, icone: 'pi-users' });
     if (profil.filiere) tuiles.push({ libelle: 'Filière', valeur: profil.filiere, icone: 'pi-building-columns' });
     if (profil.villeResidence) tuiles.push({ libelle: 'Ville', valeur: profil.villeResidence, icone: 'pi-map-marker' });
     return tuiles;
@@ -191,6 +198,19 @@ export class ConsultationProfil {
       formations: profil.formations.filter((formation) => formation.id !== supprime.item.id),
     }));
     this.fermerFenetre();
+  }
+
+  /** Ouvre la conversation directe avec ce membre (créée au besoin). */
+  protected ecrire(membreId: string): void {
+    this.ouvertureMessagerie.set(true);
+    this.erreurMessagerie.set(null);
+    this.messagerie.ouvrirDirecte(membreId).subscribe({
+      next: ({ id }) => void this.router.navigate(['/messagerie', id], { state: { saisie: true } }),
+      error: (erreur: HttpErrorResponse) => {
+        this.ouvertureMessagerie.set(false);
+        this.erreurMessagerie.set(erreur.error?.message ?? 'La conversation n’a pas pu être ouverte. Réessayez.');
+      },
+    });
   }
 
   protected async copierLien(): Promise<void> {

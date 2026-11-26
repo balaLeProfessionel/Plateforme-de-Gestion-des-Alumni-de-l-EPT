@@ -44,9 +44,28 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
   démonstration (parcours, carrière, entrepreneuriat, recherche, vie de l'école), avec leur publication
   porteuse dans le fil et des « J'aime ». Pour les modifier : éditer `generer-sql-articles.py` puis
   `python generer-sql-articles.py donnees-demo-articles.sql`.
+- Messagerie (`donnees-demo-messagerie.sql`) : 20 communautés créées par des membres (7 de ville, 5 de secteur,
+  8 d'intérêt dont 2 « sur demande »), dont les membres sont choisis d'après leur profil (ville, filière) ; des
+  discussions dans ces communautés et dans les communautés de promo ; 10 groupes privés (bureau de promo, chantier,
+  révisions, start-up, gala…) ; une centaine de conversations directes (conseils d'alumni, stages, CV,
+  recommandations, retrouvailles). Environ 1 000 messages étalés sur cinq semaines, jusqu'à quelques minutes avant
+  le chargement. Le compte modèle passé à `charger.sh` rejoint six communautés et deux groupes, et huit membres lui
+  écrivent : il voit des messages non lus. Aucune nouvelle table. Pour les modifier : éditer
+  `generer-sql-messagerie.py` puis `python generer-sql-messagerie.py donnees-demo-messagerie.sql`.
 - Photos (`photos-libres.json`) : 59 photos **libres de droits** (CC0 ou domaine public, Wikimedia Commons),
   sans personne reconnaissable. Elles illustrent la plupart des publications du fil, cinq articles sur huit et
   la plupart des événements (à la place des visuels dessinés). Une partie reste volontairement sans image
   pour montrer cet affichage. `telecharger-photos.py` les télécharge (cache local `.cache-photos/`, ignoré
   par Git), les recadre en 16:9 comme l'application et écrit le SQL qui les rattache. Chaque entrée garde
   l'adresse de la page source, l'auteur et la licence : pour changer une photo, remplacer son entrée.
+- Module stages (`donnees-demo-stages.sql`, chargé en dernier, avec des PDF de démonstration pour les CV, les
+  conventions signées et les rapports) :
+  - `admin@demo.ept-alumni.invalid` devient super administrateur (responsabilité Stages comprise) ;
+  - tous les étudiants de démonstration reçoivent une classe ; Aminata Thiam est doctorante (stage de recherche) ;
+  - Ousmane Badji est chef du département Génie Électromécanique ; Abdoulaye Sow et Pierre Mendy encadrent des stages ;
+  - offres : PFE et maîtrise de Kër Data, alternance de Teranga Télécom, stage ouvrier de Cap-Vert Construction
+    (candidatures closes, liste définitive en préparation), maîtrise de Baobab Énergie (liste publiée), PFE de Sahel
+    AgriTech à vérifier ;
+  - stages à chaque étape : convention, évaluation et rapport complets (Coumba Diagne, Yacine Diouf l'an dernier),
+    évaluation en brouillon et rapport attendu (Alassane Diallo), PFE en cours avec convention à compléter (Elhadji
+    Kane), déclaration en attente (Khoudia Seck) ; une sollicitation dans l'historique.
