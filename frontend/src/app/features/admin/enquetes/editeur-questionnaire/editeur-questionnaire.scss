@@ -1,0 +1,53 @@
+@use 'responsive' as *;
+
+.tout { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.carte { display: grid; gap: 0.9rem; }
+.facultatif { color: var(--ept-text-secondary); font-weight: 400; }
+.champ textarea { font-family: inherit; font-size: 0.95rem; }
+
+.bandeau {
+  display: flex; align-items: flex-start; gap: 0.55rem; margin: 0 0 1rem; padding: 0.75rem 0.9rem;
+  border-radius: var(--ept-radius-sm); background: var(--ept-primary-light); color: var(--ept-primary-dark);
+  font-size: 0.9rem; line-height: 1.45;
+  i { margin-top: 0.15rem; }
+}
+
+.resume { margin: 0 0 0.75rem; color: var(--ept-text-secondary); font-size: 0.85rem; }
+
+.section { border-top: 3px solid var(--ept-primary); }
+.entete-section {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem;
+  h2 { margin: 0; }
+}
+
+.questions { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.vide { font-style: italic; }
+.bouton { width: fit-content; }
+.ajout-section { margin-bottom: 1rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; }
+.lien-action {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.25rem; padding: 0.25rem 0.1rem; border: 0;
+  background: none; color: var(--ept-primary); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  &:disabled { opacity: 0.4; cursor: default; }
+  &:hover:not(:disabled) { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+  &.retirer { color: var(--ept-error-dark); }
+}
+
+// La barre d’enregistrement reste visible pendant la composition d’un long questionnaire.
+.barre-enregistrement {
+  position: sticky; bottom: 4.5rem; z-index: 3; display: flex; justify-content: flex-end; margin-top: 0.5rem; padding: 0.75rem;
+  border: 1px solid var(--ept-border); border-radius: var(--ept-radius); background: white;
+  box-shadow: 0 -2px 12px rgb(1 67 101 / 8%);
+  .bouton { width: 100%; }
+}
+
+@include a-partir-de(tablette) {
+  .barre-enregistrement .bouton { width: auto; }
+}
+
+@include a-partir-de(bureau) {
+  .barre-enregistrement { bottom: 1rem; }
+}

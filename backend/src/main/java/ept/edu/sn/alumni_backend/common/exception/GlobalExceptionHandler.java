@@ -65,6 +65,30 @@ import jakarta.validation.ConstraintViolationException;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(ept.edu.sn.alumni_backend.enquete.exception.CampagneIntrouvableException.class)
+    public ResponseEntity<Map<String, String>> handleCampagneIntrouvable(
+            ept.edu.sn.alumni_backend.enquete.exception.CampagneIntrouvableException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.enquete.exception.ConflitCampagneException.class)
+    public ResponseEntity<Map<String, String>> handleConflitCampagne(
+            ept.edu.sn.alumni_backend.enquete.exception.ConflitCampagneException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.enquete.exception.QuestionnaireIntrouvableException.class)
+    public ResponseEntity<Map<String, String>> handleQuestionnaireIntrouvable(
+            ept.edu.sn.alumni_backend.enquete.exception.QuestionnaireIntrouvableException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.enquete.exception.ConflitQuestionnaireException.class)
+    public ResponseEntity<Map<String, String>> handleConflitQuestionnaire(
+            ept.edu.sn.alumni_backend.enquete.exception.ConflitQuestionnaireException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
+    }
+
     @ExceptionHandler(LimiteCreationPublicationAtteinteException.class)
     public ResponseEntity<Map<String, String>> handleLimiteCreationPublication(
             LimiteCreationPublicationAtteinteException e) {

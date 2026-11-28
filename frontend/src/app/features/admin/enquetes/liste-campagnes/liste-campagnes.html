@@ -1,0 +1,67 @@
+<app-page-admin titre="Campagnes d’enquête"
+  introduction="Programmez une enquête auprès des alumni, des étudiants ou du personnel, suivez les réponses et relancez les retardataires.">
+  <a actionsPage class="bouton principal" routerLink="/admin/enquetes/campagnes/nouvelle">
+    <i class="pi pi-plus" aria-hidden="true"></i>Nouvelle campagne
+  </a>
+
+  <div class="onglets" role="group" aria-label="Campagnes affichées">
+    <button type="button" [attr.aria-pressed]="!archivees()" (click)="afficher(false)"><i class="pi pi-send" aria-hidden="true"></i>En cours</button>
+    <button type="button" [attr.aria-pressed]="archivees()" (click)="afficher(true)"><i class="pi pi-box" aria-hidden="true"></i>Archivées</button>
+  </div>
+
+  @if (erreurChargement()) {
+    <div class="etat" role="alert">
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <h2>Les campagnes n’ont pas pu être chargées</h2>
+      <button type="button" class="bouton" (click)="charger()">Réessayer</button>
+    </div>
+  } @else if (resultat(); as page) {
+    @if (page.contenu.length === 0) {
+      <div class="etat">
+        <i class="pi pi-send" aria-hidden="true"></i>
+        @if (archivees()) {
+          <h2>Aucune campagne archivée</h2>
+          <p>Une campagne clôturée s’archive depuis sa page.</p>
+        } @else {
+          <h2>Aucune campagne en cours</h2>
+          <p>Créez une campagne à partir d’un questionnaire de la bibliothèque.</p>
+        }
+      </div>
+    } @else {
+      <ul class="liste" aria-label="Campagnes">
+        @for (campagne of page.contenu; track campagne.id) {
+          <li class="ligne-carte carte-cliquable" [class]="campagne.statut">
+            <div class="principal-carte">
+              <div class="entete-ligne">
+                <span class="statut" [class]="campagne.statut">{{ libelles[campagne.statut] }}</span>
+                @if (campagne.anonyme) { <span class="statut"><i class="pi pi-eye-slash" aria-hidden="true"></i>Anonyme</span> }
+              </div>
+              <h2><a class="lien-etire" [routerLink]="['/admin/enquetes/campagnes', campagne.id]">{{ campagne.titre }}</a></h2>
+              <p class="meta">
+                <span><i class="pi pi-clipboard" aria-hidden="true"></i>{{ campagne.questionnaire }}</span>
+                <span><i class="pi pi-calendar" aria-hidden="true"></i>{{ campagne.dateOuverture | date: 'd MMM y' }} → {{ campagne.dateCloture | date: 'd MMM y' }}</span>
+              </p>
+            </div>
+            <div class="indicateur">
+              @switch (campagne.statut) {
+                @case ('BROUILLON') { <p class="attente"><i class="pi pi-pencil" aria-hidden="true"></i>À programmer</p> }
+                @case ('PROGRAMMEE') { <p class="attente"><i class="pi pi-clock" aria-hidden="true"></i>Ouvre le {{ campagne.dateOuverture | date: 'd MMM, HH:mm' }}</p> }
+                @default {
+                  @let t = taux(campagne.nombreSoumises, campagne.nombreInvites);
+                  <p class="pourcentage"><strong>{{ t }} %</strong>
+                    <span>{{ campagne.nombreSoumises }} réponse{{ campagne.nombreSoumises > 1 ? 's' : '' }} sur
+                      {{ campagne.nombreInvites }} invité{{ campagne.nombreInvites > 1 ? 's' : '' }}</span></p>
+                  <span class="barre" aria-hidden="true"><span [style.width.%]="t"></span></span>
+                }
+              }
+            </div>
+          </li>
+        }
+      </ul>
+      <app-pagination-admin [page]="page.page" [totalPages]="page.totalPages" libelle="Pages de campagnes"
+        (changer)="changerPage($event)" />
+    }
+  } @else {
+    <div class="squelette" aria-busy="true" aria-label="Chargement des campagnes"></div>
+  }
+</app-page-admin>

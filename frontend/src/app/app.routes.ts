@@ -207,6 +207,13 @@ export const routes: Routes = [
           import('./features/accueil/accueil').then((m) => m.Accueil)
       },
       {
+        path: 'enquetes/:id',
+        title: 'Enquête | EPT Alumni',
+        canActivate: [authGuard, changementInitialRequisGuard],
+        loadComponent: () =>
+          import('./features/enquetes/remplir-enquete/remplir-enquete').then((m) => m.RemplirEnquete)
+      },
+      {
         path: 'publications/nouvelle',
         title: 'Nouvelle publication | EPT Alumni',
         canActivate: [authGuard, changementInitialRequisGuard],

@@ -1,0 +1,76 @@
+@use 'responsive' as *;
+
+.bandeau {
+  display: flex; gap: 0.5rem; align-items: flex-start; margin: 0 0 1rem; padding: 0.7rem 0.9rem;
+  border-radius: var(--ept-radius-sm); background: var(--ept-primary-light); color: var(--ept-primary-dark); font-size: 0.9rem;
+  i { margin-top: 0.15rem; }
+}
+.facultatif { color: var(--ept-text-secondary); font-weight: 400; }
+.large { grid-column: 1 / -1; }
+
+// Deux colonnes sur grand écran : sections à gauche, récapitulatif collant à droite.
+.mise-en-page { display: grid; gap: 1rem; }
+.colonne { display: grid; gap: 1rem; min-width: 0; .carte { margin: 0; } }
+.carte h2 { display: flex; align-items: center; gap: 0.6rem; }
+.etape {
+  display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--ept-primary); color: white; font-size: 0.82rem;
+}
+.champ textarea { font-family: inherit; font-size: 0.92rem; }
+
+// Interrupteur d’anonymat.
+.interrupteur {
+  position: relative; display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 0.85rem;
+  border: 1px solid var(--ept-border); border-radius: var(--ept-radius-sm); color: var(--ept-primary-dark); cursor: pointer;
+  input { position: absolute; opacity: 0; width: 2.4rem; height: 1.4rem; margin: 0; cursor: pointer; }
+  strong { display: block; font-size: 0.9rem; }
+  &:has(input:disabled) { cursor: not-allowed; opacity: 0.7; }
+}
+.piste {
+  position: relative; flex: none; width: 2.4rem; height: 1.4rem; border-radius: 999px; background: var(--ept-border-champ); transition: background 0.15s;
+  &::after { content: ''; position: absolute; top: 0.2rem; left: 0.2rem; width: 1rem; height: 1rem; border-radius: 50%; background: white; transition: transform 0.15s; }
+  input:checked + & { background: var(--ept-primary); }
+  input:checked + &::after { transform: translateX(1rem); }
+  input:focus-visible + & { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+}
+
+.groupe {
+  display: flex; flex-wrap: wrap; gap: 0.45rem; min-width: 0; margin: 0 0 1rem; padding: 0; border: 0;
+  legend { width: 100%; margin-bottom: 0.5rem; padding: 0; color: var(--ept-primary-dark); font-size: 0.85rem; font-weight: 600; }
+  .erreur-champ { flex-basis: 100%; }
+}
+// Pastilles à cocher (filières, classes) et cartes de public.
+.case, .public {
+  position: relative; display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid var(--ept-border-champ);
+  color: var(--ept-primary-dark); cursor: pointer; transition: background 0.12s, border-color 0.12s;
+  input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ept-primary); }
+  input:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+  &:hover { background: var(--ept-bg); }
+  &:has(input:checked) { border-color: var(--ept-primary); background: var(--ept-primary-light); font-weight: 600; }
+  &:has(input:disabled) { cursor: not-allowed; opacity: 0.7; }
+}
+.case { min-height: 2.3rem; padding: 0.3rem 0.8rem 0.3rem 0.6rem; border-radius: 999px; font-size: 0.86rem; }
+.publics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.public {
+  flex-direction: column; justify-content: center; gap: 0.3rem; min-height: 5rem; padding: 0.6rem; border-radius: var(--ept-radius-sm);
+  font-size: 0.88rem; text-align: center;
+  input { position: absolute; top: 0.5rem; left: 0.5rem; }
+  .pi { color: var(--ept-primary); font-size: 1.3rem; }
+}
+
+// Récapitulatif.
+.recapitulatif {
+  display: grid; gap: 0.9rem; align-self: start; padding: 1.1rem 1.25rem; border: 1px solid var(--ept-border);
+  border-top: 4px solid var(--ept-primary); border-radius: var(--ept-radius); background: white;
+  dl { display: grid; gap: 0.7rem; margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--ept-border); }
+  dt { display: flex; align-items: center; gap: 0.35rem; color: var(--ept-text-secondary); font-size: 0.76rem; font-weight: 600; }
+  dd { margin: 0.1rem 0 0; color: var(--ept-primary-dark); font-size: 0.9rem; overflow-wrap: anywhere; }
+  .bouton { width: 100%; }
+}
+.population { margin: 0; color: var(--ept-text-secondary); font-size: 0.86rem; line-height: 1.4; }
+.chiffre { display: block; color: var(--ept-primary-dark); font-family: var(--ept-font-heading); font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+
+@include a-partir-de(bureau) {
+  .mise-en-page { grid-template-columns: minmax(0, 1fr) 17rem; align-items: start; }
+  .recapitulatif { position: sticky; top: 1rem; }
+}

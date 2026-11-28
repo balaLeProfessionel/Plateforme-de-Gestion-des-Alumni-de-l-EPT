@@ -1,4 +1,4 @@
-export type TypeNotification = 'MENTORAT' | 'EVENEMENT' | 'COMPTE' | 'MESSAGE' | 'MOBILITE' | 'PARTENARIAT' | 'EMPLOI';
+export type TypeNotification = 'MENTORAT' | 'EVENEMENT' | 'COMPTE' | 'MESSAGE' | 'MOBILITE' | 'PARTENARIAT' | 'EMPLOI' | 'ENQUETE';
 
 export interface Notification {
   id: string;

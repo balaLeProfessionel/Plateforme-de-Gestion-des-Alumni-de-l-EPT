@@ -12,6 +12,7 @@ const ICONES: Record<TypeNotification, string> = {
   MOBILITE: 'pi-globe',
   PARTENARIAT: 'pi-building',
   EMPLOI: 'pi-briefcase',
+  ENQUETE: 'pi-clipboard',
 };
 
 /**

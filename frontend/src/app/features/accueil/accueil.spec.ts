@@ -16,7 +16,11 @@ describe('Accueil', () => {
     });
     http = TestBed.inject(HttpTestingController);
   });
-  afterEach(() => http.verify());
+  // Le bandeau des enquêtes interroge le serveur à chaque affichage de l’accueil.
+  afterEach(() => {
+    http.match('/api/enquetes/a-remplir').forEach((requete) => requete.flush([]));
+    http.verify();
+  });
 
   const PUBLICATION = { type: 'PUBLICATION', titre: null, urlImage: null, publieLe: '2026-10-01T10:00:00Z',
     auteurId: 'a1', auteurNom: 'Diop', auteurPrenom: 'Awa', auteurRole: 'ALUMNI', ...SANS_INTERACTION };

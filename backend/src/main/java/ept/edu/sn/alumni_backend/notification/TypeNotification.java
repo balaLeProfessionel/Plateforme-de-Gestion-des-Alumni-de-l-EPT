@@ -8,5 +8,7 @@ public enum TypeNotification {
     MESSAGE,
     MOBILITE,
     PARTENARIAT,
-    EMPLOI
+    EMPLOI,
+    /** Enquête ouverte ou rappel avant clôture (#53, #54). */
+    ENQUETE
 }

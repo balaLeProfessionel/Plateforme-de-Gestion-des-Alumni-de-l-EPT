@@ -1,0 +1,67 @@
+@let q = question();
+@let id = cle();
+@if (q.type === 'CHOIX_UNIQUE' || q.type === 'CHOIX_MULTIPLE' || q.type === 'ECHELLE') {
+  <fieldset class="question" [attr.aria-describedby]="decrit()" [disabled]="lectureSeule()">
+    <legend class="libelle"><span class="numero">{{ numero() }}</span><span>{{ q.libelle }}
+      @if (q.obligatoire) { <span class="obligatoire" aria-hidden="true">*</span><span class="sr-only"> (obligatoire)</span> }</span></legend>
+    @if (q.aide) { <p class="aide" [id]="id + '-aide'">{{ q.aide }}</p> }
+    @switch (q.type) {
+      @case ('CHOIX_UNIQUE') {
+        <p class="consigne">Une seule réponse</p>
+        <div class="choix">
+          @for (option of q.options; track option.id; let i = $index) {
+            <label class="option"><input type="radio" [name]="id" [value]="option.id"
+              [checked]="champ()().value().optionIds.includes(option.id)" (change)="choisirUnique(option.id)" />
+              <span class="touche" aria-hidden="true">{{ lettre(i) }}</span><span class="texte">{{ option.libelle }}</span>
+              <i class="pi pi-check coche" aria-hidden="true"></i></label>
+          }
+        </div>
+      }
+      @case ('CHOIX_MULTIPLE') {
+        <p class="consigne">Plusieurs réponses possibles</p>
+        <div class="choix">
+          @for (option of q.options; track option.id; let i = $index) {
+            <label class="option multiple"><input type="checkbox" [checked]="champ()().value().optionIds.includes(option.id)"
+              (change)="basculerOption(option.id)" />
+              <span class="touche" aria-hidden="true">{{ lettre(i) }}</span><span class="texte">{{ option.libelle }}</span>
+              <i class="pi pi-check coche" aria-hidden="true"></i></label>
+          }
+        </div>
+      }
+      @case ('ECHELLE') {
+        <div class="echelle">
+          @for (note of notes; track note) {
+            <label class="note"><input type="radio" [name]="id" [value]="note" [checked]="champ()().value().nombre === note"
+              (change)="noter(note)" /><span>{{ note }}<span class="sr-only"> sur 5</span></span></label>
+          }
+        </div>
+      }
+    }
+    <small class="erreur" [id]="id + '-erreur'">@if (erreur(); as texte) { <i class="pi pi-exclamation-circle" aria-hidden="true"></i>{{ texte }} }</small>
+  </fieldset>
+} @else {
+  <div class="question">
+    <label class="libelle" [for]="id"><span class="numero">{{ numero() }}</span><span>{{ q.libelle }}
+      @if (q.obligatoire) { <span class="obligatoire" aria-hidden="true">*</span><span class="sr-only"> (obligatoire)</span> }</span></label>
+    @if (q.aide) { <p class="aide" [id]="id + '-aide'">{{ q.aide }}</p> }
+    @switch (q.type) {
+      @case ('TEXTE_COURT') {
+        <input [id]="id" type="text" placeholder="Votre réponse" [formField]="champ().texte" [attr.aria-invalid]="!!erreur()"
+          [attr.aria-describedby]="decrit()" />
+      }
+      @case ('TEXTE_LONG') {
+        <textarea [id]="id" rows="4" placeholder="Votre réponse" [formField]="champ().texte" [attr.aria-invalid]="!!erreur()"
+          [attr.aria-describedby]="decrit()"></textarea>
+        <p class="compteur">{{ champ().texte().value().length }} / {{ longueurs.TEXTE_LONG }}</p>
+      }
+      @case ('NOMBRE') {
+        <input [id]="id" type="text" inputmode="decimal" class="court" placeholder="0" [formField]="champ().nombre"
+          [attr.aria-invalid]="!!erreur()" [attr.aria-describedby]="decrit()" />
+      }
+      @case ('DATE') {
+        <input [id]="id" type="date" class="court" [formField]="champ().date" [attr.aria-invalid]="!!erreur()" [attr.aria-describedby]="decrit()" />
+      }
+    }
+    <small class="erreur" [id]="id + '-erreur'">@if (erreur(); as texte) { <i class="pi pi-exclamation-circle" aria-hidden="true"></i>{{ texte }} }</small>
+  </div>
+}
