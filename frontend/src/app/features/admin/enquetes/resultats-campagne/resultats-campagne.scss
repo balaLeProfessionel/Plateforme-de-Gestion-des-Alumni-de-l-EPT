@@ -1,0 +1,24 @@
+.resultats { margin-top: 1.5rem; }
+.entete-resultats { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+h2 { margin: 0; color: var(--ept-primary-dark); font-size: 1.2rem; }
+h3 { margin: 1.4rem 0 0.6rem; color: var(--ept-primary-dark); font-size: 1.05rem; }
+h4 { margin: 0; color: var(--ept-primary-dark); font-size: 0.95rem; overflow-wrap: anywhere; }
+
+.taux { display: grid; gap: 0.4rem; margin-bottom: 1rem; p { margin: 0; color: var(--ept-text-secondary); } strong { color: var(--ept-primary-dark); font-size: 1.2rem; } }
+
+.question {
+  display: grid; gap: 0.5rem; min-width: 0; margin-bottom: 0.75rem; padding: 1rem;
+  border: 1px solid var(--ept-border); border-radius: var(--ept-radius); background: white;
+}
+
+.repartition { display: grid; gap: 0.5rem; margin: 0; }
+.ligne { display: grid; gap: 0.2rem; min-width: 0; }
+dt { color: var(--ept-primary-dark); font-size: 0.88rem; overflow-wrap: anywhere; }
+dd { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; margin: 0; }
+.compte { color: var(--ept-text-secondary); font-size: 0.82rem; white-space: nowrap; }
+.chiffres { margin: 0; color: var(--ept-primary-dark); font-size: 0.9rem; }
+
+.textes {
+  display: grid; gap: 0.4rem; max-height: 18rem; margin: 0; padding: 0; overflow-y: auto; list-style: none;
+  li { padding: 0.5rem 0.7rem; border-radius: var(--ept-radius-sm); background: var(--ept-bg); font-size: 0.88rem; overflow-wrap: anywhere; white-space: pre-line; }
+}

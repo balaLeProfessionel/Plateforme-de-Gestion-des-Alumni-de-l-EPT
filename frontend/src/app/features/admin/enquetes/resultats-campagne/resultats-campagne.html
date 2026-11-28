@@ -1,0 +1,64 @@
+<section class="resultats" aria-labelledby="titre-resultats">
+  <div class="entete-resultats">
+    <h2 id="titre-resultats">Résultats</h2>
+    <button type="button" class="bouton" [disabled]="exportEnCours() || !resultats()?.nombreSoumises" (click)="exporter()">
+      <i class="pi pi-download" aria-hidden="true"></i>Exporter en CSV
+    </button>
+  </div>
+  @if (erreurExport()) { <p class="message erreur" role="alert">L’export a échoué. Réessayez.</p> }
+
+  @if (erreur()) {
+    <p class="message erreur" role="alert">Les résultats n’ont pas pu être chargés.
+      <button type="button" class="bouton" (click)="charger(campagneId())">Réessayer</button></p>
+  } @else if (resultats(); as r) {
+    <div class="taux">
+      <p><strong>{{ taux(r.nombreSoumises, r.nombreInvites) }} %</strong> de réponse · {{ r.nombreSoumises }} sur {{ r.nombreInvites }}
+        @if (r.anonyme) { · <i class="pi pi-eye-slash" aria-hidden="true"></i> anonyme }</p>
+      <div class="barre" role="img" [attr.aria-label]="taux(r.nombreSoumises, r.nombreInvites) + ' % de réponse'">
+        <span [style.width.%]="taux(r.nombreSoumises, r.nombreInvites)"></span>
+      </div>
+    </div>
+
+    @if (r.nombreSoumises === 0) {
+      <p class="details">Aucune réponse soumise pour l’instant.</p>
+    } @else {
+      @for (section of r.sections; track $index) {
+        <h3>{{ section.titre }}</h3>
+        @for (q of section.questions; track q.id) {
+          <article class="question">
+            <h4>{{ q.libelle }}</h4>
+            <p class="details">{{ q.nombreReponses }} réponse{{ q.nombreReponses > 1 ? 's' : '' }}</p>
+            @if (q.repartition.length) {
+              <dl class="repartition">
+                @for (ligne of q.repartition; track $index) {
+                  <div class="ligne">
+                    <dt>{{ q.type === 'ECHELLE' ? 'Note ' + ligne.libelle : ligne.libelle }}</dt>
+                    <dd>
+                      <span class="barre" aria-hidden="true"><span [style.width.%]="part(ligne.nombre, q)"></span></span>
+                      <span class="compte">{{ ligne.nombre }} ({{ part(ligne.nombre, q) }} %)</span>
+                    </dd>
+                  </div>
+                }
+              </dl>
+            }
+            @if (q.moyenne !== null) {
+              <p class="chiffres">Moyenne {{ q.moyenne | number: '1.0-2' }} · minimum {{ q.minimum | number: '1.0-2' }} ·
+                maximum {{ q.maximum | number: '1.0-2' }}</p>
+            }
+            @if (q.datePlusAncienne) {
+              <p class="chiffres">Du {{ q.datePlusAncienne | date: 'd MMMM y' }} au {{ q.datePlusRecente | date: 'd MMMM y' }}</p>
+            }
+            @if (q.textes.length) {
+              <ul class="textes">
+                @for (texte of q.textes; track $index) { <li>{{ texte }}</li> }
+              </ul>
+              @if (q.textesTronques) { <p class="details">Seules les 200 dernières réponses s’affichent : l’export les contient toutes.</p> }
+            }
+          </article>
+        }
+      }
+    }
+  } @else {
+    <div class="squelette" aria-busy="true" aria-label="Chargement des résultats"></div>
+  }
+</section>

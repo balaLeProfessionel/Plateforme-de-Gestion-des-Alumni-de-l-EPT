@@ -1,0 +1,86 @@
+@let q = champ();
+<fieldset class="question">
+  <legend>Question {{ numero() }}</legend>
+
+  <div class="ligne">
+    <div class="champ libelle">
+      <label [for]="cle() + '-libelle'">Libellé</label>
+      <input [id]="cle() + '-libelle'" type="text" autocomplete="off" [formField]="q.libelle"
+        [attr.aria-invalid]="enErreur(q.libelle)" [attr.aria-describedby]="cle() + '-erreur-libelle'" />
+      @if (q.libelle().touched() && q.libelle().errors()[0]; as erreur) {
+        <small [id]="cle() + '-erreur-libelle'" class="erreur-champ">{{ erreur.message }}</small>
+      }
+    </div>
+    <div class="champ type">
+      <label [for]="cle() + '-type'">Type</label>
+      <select [id]="cle() + '-type'" [formField]="q.type" [attr.aria-describedby]="verrouille() ? cle() + '-verrou' : null">
+        @for (type of types; track type) { <option [value]="type">{{ libellesType[type] }}</option> }
+      </select>
+    </div>
+  </div>
+
+  <div class="champ">
+    <label [for]="cle() + '-aide'">Texte d’aide <span class="facultatif">(facultatif)</span></label>
+    <input [id]="cle() + '-aide'" type="text" autocomplete="off" [formField]="q.aide"
+      [attr.aria-invalid]="enErreur(q.aide)" [attr.aria-describedby]="cle() + '-erreur-aide'" />
+    @if (q.aide().touched() && q.aide().errors()[0]; as erreur) {
+      <small [id]="cle() + '-erreur-aide'" class="erreur-champ">{{ erreur.message }}</small>
+    }
+  </div>
+
+  <label class="case">
+    <input type="checkbox" [formField]="q.obligatoire" />
+    Réponse obligatoire
+  </label>
+  @if (verrouille()) {
+    <p [id]="cle() + '-verrou'" class="aide">Type et caractère obligatoire figés : le questionnaire est utilisé par une campagne.</p>
+  }
+
+  @if (avecOptions()) {
+    <fieldset class="options">
+      <legend>Choix proposés</legend>
+      <ol>
+        @for (option of valeur().options; track $index; let i = $index, premier = $first, dernier = $last) {
+          <li>
+            <label class="sr-only" [for]="cle() + '-option-' + i">Choix {{ i + 1 }}</label>
+            <input [id]="cle() + '-option-' + i" type="text" autocomplete="off" [formField]="q.options[i].libelle"
+              [placeholder]="'Choix ' + (i + 1)"
+              [attr.aria-invalid]="q.options().touched() && q.options().invalid() && !option.libelle.trim()" />
+            @if (!verrouille()) {
+              <span class="boutons-icones">
+                <button type="button" [disabled]="premier" (click)="deplacerOption(i, -1)"
+                  [attr.aria-label]="'Monter le choix ' + (i + 1)"><i class="pi pi-arrow-up" aria-hidden="true"></i></button>
+                <button type="button" [disabled]="dernier" (click)="deplacerOption(i, 1)"
+                  [attr.aria-label]="'Descendre le choix ' + (i + 1)"><i class="pi pi-arrow-down" aria-hidden="true"></i></button>
+                <button type="button" (click)="retirerOption(i)"
+                  [attr.aria-label]="'Retirer le choix ' + (i + 1)"><i class="pi pi-times" aria-hidden="true"></i></button>
+              </span>
+            }
+          </li>
+        }
+      </ol>
+      @if (q.options().touched() && q.options().errors()[0]; as erreur) {
+        <p class="erreur-champ" role="alert">{{ erreur.message }}</p>
+      }
+      @if (!verrouille() && valeur().options.length < maxOptions) {
+        <button type="button" class="lien-action" (click)="ajouterOption()">
+          <i class="pi pi-plus" aria-hidden="true"></i>Ajouter un choix
+        </button>
+      }
+    </fieldset>
+  }
+
+  @if (!verrouille()) {
+    <div class="actions" role="group" [attr.aria-label]="'Ordre de la question ' + numero()">
+      <button type="button" class="lien-action" [disabled]="premiere()" (click)="deplacee.emit(-1)">
+        <i class="pi pi-arrow-up" aria-hidden="true"></i>Monter
+      </button>
+      <button type="button" class="lien-action" [disabled]="derniere()" (click)="deplacee.emit(1)">
+        <i class="pi pi-arrow-down" aria-hidden="true"></i>Descendre
+      </button>
+      <button type="button" class="lien-action retirer" (click)="retiree.emit()">
+        <i class="pi pi-trash" aria-hidden="true"></i>Retirer la question
+      </button>
+    </div>
+  }
+</fieldset>

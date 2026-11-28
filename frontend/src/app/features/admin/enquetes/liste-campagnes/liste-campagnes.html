@@ -1,0 +1,59 @@
+<app-page-admin titre="Campagnes d’enquête"
+  introduction="Programmez une enquête auprès des alumni, des étudiants ou du personnel, suivez les réponses et relancez les retardataires.">
+  <a actionsPage class="bouton principal" routerLink="/admin/enquetes/campagnes/nouvelle">
+    <i class="pi pi-plus" aria-hidden="true"></i>Nouvelle campagne
+  </a>
+
+  <div class="onglets" role="group" aria-label="Campagnes affichées">
+    <button type="button" [attr.aria-pressed]="!archivees()" (click)="afficher(false)">En cours</button>
+    <button type="button" [attr.aria-pressed]="archivees()" (click)="afficher(true)">Archivées</button>
+  </div>
+
+  @if (erreurChargement()) {
+    <div class="etat" role="alert">
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <h2>Les campagnes n’ont pas pu être chargées</h2>
+      <button type="button" class="bouton" (click)="charger()">Réessayer</button>
+    </div>
+  } @else if (resultat(); as page) {
+    @if (page.contenu.length === 0) {
+      <div class="etat">
+        <i class="pi pi-send" aria-hidden="true"></i>
+        @if (archivees()) {
+          <h2>Aucune campagne archivée</h2>
+          <p>Une campagne clôturée s’archive depuis sa page.</p>
+        } @else {
+          <h2>Aucune campagne en cours</h2>
+          <p>Créez une campagne à partir d’un questionnaire de la bibliothèque.</p>
+        }
+      </div>
+    } @else {
+      <ul class="liste" aria-label="Campagnes">
+        @for (campagne of page.contenu; track campagne.id) {
+          <li class="ligne-carte carte-cliquable">
+            <div class="entete-ligne">
+              <h2><a class="lien-etire" [routerLink]="['/admin/enquetes/campagnes', campagne.id]">{{ campagne.titre }}</a></h2>
+              <span class="statut" [class]="campagne.statut">{{ libelles[campagne.statut] }}</span>
+              @if (campagne.anonyme) { <span class="statut"><i class="pi pi-eye-slash" aria-hidden="true"></i>Anonyme</span> }
+            </div>
+            <p class="details">
+              {{ campagne.questionnaire }} · du {{ campagne.dateOuverture | date: 'd MMM y' }}
+              au {{ campagne.dateCloture | date: 'd MMM y' }}
+            </p>
+            @if (campagne.statut !== 'BROUILLON' && campagne.statut !== 'PROGRAMMEE') {
+              <p class="details">
+                {{ campagne.nombreSoumises }} réponse{{ campagne.nombreSoumises > 1 ? 's' : '' }} sur
+                {{ campagne.nombreInvites }} invité{{ campagne.nombreInvites > 1 ? 's' : '' }}
+                ({{ taux(campagne.nombreSoumises, campagne.nombreInvites) }} %)
+              </p>
+            }
+          </li>
+        }
+      </ul>
+      <app-pagination-admin [page]="page.page" [totalPages]="page.totalPages" libelle="Pages de campagnes"
+        (changer)="changerPage($event)" />
+    }
+  } @else {
+    <div class="squelette" aria-busy="true" aria-label="Chargement des campagnes"></div>
+  }
+</app-page-admin>

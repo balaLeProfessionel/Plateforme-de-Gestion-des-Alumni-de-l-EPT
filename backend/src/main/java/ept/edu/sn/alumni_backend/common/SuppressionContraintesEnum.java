@@ -43,7 +43,12 @@ public class SuppressionContraintesEnum implements ApplicationRunner {
         "candidature_emploi.candidature_emploi_statut_check",
         "historique_candidature_emploi.historique_candidature_emploi_statut_check",
         "mobilite.mobilite_statut_check",
-        "mobilite.mobilite_type_mobilite_check");
+        "mobilite.mobilite_type_mobilite_check",
+        "questions_enquete.questions_enquete_type_check",
+        "campagnes_enquete.campagnes_enquete_statut_check",
+        "campagne_enquete_role.campagne_enquete_role_role_check",
+        "campagne_enquete_classe.campagne_enquete_classe_classe_check",
+        "relances_enquete.relances_enquete_type_check");
 
     /**
      * Colonnes devenues facultatives : ddl-auto=update ne relâche jamais un NOT NULL déjà posé.

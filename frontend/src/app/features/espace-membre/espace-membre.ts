@@ -131,6 +131,11 @@ export class EspaceMembre implements OnDestroy {
           libelle: 'Modération des offres', icone: 'pi-megaphone', route: '/admin/offres-emploi', exact: false,
           compteur: this.compteurOffresEmploi.nombre(), libelleCompteur: 'offres d’emploi à modérer',
         }] : [] },
+      { titre: 'Enquêtes', liens: peut('GERER_ENQUETES')
+        ? [
+        { libelle: 'Campagnes', icone: 'pi-send', route: '/admin/enquetes/campagnes', exact: false },
+        { libelle: 'Questionnaires', icone: 'pi-clipboard', route: '/admin/enquetes/questionnaires', exact: false },
+      ] : [] },
       { titre: 'Mobilités', liens: peut('GERER_MOBILITES')
         ? [{ libelle: 'Offres de mobilité', icone: 'pi-globe', route: '/admin/mobilites/offres', exact: false },
           { libelle: 'Suivi des mobilités', icone: 'pi-eye', route: '/admin/mobilites/suivi', exact: false },
@@ -162,7 +167,6 @@ export class EspaceMembre implements OnDestroy {
   });
   protected readonly rubriquesAVenir = computed<readonly RubriqueAVenir[]>(() => this.administration() ? [
     { libelle: 'Statistiques', icone: 'pi-chart-bar' },
-    { libelle: 'Enquêtes', icone: 'pi-clipboard' },
   ] : []);
   /**
    * La barre du bas garde quatre entrées (Accueil, Annuaire, Événements, Menu) : le reste passe par le panneau

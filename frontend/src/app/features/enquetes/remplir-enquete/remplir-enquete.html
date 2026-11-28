@@ -1,0 +1,65 @@
+<div class="enquete-page">
+  <app-bouton-retour secours="/accueil" />
+
+  @if (erreurChargement(); as texte) {
+    <div class="etat" role="alert"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i><h1>{{ texte }}</h1></div>
+  } @else if (enquete(); as e) {
+    <header class="entete">
+      <h1>{{ e.titre }}</h1>
+      @if (e.description) { <p class="introduction">{{ e.description }}</p> }
+      <p class="meta">
+        @if (e.anonyme) { <span><i class="pi pi-eye-slash" aria-hidden="true"></i>Réponses anonymes</span> }
+        <span><i class="pi pi-calendar" aria-hidden="true"></i>Jusqu’au {{ e.dateCloture | date: 'd MMMM y, HH:mm' }}</span>
+      </p>
+    </header>
+
+    @if (soumise()) {
+      <div class="etat merci" id="merci" tabindex="-1" role="status">
+        <i class="pi pi-check-circle" aria-hidden="true"></i>
+        <h2>Merci pour votre réponse</h2>
+        <p>Elle a été envoyée le {{ e.soumiseLe | date: 'd MMMM y à HH:mm' }}. Elle ne se modifie plus.</p>
+      </div>
+    } @else if (fermee()) {
+      <div class="etat"><i class="pi pi-lock" aria-hidden="true"></i><h2>Cette enquête est clôturée</h2>
+        <p>Les réponses ne sont plus acceptées.</p></div>
+    } @else {
+      @let s = e.sections[section()];
+      <form class="carte" (submit)="$event.preventDefault()" novalidate aria-labelledby="titre-section">
+        <p class="progression">Section {{ section() + 1 }} sur {{ e.sections.length }}</p>
+        <h2 id="titre-section" tabindex="-1">{{ s.titre }}</h2>
+        @if (s.description) { <p class="introduction">{{ s.description }}</p> }
+
+        <div class="questions">
+          @for (q of s.questions; track q.id; let j = $index) {
+            <app-question-enquete [champ]="formulaire.reponses[debuts()[section()] + j]" [question]="q"
+              [numero]="debuts()[section()] + j + 1" />
+          }
+        </div>
+
+        @if (erreurEnvoi(); as texte) { <p class="message erreur" role="alert">{{ texte }}</p> }
+
+        <div class="navigation">
+          @if (section() > 0) {
+            <button type="button" class="bouton" (click)="precedente()"><i class="pi pi-arrow-left" aria-hidden="true"></i>Précédente</button>
+          }
+          @if (derniere()) {
+            <button type="button" class="bouton principal" [disabled]="envoiEnCours()" (click)="envoyer()">
+              <i class="pi pi-send" aria-hidden="true"></i>Envoyer mes réponses</button>
+          } @else {
+            <button type="button" class="bouton principal" (click)="suivante()">Suivante<i class="pi pi-arrow-right" aria-hidden="true"></i></button>
+          }
+        </div>
+        <p class="sauvegarde" role="status">
+          @switch (etatSauvegarde()) {
+            @case ('en-cours') { Enregistrement du brouillon… }
+            @case ('enregistre') { <i class="pi pi-check" aria-hidden="true"></i> Brouillon enregistré à {{ enregistreLe() | date: 'HH:mm' }} }
+            @case ('echec') { Le brouillon n’a pas pu être enregistré : vos réponses restent sur cette page. }
+            @default { Vos réponses sont enregistrées au fil de la saisie ; l’envoi est définitif. }
+          }
+        </p>
+      </form>
+    }
+  } @else {
+    <div class="squelette" aria-busy="true" aria-label="Chargement de l’enquête"></div>
+  }
+</div>

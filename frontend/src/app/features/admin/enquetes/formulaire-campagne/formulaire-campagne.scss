@@ -1,0 +1,21 @@
+.bandeau {
+  display: flex; gap: 0.5rem; align-items: flex-start; margin: 0 0 1rem; padding: 0.7rem 0.9rem;
+  border-radius: var(--ept-radius-sm); background: var(--ept-primary-light); color: var(--ept-primary-dark); font-size: 0.9rem;
+  i { margin-top: 0.15rem; }
+}
+.facultatif { color: var(--ept-text-secondary); font-weight: 400; }
+.large { grid-column: 1 / -1; }
+
+.groupe {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; min-width: 0; margin: 0 0 1rem; padding: 0; border: 0;
+  legend { width: 100%; margin-bottom: 0.4rem; padding: 0; color: var(--ept-primary-dark); font-size: 0.85rem; font-weight: 600; }
+  .erreur-champ { flex-basis: 100%; }
+}
+
+.case {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.2rem; color: var(--ept-primary-dark); font-size: 0.9rem;
+  input { width: 1.1rem; height: 1.1rem; accent-color: var(--ept-primary); }
+  input:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+}
+
+.population { margin: 1rem 0 0; color: var(--ept-text-secondary); font-size: 0.9rem; strong { color: var(--ept-primary-dark); } }

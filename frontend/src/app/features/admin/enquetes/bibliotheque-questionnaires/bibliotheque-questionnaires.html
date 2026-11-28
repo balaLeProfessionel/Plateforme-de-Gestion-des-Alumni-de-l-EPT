@@ -1,0 +1,73 @@
+<app-page-admin titre="Questionnaires d’enquête"
+  introduction="Composez les questionnaires de vos enquêtes. Un questionnaire se réutilise en le dupliquant ; le modèle « Insertion » est fourni d’office.">
+  <a actionsPage class="bouton principal" routerLink="/admin/enquetes/questionnaires/nouveau">
+    <i class="pi pi-plus" aria-hidden="true"></i>Nouveau questionnaire
+  </a>
+
+  @if (message(); as texte) { <p class="message" role="status">{{ texte }}</p> }
+
+  @if (erreurChargement()) {
+    <div class="etat" role="alert">
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <h2>Les questionnaires n’ont pas pu être chargés</h2>
+      <button type="button" class="bouton" (click)="charger()">Réessayer</button>
+    </div>
+  } @else if (resultat(); as page) {
+    @if (page.contenu.length === 0) {
+      <div class="etat">
+        <i class="pi pi-clipboard" aria-hidden="true"></i>
+        <h2>Aucun questionnaire</h2>
+        <p>Créez votre premier questionnaire avec le bouton « Nouveau questionnaire ».</p>
+      </div>
+    } @else {
+      <ul class="liste" aria-label="Questionnaires">
+        @for (questionnaire of page.contenu; track questionnaire.id) {
+          <li class="questionnaire carte-cliquable">
+            <div class="entete-ligne">
+              <h2><a class="lien-etire" [routerLink]="['/admin/enquetes/questionnaires', questionnaire.id]">{{ questionnaire.titre }}</a></h2>
+              @if (questionnaire.modele) { <span class="pastille modele">Modèle</span> }
+              @if (questionnaire.verrouille) {
+                <span class="pastille verrou"><i class="pi pi-lock" aria-hidden="true"></i>Utilisé par une campagne</span>
+              }
+            </div>
+            @if (questionnaire.description) { <p class="description">{{ questionnaire.description }}</p> }
+            <p class="details">
+              {{ questionnaire.nombreSections }} {{ questionnaire.nombreSections > 1 ? 'sections' : 'section' }} ·
+              {{ questionnaire.nombreQuestions }} {{ questionnaire.nombreQuestions > 1 ? 'questions' : 'question' }} ·
+              modifié le {{ questionnaire.modifieLe | date: 'd MMMM y' }}
+            </p>
+
+            @if (erreurLigne()?.id === questionnaire.id) {
+              <p class="message erreur" role="alert">{{ erreurLigne()?.message }}</p>
+            }
+
+            @if (aSupprimer() === questionnaire.id) {
+              <div class="confirmation" role="group" [attr.aria-label]="'Confirmer la suppression de ' + questionnaire.titre">
+                <p>Supprimer définitivement ce questionnaire ?</p>
+                <button type="button" class="bouton danger" [disabled]="actionEnCours() === questionnaire.id"
+                  (click)="supprimer(questionnaire)">Supprimer</button>
+                <button type="button" class="bouton" (click)="aSupprimer.set(null)">Annuler</button>
+              </div>
+            } @else {
+              <div class="actions">
+                <button type="button" class="bouton" [disabled]="actionEnCours() === questionnaire.id" (click)="dupliquer(questionnaire)">
+                  <i class="pi pi-copy" aria-hidden="true"></i>Dupliquer<span class="sr-only"> {{ questionnaire.titre }}</span>
+                </button>
+                @if (!questionnaire.modele && !questionnaire.verrouille) {
+                  <button type="button" class="bouton" [disabled]="actionEnCours() === questionnaire.id"
+                    (click)="aSupprimer.set(questionnaire.id)">
+                    <i class="pi pi-trash" aria-hidden="true"></i>Supprimer<span class="sr-only"> {{ questionnaire.titre }}</span>
+                  </button>
+                }
+              </div>
+            }
+          </li>
+        }
+      </ul>
+      <app-pagination-admin [page]="page.page" [totalPages]="page.totalPages" libelle="Pages de questionnaires"
+        (changer)="changerPage($event)" />
+    }
+  } @else {
+    <div class="squelette" aria-busy="true" aria-label="Chargement des questionnaires"></div>
+  }
+</app-page-admin>

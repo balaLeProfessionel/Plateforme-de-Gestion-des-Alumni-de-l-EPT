@@ -1,0 +1,75 @@
+<app-page-admin [titre]="campagne()?.titre ?? 'Campagne'" [parents]="parents">
+  @if (erreurChargement(); as texte) {
+    <div class="etat" role="alert"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i><h2>{{ texte }}</h2></div>
+  } @else if (campagne(); as c) {
+    @if (message(); as texte) { <p #zoneMessage class="message" role="status" tabindex="-1">{{ texte }}</p> }
+    @if (erreur(); as texte) { <p class="message erreur" role="alert">{{ texte }}</p> }
+
+    <div class="carte resume">
+      <div class="entete-ligne">
+        <span class="statut" [class]="c.statut">{{ libellesStatut[c.statut] }}</span>
+        @if (c.anonyme) { <span class="statut"><i class="pi pi-eye-slash" aria-hidden="true"></i>Anonyme</span> }
+      </div>
+      @if (c.description) { <p class="description">{{ c.description }}</p> }
+      <dl class="infos">
+        <div><dt>Questionnaire</dt><dd><a [routerLink]="['/admin/enquetes/questionnaires', c.questionnaire.id]">{{ c.questionnaire.titre }}</a>
+          ({{ c.questionnaire.nombreQuestions }} questions)</dd></div>
+        <div><dt>Période</dt><dd>du {{ c.dateOuverture | date: 'd MMMM y, HH:mm' }} au {{ c.dateCloture | date: 'd MMMM y, HH:mm' }}</dd></div>
+        <div><dt>Public</dt><dd>{{ publics() }}@if (filieres()) { · {{ filieres() }} }
+          @if (c.ciblage.promotions.length) { · promotions {{ c.ciblage.promotions.join(', ') }} }
+          @if (classes()) { · {{ classes() }} }</dd></div>
+        @if (c.statut !== 'BROUILLON' && c.statut !== 'PROGRAMMEE') {
+          <div><dt>Participation</dt><dd>{{ c.nombreInvites }} invité{{ c.nombreInvites > 1 ? 's' : '' }} · {{ c.nombreSoumises }} réponse{{ c.nombreSoumises > 1 ? 's' : '' }}
+            · {{ c.nombreEnCours }} en cours de saisie</dd></div>
+        }
+      </dl>
+
+      @if (aConfirmer(); as action) {
+        <div class="confirmation" role="group" aria-label="Confirmer l’action">
+          <p>{{ confirmations[action] }}</p>
+          <button type="button" class="bouton" [class.danger]="action !== 'programmer'" [class.principal]="action === 'programmer'"
+            [disabled]="enCours()" (click)="executer(action)">Confirmer</button>
+          <button type="button" class="bouton" (click)="aConfirmer.set(null)">Annuler</button>
+        </div>
+      } @else if (c.statut !== 'ARCHIVEE') {
+        <div class="actions" role="group" aria-label="Actions sur la campagne">
+          <a class="bouton" [routerLink]="['/admin/enquetes/campagnes', c.id, 'modifier']"><i class="pi pi-pencil" aria-hidden="true"></i>Modifier</a>
+          @switch (c.statut) {
+            @case ('BROUILLON') {
+              <button type="button" class="bouton principal" [disabled]="enCours()" (click)="demander('programmer')"><i class="pi pi-calendar-plus" aria-hidden="true"></i>Programmer</button>
+            }
+            @case ('PROGRAMMEE') {
+              <button type="button" class="bouton" [disabled]="enCours()" (click)="demander('brouillon')"><i class="pi pi-undo" aria-hidden="true"></i>Repasser en brouillon</button>
+            }
+            @case ('OUVERTE') {
+              <button type="button" class="bouton" [disabled]="enCours()" (click)="demander('relancer')"><i class="pi pi-bell" aria-hidden="true"></i>Relancer maintenant</button>
+              <button type="button" class="bouton" [disabled]="enCours()" (click)="demander('cloturer')"><i class="pi pi-stop-circle" aria-hidden="true"></i>Clôturer</button>
+            }
+            @case ('CLOTUREE') {
+              <button type="button" class="bouton" [disabled]="enCours()" (click)="demander('archiver')"><i class="pi pi-box" aria-hidden="true"></i>Archiver</button>
+            }
+          }
+          @if (c.statut === 'BROUILLON' || c.statut === 'PROGRAMMEE') {
+            <button type="button" class="bouton" [disabled]="enCours()" (click)="demander('supprimer')"><i class="pi pi-trash" aria-hidden="true"></i>Supprimer</button>
+          }
+        </div>
+      }
+    </div>
+
+    @if (c.envois.length) {
+      <div class="carte">
+        <h2>Envois</h2>
+        <ul class="envois">
+          @for (envoi of c.envois; track $index) {
+            <li><span>{{ libellesEnvoi[envoi.type] }}</span>
+              <span class="details">{{ envoi.envoyeeLe | date: 'd MMM y, HH:mm' }} · {{ envoi.nombreDestinataires }} destinataire{{ envoi.nombreDestinataires > 1 ? 's' : '' }}</span></li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (avecResultats()) { <app-resultats-campagne [campagneId]="c.id" /> }
+  } @else {
+    <div class="squelette" aria-busy="true" aria-label="Chargement de la campagne"></div>
+  }
+</app-page-admin>
