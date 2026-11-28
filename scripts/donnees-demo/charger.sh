@@ -44,4 +44,6 @@ for n in 301 302 303; do contenu_pdf "Convention de stage signee - demonstration
 for n in 501 503; do contenu_pdf "Rapport de stage - demonstration" > "$pdfs/documents/rapports/f0000000-0000-4000-8000-000000000$n.pdf"; done
 tar -C "$pdfs" -cf - . | MSYS_NO_PATHCONV=1 docker exec -i alumni-api tar -C /data/alumni/photos -xf -
 docker exec -i alumni-db psql -q -v ON_ERROR_STOP=1 -U root -d alumni_db < "$dossier/donnees-demo-stages.sql"
+# Enquêtes : questionnaires, campagnes dans tous les statuts, invitations, réponses, relances et notifications.
+docker exec -i alumni-db psql -q -v ON_ERROR_STOP=1 -U root -d alumni_db < "$dossier/donnees-demo-enquetes.sql"
 echo "Données de démonstration chargées."

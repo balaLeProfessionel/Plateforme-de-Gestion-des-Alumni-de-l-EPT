@@ -69,3 +69,18 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
   - stages à chaque étape : convention, évaluation et rapport complets (Coumba Diagne, Yacine Diouf l'an dernier),
     évaluation en brouillon et rapport attendu (Alassane Diallo), PFE en cours avec convention à compléter (Elhadji
     Kane), déclaration en attente (Khoudia Seck) ; une sollicitation dans l'historique.
+- Module enquêtes (`donnees-demo-enquetes.sql`, chargé en dernier) :
+  - 5 questionnaires dans la bibliothèque : insertion des diplômés (12 questions, les 7 types), satisfaction des élèves,
+    bilan de stage, besoins en formation continue, et retour sur la Journée des anciens (le seul encore modifiable) ;
+  - 6 campagnes, une par statut, datées par rapport au jour du chargement :
+    - ouvertes : « Enquête d'insertion 2026 » (alumni des promotions 2018 à 2024, nominative, relance manuelle faite)
+      et « Satisfaction des élèves » (tous les étudiants, anonyme, clôture dans trois jours, rappel J-7 parti) ;
+    - programmée : « Besoins en formation continue » (ouverture dans quatre jours) ;
+    - brouillon : « Retour sur la Journée des anciens » ;
+    - clôturée : « Bilan des stages d'été » (DIC2 et DIC3) ;
+    - archivée : « Enquête d'insertion 2025 » ;
+  - les invitations suivent les règles du serveur (comptes actifs à l'adresse vérifiée) ; seuls les comptes de
+    démonstration répondent (envoyées ou en cours de saisie), avec des réponses cohérentes (secteur selon la filière,
+    salaire selon le pays et l'ancienneté). Les autres comptes invités, dont le compte modèle s'il est concerné, voient
+    l'enquête dans le bandeau de l'accueil et dans la cloche ;
+  - pour les modifier : éditer `generer-sql-enquetes.py` puis `python generer-sql-enquetes.py donnees-demo-enquetes.sql`.
