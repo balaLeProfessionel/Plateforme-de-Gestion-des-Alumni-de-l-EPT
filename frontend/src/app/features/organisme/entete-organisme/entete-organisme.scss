@@ -1,5 +1,5 @@
 :host { display: block; }
-.entete { overflow: hidden; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-lg); background: white; }
+.entete { overflow: hidden; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-lg); background: var(--ept-surface); }
 
 /* Bandeau bleu nuit : quadrillage léger façon plan d'ingénieur, halo ciel à droite. */
 .bandeau { height: 8.5rem;
@@ -21,22 +21,22 @@ h1 { margin: 0; overflow-wrap: anywhere; color: var(--ept-primary-dark); font-si
 
 .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; }
 .bouton { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.55rem 1rem; border: 1px solid var(--ept-primary);
-  border-radius: var(--ept-radius-sm); background: white; color: var(--ept-primary); font-weight: 700; text-decoration: none; white-space: nowrap; }
-.bouton:hover { background: #f1f7fa; }
-.bouton.principal { background: var(--ept-primary); color: white; }
-.bouton.principal:hover { background: var(--ept-primary-dark); }
+  border-radius: var(--ept-radius-sm); background: var(--ept-surface); color: var(--ept-primary); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.bouton:hover { background: var(--ept-primary-light); }
+.bouton.principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
+.bouton.principal:hover { background: var(--ept-primary-hover); }
 .bouton:focus-visible, .voir:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 3px; }
 button.bouton { font: inherit; font-weight: 700; cursor: pointer; }
 button.bouton:disabled { cursor: wait; opacity: 0.7; }
 .erreur-ecriture { margin: 0; padding: 0 1.75rem 0.9rem; color: var(--ept-error-dark); font-size: 0.9rem; text-align: right; }
 
 /* Place dans le réseau EPT : visages empilés et une phrase. */
-.reseau { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.75rem; border-top: 1px solid var(--ept-border); background: #f4f9fb; }
+.reseau { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.75rem; border-top: 1px solid var(--ept-border); background: var(--ept-primary-light); }
 .visages { display: inline-flex; flex: 0 0 auto; align-items: center; }
 .visages > * { margin-left: -0.6rem; border: 2px solid #f4f9fb; border-radius: 50%; }
 .visages > :first-child { margin-left: 0; }
 .autres { display: inline-grid; width: 2.4rem; height: 2.4rem; box-sizing: border-box; place-items: center; background: var(--ept-primary);
-  color: white; font-size: 0.75rem; font-weight: 700; }
+  color: var(--ept-text-on-primary); font-size: 0.75rem; font-weight: 700; }
 .reseau p { flex: 1; min-width: 0; margin: 0; color: var(--ept-primary-dark); font-weight: 600; }
 .voir { flex: 0 0 auto; color: var(--ept-primary); font-weight: 700; text-underline-offset: 3px; }
 

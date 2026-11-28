@@ -142,7 +142,7 @@ a.nom-membre::after { position: absolute; inset: 0; content: ''; }
   place-items: center;
   border-radius: 50%;
   background: var(--ept-primary);
-  color: var(--ept-text-on-dark);
+  color: var(--ept-text-on-primary);
 }
 
 .ajout { display: grid; gap: 0.5rem; padding-bottom: 0.75rem; }
@@ -165,7 +165,7 @@ a.nom-membre::after { position: absolute; inset: 0; content: ''; }
   span { flex: 1 1 100%; }
 }
 
-.danger.plein { background: var(--ept-error); color: #fff; }
+.danger.plein { background: var(--ept-error); color: var(--ept-text-on-primary); }
 .danger.plein:hover:not(:disabled) { background: var(--ept-error-dark); }
 
 .bandeau { margin: 0 1.25rem; padding: 0.6rem 0.9rem; border-radius: var(--ept-radius-sm); font-size: 0.875rem; }

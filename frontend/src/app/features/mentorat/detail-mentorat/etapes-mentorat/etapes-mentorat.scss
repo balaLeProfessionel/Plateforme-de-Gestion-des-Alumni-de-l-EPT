@@ -66,7 +66,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px sol
   font-size: 0.85rem;
   font-weight: 700;
 
-  .franchie & { border-color: var(--ept-success); background: var(--ept-success); color: white; }
+  .franchie & { border-color: var(--ept-success); background: var(--ept-success); color: var(--ept-text-on-primary); }
 }
 
 .contenu { display: grid; gap: 0.3rem; min-width: 0; justify-items: start; }
@@ -99,8 +99,8 @@ button {
   font-weight: 700;
   cursor: pointer;
 
-  &.principal { background: var(--ept-primary); color: white; }
-  &.secondaire { background: white; color: var(--ept-primary); }
+  &.principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
+  &.secondaire { background: var(--ept-surface); color: var(--ept-primary); }
   &.lien { min-height: 2.25rem; padding: 0.25rem 0; border: 0; background: none; color: var(--ept-text-secondary); text-decoration: underline; }
   &:disabled { opacity: 0.6; cursor: wait; }
 }

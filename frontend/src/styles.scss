@@ -56,11 +56,65 @@
   --ept-radius-lg: 18px;
   // Ombres
   --ept-shadow: 0 2px 8px rgba(1, 67, 101, 0.08);
+  // Barre latérale et navigation mobile : fond propre, distinct de --ept-primary (qui s’éclaircit en sombre).
+  --ept-nav-fond: var(--ept-primary);
+  --ept-nav-bord: var(--ept-primary-dark);
+  // Rôles séparés pour le thème sombre, où un même bleu ne peut pas servir de texte et de fond :
+  // fond de marque (bandeaux, en-têtes : reste foncé, texte blanc), texte sur un bouton --ept-primary, survol de ce bouton.
+  --ept-fond-marque: #012E45;
+  --ept-text-on-primary: #FFFFFF;
+  --ept-primary-hover: #012E45;
+}
+
+/*
+ * Thème sombre (ThemeService pose .theme-sombre sur <html>). Bleu nuit aux couleurs de l’EPT plutôt qu’un gris neutre.
+ * Les jetons gardent leur rôle : --ept-primary reste la couleur des liens et des boutons (plus claire ici, avec un texte
+ * foncé dessus : --ept-text-on-primary), --ept-primary-dark celle des titres, --ept-fond-marque celle des bandeaux (texte
+ * --ept-text-on-dark, blanc dans les deux thèmes). Contrastes visés : AA (4,5:1) sur --ept-surface.
+ */
+:root.theme-sombre {
+  --ept-bg: #0B1B26;
+  --ept-surface: #11283A;
+  --ept-squelette: #1A3448;
+
+  --ept-primary: #6CC3E6;
+  --ept-primary-dark: #DCEAF2;
+  --ept-primary-light: #1B3B52;
+  --ept-sky-text-on: #08202E;
+  --ept-focus-clair: #73DBF2;
+
+  --ept-gold: #D9A75B;
+  --ept-gold-light: #3A2E1A;
+  --ept-gold-dark: #F0C987;
+
+  --ept-error: #E57F7F;
+  --ept-error-light: #3D1F24;
+  --ept-error-dark: #F4B4B4;
+
+  --ept-success: #5CC596;
+  --ept-success-light: #163A2D;
+  --ept-success-dark: #A3E3C4;
+
+  --ept-text: #E6EEF3;
+  --ept-text-secondary: #A3B7C5;
+  --ept-text-on-dark: #FFFFFF;
+  --ept-text-on-primary: #08202E;
+  --ept-primary-hover: #93D6EE;
+  --ept-fond-marque: #0E2433;
+  --ept-border: #23435A;
+  --ept-border-champ: #6F8DA3;
+
+  --ept-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --ept-nav-fond: #0E2433;
+  --ept-nav-bord: #1B3A4F;
 }
 
 * {
   box-sizing: border-box;
 }
+
+/* Logo de l’école (encre noire sur fond transparent) : passé en blanc sur les fonds sombres du thème sombre. */
+:root.theme-sombre img[src$='logo-ept.png'] { filter: invert(1); }
 
 /*
  * Barres de défilement de tout le site : un fin trait arrondi, sans flèches ni rail (même style que la messagerie).
@@ -99,7 +153,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   background: var(--ept-primary);
   border: none;
-  color: var(--ept-text-on-dark);
+  color: var(--ept-text-on-primary);
   font-family: var(--ept-font-heading);
   font-weight: 600;
   font-size: 1rem;
@@ -109,7 +163,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: background 0.15s;
 
   &:hover:not(:disabled) {
-    background: var(--ept-primary-dark);
+    background: var(--ept-primary-hover);
   }
 
   &:focus-visible {

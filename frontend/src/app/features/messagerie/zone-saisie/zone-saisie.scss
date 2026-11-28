@@ -48,10 +48,10 @@ textarea {
   border: 0;
   border-radius: 0.9rem;
   background: var(--ept-primary);
-  color: var(--ept-text-on-dark);
+  color: var(--ept-text-on-primary);
   cursor: pointer;
 
-  &:hover:not(:disabled) { background: var(--ept-primary-dark); }
+  &:hover:not(:disabled) { background: var(--ept-primary-hover); }
   &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
   &:disabled { background: var(--ept-primary-light); color: var(--ept-text-secondary); cursor: default; }
 }

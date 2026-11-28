@@ -30,7 +30,7 @@ fieldset:disabled label { cursor: default; }
   &.erreur { background: var(--ept-error-light); color: var(--ept-error-dark); } }
 .boutons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .bouton { min-height: 2.6rem; padding: 0.5rem 1rem; border: 1px solid var(--ept-primary); border-radius: 8px; background: var(--ept-surface); color: var(--ept-primary); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
-  &.principal { background: var(--ept-primary); color: var(--ept-text-on-dark); }
+  &.principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
   &[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--ept-sky); }
   &:disabled { opacity: 0.6; cursor: default; }
   &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; } }

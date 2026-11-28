@@ -63,7 +63,7 @@ const AUDIENCES: readonly { valeur: AudiencePublication; libelle: string }[] = [
   `,
   styles: `
     dialog { box-sizing: border-box; width: min(32rem, calc(100vw - 2rem)); padding: 1.5rem; border: 0; border-radius: var(--ept-radius-lg);
-      background: var(--ept-surface); color: var(--ept-text, #1d2a33); box-shadow: 0 20px 50px rgb(1 67 101 / 18%); }
+      background: var(--ept-surface); color: var(--ept-text, var(--ept-primary-dark)); box-shadow: 0 20px 50px rgb(1 67 101 / 18%); }
     dialog::backdrop { background: rgb(1 30 48 / 35%); backdrop-filter: blur(3px); }
     header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
     h2 { margin: 0; color: var(--ept-primary-dark); font-family: var(--ept-font-heading); font-size: 1.25rem; }
@@ -73,7 +73,7 @@ const AUDIENCES: readonly { valeur: AudiencePublication; libelle: string }[] = [
     .pastilles { display: flex; flex-wrap: wrap; gap: .45rem; }
     .pastilles label { position: relative; display: inline-flex; align-items: center; min-height: 2.25rem; padding: .25rem .9rem;
       border-radius: 999px; background: var(--ept-bg); color: var(--ept-primary-dark); font-size: .9rem; cursor: pointer; }
-    .pastilles label.choisi { background: var(--ept-primary); color: #fff; }
+    .pastilles label.choisi { background: var(--ept-primary); color: var(--ept-text-on-primary); }
     .pastilles input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
     .pastilles label:has(input:focus-visible) { outline: 2px solid var(--ept-sky); outline-offset: 2px; }
     .public { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }

@@ -40,7 +40,7 @@ import { analyserMarkdown } from './markdown';
     }
   `,
   styles: `
-    :host { display: block; color: #22323d; font-size: 1.05rem; line-height: 1.75; overflow-wrap: anywhere; }
+    :host { display: block; color: var(--ept-primary-dark); font-size: 1.05rem; line-height: 1.75; overflow-wrap: anywhere; }
     p, ul, ol, blockquote { margin: 0 0 1.1em; }
     h2, h3 { margin: 1.6em 0 .5em; color: var(--ept-primary-dark); font-family: var(--ept-font-heading); line-height: 1.3; }
     h2 { font-size: 1.3rem; }
@@ -48,7 +48,7 @@ import { analyserMarkdown } from './markdown';
     :host > :first-child { margin-top: 0; }
     ul, ol { padding-left: 1.4em; }
     li + li { margin-top: .3em; }
-    blockquote { padding: .2em 0 .2em 1em; border-left: 3px solid var(--ept-sky); color: #3d5566; font-style: italic; }
+    blockquote { padding: .2em 0 .2em 1em; border-left: 3px solid var(--ept-sky); color: var(--ept-primary-dark); font-style: italic; }
     strong, .gras { font-weight: 650; }
     .italique { font-style: italic; }
     a { color: var(--ept-primary); text-decoration: underline; text-underline-offset: 2px; }

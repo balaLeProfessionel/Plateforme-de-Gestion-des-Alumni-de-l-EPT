@@ -57,11 +57,11 @@
 
 /* Mes messages : bleu ciel pâle, texte marine (heure à 4,5:1 au moins sur ce fond). */
 :host(.de-moi) .bulle {
-  background: #d4eef8;
+  background: var(--ept-primary-light);
   box-shadow: none;
   color: var(--ept-primary);
 
-  time { color: #3f5a6b; }
+  time { color: var(--ept-primary-dark); }
 }
 
 /* Image jointe (20rem) : un liseré fin autour, la légende et l’heure dessous ; la bulle prend sa largeur. */
@@ -181,7 +181,7 @@
     &:disabled { cursor: wait; opacity: 0.7; }
   }
 
-  .danger { border-color: var(--ept-error); background: var(--ept-error); color: #fff; }
+  .danger { border-color: var(--ept-error); background: var(--ept-error); color: var(--ept-text-on-primary); }
   .danger:hover:not(:disabled) { border-color: var(--ept-error-dark); background: var(--ept-error-dark); }
 }
 

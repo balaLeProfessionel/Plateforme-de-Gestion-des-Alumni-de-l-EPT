@@ -4,6 +4,7 @@ import {
   RepartitionInsertion,
 } from '../../core/services/models/statistiques.model';
 import { effectif, nomPays, pourcentage } from './format';
+import { themeActif } from '../../core/theme/theme';
 import { CARTE_MONDE, OptionsGraphique } from './graphique/echarts';
 
 /**
@@ -18,30 +19,35 @@ export const COULEURS_GENIES = ['#1565A0', '#C08A2E', '#4FB8D6', '#7A5BC7', '#D0
 const GRIS_AUTRES = '#9AA7B1';
 const SEQUENCE_CARTE = ['#D6E8F3', '#7FB0D3', '#1565A0', '#012E45'];
 const COULEUR_UNIQUE = '#1565A0';
-const TEXTE = '#536C7D';
-const TEXTE_FORT = '#012E45';
-const GRILLE = '#E0E5E9';
 const POLICE = 'Inter, system-ui, sans-serif';
 
-const BASE = {
-  textStyle: { fontFamily: POLICE, color: TEXTE },
+/** Couleurs neutres des graphiques (texte, grille, fonds), selon le thème ; les couleurs de données ne changent pas. */
+const NEUTRES = {
+  clair: { texte: '#536C7D', texteFort: '#012E45', grille: '#E0E5E9', surface: '#FFFFFF', fondBarre: '#F1F4F6', fondCarte: '#EEF1F3', ombre: 'rgba(1, 67, 101, 0.12)' },
+  sombre: { texte: '#A3B7C5', texteFort: '#E6EEF3', grille: '#23435A', surface: '#11283A', fondBarre: '#1A3448', fondCarte: '#1A3448', ombre: 'rgba(0, 0, 0, 0.45)' },
+};
+/** Lu dans un computed, il le fait recalculer au changement de thème. */
+const n = () => NEUTRES[themeActif()];
+
+const base = () => ({
+  textStyle: { fontFamily: POLICE, color: n().texte },
   animationDuration: 400,
   aria: { enabled: false },
-};
-const INFOBULLE = {
-  backgroundColor: '#FFFFFF',
-  borderColor: GRILLE,
+});
+const infobulle = () => ({
+  backgroundColor: n().surface,
+  borderColor: n().grille,
   borderWidth: 1,
   padding: [8, 12],
-  textStyle: { color: TEXTE_FORT, fontFamily: POLICE, fontSize: 13 },
-  extraCssText: 'box-shadow: 0 4px 14px rgba(1, 67, 101, 0.12); border-radius: 8px;',
-};
-const AXE_DISCRET = {
-  axisLine: { lineStyle: { color: GRILLE } },
+  textStyle: { color: n().texteFort, fontFamily: POLICE, fontSize: 13 },
+  extraCssText: `box-shadow: 0 4px 14px ${n().ombre}; border-radius: 8px;`,
+});
+const axe = () => ({
+  axisLine: { lineStyle: { color: n().grille } },
   axisTick: { show: false },
-  axisLabel: { color: TEXTE, fontSize: 12 },
-  splitLine: { lineStyle: { color: GRILLE, type: 'dashed' as const } },
-};
+  axisLabel: { color: n().texte, fontSize: 12 },
+  splitLine: { lineStyle: { color: n().grille, type: 'dashed' as const } },
+});
 
 interface ParametreInfobulle { dataIndex: number; seriesIndex?: number; name?: string; data?: unknown }
 
@@ -59,11 +65,11 @@ export function couleursDesGenies(noms: readonly string[]): Map<string, string> 
 export function optionsRepartition(lignes: readonly RepartitionInsertion[]): OptionsGraphique {
   const part = (n: number | null, total: number | null) => (n === null || !total ? null : n / total);
   return {
-    ...BASE,
-    legend: { top: 0, left: 0, icon: 'roundRect', itemWidth: 12, itemHeight: 12, textStyle: { color: TEXTE, fontSize: 12 } },
+    ...base(),
+    legend: { top: 0, left: 0, icon: 'roundRect', itemWidth: 12, itemHeight: 12, textStyle: { color: n().texte, fontSize: 12 } },
     grid: { left: 8, right: 16, top: 40, bottom: 8, containLabel: true },
     tooltip: {
-      ...INFOBULLE, trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(1, 67, 101, 0.05)' } },
+      ...infobulle(), trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(1, 67, 101, 0.05)' } },
       formatter: (p: unknown) => {
         const ligne = lignes[premier(p).dataIndex];
         const details = CATEGORIES_SITUATION.map((c) =>
@@ -72,19 +78,19 @@ export function optionsRepartition(lignes: readonly RepartitionInsertion[]): Opt
           + `<br>Taux d’insertion : <strong>${pourcentage(ligne.tauxInsertion)}</strong>`;
       },
     },
-    xAxis: { type: 'value', max: 1, ...AXE_DISCRET, axisLabel: { ...AXE_DISCRET.axisLabel, formatter: (v: number) => pourcentage(v) } },
+    xAxis: { type: 'value', max: 1, ...axe(), axisLabel: { ...axe().axisLabel, formatter: (v: number) => pourcentage(v) } },
     yAxis: {
-      type: 'category', inverse: true, data: lignes.map((l) => l.libelle), ...AXE_DISCRET,
+      type: 'category', inverse: true, data: lignes.map((l) => l.libelle), ...axe(),
       axisLabel: {
-        color: TEXTE_FORT, fontSize: 12, width: 150, overflow: 'break',
+        color: n().texteFort, fontSize: 12, width: 150, overflow: 'break',
         formatter: (libelle: string, i: number) => `${libelle}\n{taux|${pourcentage(lignes[i].tauxInsertion)} en poste}`,
-        rich: { taux: { color: TEXTE, fontSize: 11, lineHeight: 16 } },
+        rich: { taux: { color: n().texte, fontSize: 11, lineHeight: 16 } },
       },
     },
     series: CATEGORIES_SITUATION.map((categorie) => ({
       type: 'bar', name: LIBELLES_CATEGORIE[categorie], stack: 'situation', barWidth: 18,
       color: COULEURS_SITUATION[categorie],
-      itemStyle: { borderColor: '#FFFFFF', borderWidth: 1 },
+      itemStyle: { borderColor: n().surface, borderWidth: 1 },
       emphasis: { focus: 'series' },
       data: lignes.map((l) => part(l[categorie], l.total)),
     })),
@@ -94,18 +100,18 @@ export function optionsRepartition(lignes: readonly RepartitionInsertion[]): Opt
 /** Colonnes d’une seule couleur : le nombre de premiers emplois par tranche de délai. */
 export function optionsDelai(tranches: readonly CompteStatistique[]): OptionsGraphique {
   return {
-    ...BASE,
+    ...base(),
     grid: { left: 8, right: 8, top: 28, bottom: 8, containLabel: true },
     tooltip: {
-      ...INFOBULLE, trigger: 'item',
+      ...infobulle(), trigger: 'item',
       formatter: (p: unknown) => { const t = tranches[premier(p).dataIndex]; return `<strong>${t.libelle}</strong><br>${effectif(t.nombre)} diplômés`; },
     },
-    xAxis: { type: 'category', data: tranches.map((t) => t.libelle), ...AXE_DISCRET,
-      axisLabel: { ...AXE_DISCRET.axisLabel, interval: 0, width: 80, overflow: 'break' } },
-    yAxis: { type: 'value', minInterval: 1, ...AXE_DISCRET, axisLine: { show: false } },
+    xAxis: { type: 'category', data: tranches.map((t) => t.libelle), ...axe(),
+      axisLabel: { ...axe().axisLabel, interval: 0, width: 80, overflow: 'break' } },
+    yAxis: { type: 'value', minInterval: 1, ...axe(), axisLine: { show: false } },
     series: [{
       type: 'bar', color: COULEUR_UNIQUE, barMaxWidth: 44, itemStyle: { borderRadius: [4, 4, 0, 0] },
-      label: { show: true, position: 'top', color: TEXTE_FORT, fontWeight: 600, formatter: (p: ParametreInfobulle) => effectif(tranches[p.dataIndex].nombre) },
+      label: { show: true, position: 'top', color: n().texteFort, fontWeight: 600, formatter: (p: ParametreInfobulle) => effectif(tranches[p.dataIndex].nombre) },
       data: tranches.map((t) => t.nombre),
     }],
   };
@@ -114,19 +120,19 @@ export function optionsDelai(tranches: readonly CompteStatistique[]): OptionsGra
 /** Barres horizontales triées : secteurs ou employeurs, une seule couleur, valeur au bout de la barre. */
 export function optionsClassement(comptes: readonly CompteStatistique[], couleur = COULEUR_UNIQUE): OptionsGraphique {
   return {
-    ...BASE,
+    ...base(),
     grid: { left: 8, right: 40, top: 8, bottom: 8, containLabel: true },
     tooltip: {
-      ...INFOBULLE, trigger: 'item',
+      ...infobulle(), trigger: 'item',
       formatter: (p: unknown) => { const c = comptes[premier(p).dataIndex]; return `<strong>${c.libelle}</strong><br>${effectif(c.nombre)} diplômés`; },
     },
     xAxis: { type: 'value', minInterval: 1, show: false },
-    yAxis: { type: 'category', inverse: true, data: comptes.map((c) => c.libelle), ...AXE_DISCRET,
-      axisLine: { show: false }, axisLabel: { color: TEXTE_FORT, fontSize: 12, width: 170, overflow: 'truncate' } },
+    yAxis: { type: 'category', inverse: true, data: comptes.map((c) => c.libelle), ...axe(),
+      axisLine: { show: false }, axisLabel: { color: n().texteFort, fontSize: 12, width: 170, overflow: 'truncate' } },
     series: [{
       type: 'bar', color: couleur, barWidth: 14, itemStyle: { borderRadius: [0, 4, 4, 0] },
-      showBackground: true, backgroundStyle: { color: '#F1F4F6', borderRadius: [0, 4, 4, 0] },
-      label: { show: true, position: 'right', color: TEXTE_FORT, fontWeight: 600, formatter: (p: ParametreInfobulle) => effectif(comptes[p.dataIndex].nombre) },
+      showBackground: true, backgroundStyle: { color: n().fondBarre, borderRadius: [0, 4, 4, 0] },
+      label: { show: true, position: 'right', color: n().texteFort, fontWeight: 600, formatter: (p: ParametreInfobulle) => effectif(comptes[p.dataIndex].nombre) },
       data: comptes.map((c) => c.nombre),
     }],
   };
@@ -136,9 +142,9 @@ export function optionsClassement(comptes: readonly CompteStatistique[], couleur
 export function optionsCarte(pays: readonly CompteStatistique[]): OptionsGraphique {
   const max = Math.max(5, ...pays.map((p) => p.nombre ?? 0));
   return {
-    ...BASE,
+    ...base(),
     tooltip: {
-      ...INFOBULLE, trigger: 'item',
+      ...infobulle(), trigger: 'item',
       formatter: (p: unknown) => {
         const { name, data } = premier(p);
         const compte = data as { nombre?: number | null } | undefined;
@@ -147,12 +153,12 @@ export function optionsCarte(pays: readonly CompteStatistique[]): OptionsGraphiq
     },
     visualMap: {
       type: 'continuous', min: 0, max, left: 0, bottom: 0, itemWidth: 10, itemHeight: 90, calculable: false,
-      text: [`${max} diplômés`, '0'], textStyle: { color: TEXTE, fontSize: 11 }, inRange: { color: SEQUENCE_CARTE },
+      text: [`${max} diplômés`, '0'], textStyle: { color: n().texte, fontSize: 11 }, inRange: { color: SEQUENCE_CARTE },
     },
     series: [{
       type: 'map', map: CARTE_MONDE, roam: false, top: 0, bottom: 0, left: 0, right: 0,
       nameProperty: 'name', selectedMode: false,
-      itemStyle: { areaColor: '#EEF1F3', borderColor: '#FFFFFF', borderWidth: 0.5 },
+      itemStyle: { areaColor: n().fondCarte, borderColor: n().surface, borderWidth: 0.5 },
       emphasis: { label: { show: false }, itemStyle: { areaColor: '#A9782F' } },
       data: pays.map((p) => ({ name: p.cle, value: p.nombre ?? 2, nombre: p.nombre })),
     }],
@@ -168,9 +174,9 @@ export function optionsAnneau(comptes: readonly CompteStatistique[], couleurs: M
   const visibles = comptes.filter((c) => c.nombre !== null && c.nombre > 0);
   const somme = visibles.reduce((n, c) => n + (c.nombre ?? 0), 0);
   return {
-    ...BASE,
+    ...base(),
     tooltip: {
-      ...INFOBULLE, trigger: 'item',
+      ...infobulle(), trigger: 'item',
       formatter: (p: unknown) => {
         const c = visibles[premier(p).dataIndex];
         return `<strong>${c.libelle}</strong><br>${effectif(c.nombre)} ${unite} · ${pourcentage(somme ? (c.nombre ?? 0) / somme : null)}`;
@@ -178,7 +184,7 @@ export function optionsAnneau(comptes: readonly CompteStatistique[], couleurs: M
     },
     legend: {
       bottom: 0, left: 'center', icon: 'roundRect', itemWidth: 12, itemHeight: 12, itemGap: 14,
-      textStyle: { color: TEXTE_FORT, fontSize: 12 },
+      textStyle: { color: n().texteFort, fontSize: 12 },
       formatter: (nom: string) => {
         const c = visibles.find((v) => v.libelle === nom);
         // « Génie Civil » devient « Civil » : la légende reste courte ; l’infobulle garde le nom complet.
@@ -187,12 +193,12 @@ export function optionsAnneau(comptes: readonly CompteStatistique[], couleurs: M
     },
     title: {
       text: effectif(total), subtext: unite, left: 'center', top: '30%',
-      textStyle: { color: TEXTE_FORT, fontFamily: POLICE, fontSize: 22, fontWeight: 700 },
-      subtextStyle: { color: TEXTE, fontFamily: POLICE, fontSize: 12 }, itemGap: 2,
+      textStyle: { color: n().texteFort, fontFamily: POLICE, fontSize: 22, fontWeight: 700 },
+      subtextStyle: { color: n().texte, fontFamily: POLICE, fontSize: 12 }, itemGap: 2,
     },
     series: [{
       type: 'pie', radius: ['46%', '68%'], center: ['50%', '38%'], padAngle: 1,
-      itemStyle: { borderColor: '#FFFFFF', borderWidth: 2, borderRadius: 4 },
+      itemStyle: { borderColor: n().surface, borderWidth: 2, borderRadius: 4 },
       label: { show: false }, labelLine: { show: false },
       data: visibles.map((c) => ({ name: c.libelle, value: c.nombre, itemStyle: { color: couleurs.get(c.libelle) ?? GRIS_AUTRES } })),
     }],
@@ -211,23 +217,23 @@ export function optionsContratsParSecteur(secteurs: readonly ContratsDuSecteur[]
   const libelle = (cle: string) => secteurs.flatMap((s) => s.contrats).find((c) => c.cle === cle)?.libelle ?? cle;
   const nombre = (s: ContratsDuSecteur, cle: string) => s.contrats.find((c) => c.cle === cle)?.nombre ?? null;
   return {
-    ...BASE,
-    legend: { top: 0, left: 0, icon: 'roundRect', itemWidth: 12, itemHeight: 12, textStyle: { color: TEXTE, fontSize: 12 } },
+    ...base(),
+    legend: { top: 0, left: 0, icon: 'roundRect', itemWidth: 12, itemHeight: 12, textStyle: { color: n().texte, fontSize: 12 } },
     grid: { left: 8, right: 16, top: 48, bottom: 8, containLabel: true },
     tooltip: {
-      ...INFOBULLE, trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(1, 67, 101, 0.05)' } },
+      ...infobulle(), trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(1, 67, 101, 0.05)' } },
       formatter: (p: unknown) => {
         const s = secteurs[premier(p).dataIndex];
         return `<strong>${s.libelle}</strong> · ${effectif(s.total)} en poste<br>`
           + s.contrats.map((c) => `<span style="color:${COULEURS_CONTRAT[c.cle]}">●</span> ${c.libelle} : ${effectif(c.nombre)}`).join('<br>');
       },
     },
-    xAxis: { type: 'value', max: 1, ...AXE_DISCRET, axisLabel: { ...AXE_DISCRET.axisLabel, formatter: (v: number) => pourcentage(v) } },
-    yAxis: { type: 'category', inverse: true, data: secteurs.map((s) => s.libelle), ...AXE_DISCRET,
-      axisLabel: { color: TEXTE_FORT, fontSize: 12, width: 150, overflow: 'break' } },
+    xAxis: { type: 'value', max: 1, ...axe(), axisLabel: { ...axe().axisLabel, formatter: (v: number) => pourcentage(v) } },
+    yAxis: { type: 'category', inverse: true, data: secteurs.map((s) => s.libelle), ...axe(),
+      axisLabel: { color: n().texteFort, fontSize: 12, width: 150, overflow: 'break' } },
     series: contrats.map((cle) => ({
       type: 'bar', name: libelle(cle), stack: 'contrats', barWidth: 16, color: COULEURS_CONTRAT[cle],
-      itemStyle: { borderColor: '#FFFFFF', borderWidth: 1 }, emphasis: { focus: 'series' },
+      itemStyle: { borderColor: n().surface, borderWidth: 1 }, emphasis: { focus: 'series' },
       data: secteurs.map((s) => { const n = nombre(s, cle); return n === null || !s.total ? null : n / s.total; }),
     })),
   };
@@ -247,11 +253,11 @@ export function optionsParite(lignes: readonly PariteInsertion[]): OptionsGraphi
 
   const part = (l: PariteInsertion, femmes: boolean) => (l.partFemmes === null ? null : femmes ? l.partFemmes : 1 - l.partFemmes);
   return {
-    ...BASE,
-    legend: { top: 0, left: 0, icon: 'roundRect', itemWidth: 12, itemHeight: 12, textStyle: { color: TEXTE, fontSize: 12 } },
+    ...base(),
+    legend: { top: 0, left: 0, icon: 'roundRect', itemWidth: 12, itemHeight: 12, textStyle: { color: n().texte, fontSize: 12 } },
     grid: { left: 8, right: 16, top: 40, bottom: 8, containLabel: true },
     tooltip: {
-      ...INFOBULLE, trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(1, 67, 101, 0.05)' } },
+      ...infobulle(), trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(1, 67, 101, 0.05)' } },
       formatter: (p: unknown) => {
         const l = lignes[premier(p).dataIndex];
         return `<strong>${l.libelle}</strong><br>Femmes : ${effectif(l.femmes)} · Hommes : ${effectif(l.hommes)}`
@@ -259,23 +265,23 @@ export function optionsParite(lignes: readonly PariteInsertion[]): OptionsGraphi
           + (l.nonRenseigne ? `<br>Genre non renseigné : ${effectif(l.nonRenseigne)}` : '');
       },
     },
-    xAxis: { type: 'category', data: lignes.map((l) => l.cle), ...AXE_DISCRET, splitLine: { show: false } },
-    yAxis: { type: 'value', max: 1, ...AXE_DISCRET, axisLine: { show: false },
-      axisLabel: { ...AXE_DISCRET.axisLabel, formatter: (v: number) => pourcentage(v) } },
+    xAxis: { type: 'category', data: lignes.map((l) => l.cle), ...axe(), splitLine: { show: false } },
+    yAxis: { type: 'value', max: 1, ...axe(), axisLine: { show: false },
+      axisLabel: { ...axe().axisLabel, formatter: (v: number) => pourcentage(v) } },
     series: [
       {
         type: 'bar', name: 'Femmes', color: COULEURS_PARITE.femmes, barWidth: 30, barGap: '8%',
         itemStyle: { borderRadius: [4, 4, 0, 0] },
-        label: { show: true, position: 'top', color: TEXTE_FORT, fontSize: 11, fontWeight: 600,
+        label: { show: true, position: 'top', color: n().texteFort, fontSize: 11, fontWeight: 600,
           formatter: (p: ParametreInfobulle) => pourcentage(part(lignes[p.dataIndex], true)) },
-        markLine: { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: TEXTE_FORT, type: 'dashed', width: 1 },
+        markLine: { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: n().texteFort, type: 'dashed', width: 1 },
           data: [{ yAxis: 0.5 }] },
         data: lignes.map((l) => part(l, true)),
       },
       {
         type: 'bar', name: 'Hommes', color: COULEURS_PARITE.hommes, barWidth: 30,
         itemStyle: { borderRadius: [4, 4, 0, 0] },
-        label: { show: true, position: 'top', color: TEXTE_FORT, fontSize: 11, fontWeight: 600,
+        label: { show: true, position: 'top', color: n().texteFort, fontSize: 11, fontWeight: 600,
           formatter: (p: ParametreInfobulle) => pourcentage(part(lignes[p.dataIndex], false)) },
         data: lignes.map((l) => part(l, false)),
       },

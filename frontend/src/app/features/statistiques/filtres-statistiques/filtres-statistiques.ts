@@ -41,7 +41,7 @@ import { DiplomeStatistiques } from '../../../core/services/models/statistiques.
     .cycles { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 2px; }
     button { flex: none; min-height: 2.4rem; padding: 0 1rem; border: 1px solid var(--ept-border-champ); border-radius: 999px;
       background: var(--ept-surface); color: var(--ept-text); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
-    button[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-dark); }
+    button[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
     .champ { display: grid; gap: 0.3rem; min-width: 0; }
     label { color: var(--ept-text-secondary); font-size: 0.8rem; font-weight: 600; }
     select { width: 100%; min-height: 2.6rem; padding: 0 0.75rem; border: 1px solid var(--ept-border-champ);

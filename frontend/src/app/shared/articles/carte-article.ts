@@ -50,10 +50,10 @@ import { ImagePublication } from '../images/image-publication/image-publication'
     .visuel { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; background: var(--ept-primary-light);
       color: var(--ept-primary); }
     .visuel i { font-size: 1.8rem; opacity: .55; }
-    .visuel[data-theme='CARRIERE'] { background: #e6f0f6; }
-    .visuel[data-theme='ENTREPRENEURIAT'] { background: #e8f3ef; color: var(--ept-success-dark); }
-    .visuel[data-theme='RECHERCHE'] { background: #ecebf6; color: #4a4785; }
-    .visuel[data-theme='VIE_ECOLE'] { background: #e9f8fc; }
+    .visuel[data-theme='CARRIERE'] { background: var(--ept-primary-light); }
+    .visuel[data-theme='ENTREPRENEURIAT'] { background: var(--ept-success-light); color: var(--ept-success-dark); }
+    .visuel[data-theme='RECHERCHE'] { background: var(--ept-primary-light); color: var(--ept-primary-dark); }
+    .visuel[data-theme='VIE_ECOLE'] { background: var(--ept-primary-light); }
     .visuel app-image-publication { border-radius: 0; }
     .texte { display: flex; flex: 1 1 auto; flex-direction: column; gap: .4rem; padding: .9rem 1rem 1rem; min-width: 0; }
     .meta-haut { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; font-size: .78rem; font-weight: 600; }
@@ -63,7 +63,7 @@ import { ImagePublication } from '../images/image-publication/image-publication'
     h3 { margin: 0; font-family: var(--ept-font-heading); font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; }
     h3 a { color: var(--ept-primary-dark); text-decoration: none; }
     :host:hover h3 a { text-decoration: underline; }
-    .resume { display: -webkit-box; margin: 0; overflow: hidden; color: #3d5566; font-size: .9rem; line-height: 1.5;
+    .resume { display: -webkit-box; margin: 0; overflow: hidden; color: var(--ept-primary-dark); font-size: .9rem; line-height: 1.5;
       -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
     .pied { display: flex; align-items: center; gap: .4rem; margin: auto 0 0; padding-top: .35rem; color: var(--ept-text-secondary);
       font-size: .8rem; }

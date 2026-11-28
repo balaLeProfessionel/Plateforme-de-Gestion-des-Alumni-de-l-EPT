@@ -13,8 +13,8 @@ a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--ept-sky); outline-offset: 2px; border-radius: .2rem; }
 
 // La parole de l’école se reconnaît avant même d’être lue : un bandeau marine, rien d’autre de coloré.
-.bandeau { display: flex; align-items: center; gap: .5rem; padding: .5rem var(--marge); background: var(--ept-primary);
-  color: white; font-family: var(--ept-font-heading); font-size: .85rem; font-weight: 600; letter-spacing: .01em; }
+.bandeau { display: flex; align-items: center; gap: .5rem; padding: .5rem var(--marge); background: var(--ept-fond-marque);
+  color: var(--ept-text-on-dark); font-family: var(--ept-font-heading); font-size: .85rem; font-weight: 600; letter-spacing: .01em; }
 .bandeau i { color: var(--ept-sky); }
 
 .entete { display: flex; align-items: flex-start; gap: .75rem; padding: var(--marge) var(--marge) 0; }
@@ -24,7 +24,7 @@ a:focus-visible { outline: 3px solid var(--ept-sky); outline-offset: 2px; border
   overflow-wrap: anywhere; }
 .role { padding: .1rem .5rem; border-radius: 999px; background: var(--ept-primary-light); color: var(--ept-primary);
   font-size: .72rem; font-weight: 600; }
-.role.ecole { background: var(--ept-primary); color: white; }
+.role.ecole { background: var(--ept-primary); color: var(--ept-text-on-primary); }
 .meta { display: flex; flex-wrap: wrap; gap: .15rem .75rem; margin-top: .2rem; color: var(--ept-text-secondary); font-size: .8rem; }
 .date { text-decoration: none; }
 .date:hover { color: var(--ept-primary); text-decoration: underline; }
@@ -35,7 +35,7 @@ a:focus-visible { outline: 3px solid var(--ept-sky); outline-offset: 2px; border
 .corps { padding: .85rem var(--marge) 0; }
 h3 { margin: 0 0 .4rem; color: var(--ept-primary-dark); font-family: var(--ept-font-heading); font-size: 1.2rem;
   font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
-.contenu { max-width: 68ch; color: #1d3a4b; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.contenu { max-width: 68ch; color: var(--ept-primary-dark); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .contenu.tronque { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; }
 .voir-plus { display: inline-block; margin-top: .25rem; padding: .2rem 0; color: var(--ept-primary); font-weight: 600;
   text-decoration: none; }
@@ -45,8 +45,8 @@ h3 { margin: 0 0 .4rem; color: var(--ept-primary-dark); font-family: var(--ept-f
 .appel-titre { display: flex; align-items: flex-start; gap: .9rem; margin-bottom: .75rem; }
 .appel-titre > div { min-width: 0; }
 .tuile { display: grid; flex: 0 0 auto; width: 3.6rem; overflow: hidden; border: 1px solid #bfe9f4; border-radius: var(--ept-radius-sm);
-  background: #effbfe; text-align: center; }
-.mois { padding: .18rem 0; background: var(--ept-primary); color: white; font-size: .72rem; font-weight: 600; text-transform: uppercase; }
+  background: var(--ept-primary-light); text-align: center; }
+.mois { padding: .18rem 0; background: var(--ept-fond-marque); color: var(--ept-text-on-dark); font-size: .72rem; font-weight: 600; text-transform: uppercase; }
 .jour { padding: .2rem 0 .3rem; color: var(--ept-primary); font-family: var(--ept-font-heading); font-size: 1.45rem;
   font-weight: 700; line-height: 1.1; }
 .tuile.close { border-color: var(--ept-border); background: var(--ept-bg); }

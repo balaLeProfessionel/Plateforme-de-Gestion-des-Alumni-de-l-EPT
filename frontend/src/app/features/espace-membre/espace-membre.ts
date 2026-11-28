@@ -21,6 +21,8 @@ import { AvatarMembre } from '../../shared/images/avatar-membre';
 import { MenuMobile, RubriqueAVenir, RubriqueMenu } from './menu-mobile/menu-mobile';
 import { NavigationMobile } from './navigation-mobile/navigation-mobile';
 import { ClocheNotifications } from './cloche-notifications/cloche-notifications';
+import { RechercheBarre } from './recherche-barre/recherche-barre';
+import { BoutonTheme } from '../../shared/theme/bouton-theme';
 import { NotificationService } from '../../core/services/notifications/notifications';
 import { CompteurMessages } from '../../core/services/messagerie/compteur-messages';
 
@@ -36,6 +38,8 @@ interface GroupeNavigation {
 @Component({
   selector: 'app-espace-membre',
   imports: [
+    RechercheBarre,
+    BoutonTheme,
     AvatarMembre, RouterLink, RouterLinkActive, RouterOutlet, SidebarModule, MenuModule, TooltipModule, ButtonModule,
     IconeSidebar, MenuMobile, NavigationMobile, ClocheNotifications,
   ],

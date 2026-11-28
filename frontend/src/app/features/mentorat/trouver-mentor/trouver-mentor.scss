@@ -58,7 +58,7 @@
 
     &:hover { border-color: var(--ept-primary); }
     &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 1px; }
-    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: white; font-weight: 600; }
+    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); font-weight: 600; }
   }
 }
 
@@ -76,7 +76,7 @@
 
 .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
 .grille.actualisation { opacity: 0.55; transition: opacity 150ms ease; }
-.squelette { min-height: 18rem; border-radius: var(--ept-radius); background: #edf1f3; }
+.squelette { min-height: 18rem; border-radius: var(--ept-radius); background: var(--ept-bg); }
 
 .etat {
   display: grid;
@@ -98,8 +98,8 @@
   gap: 0.45rem;
   margin-top: 2.5rem;
 
-  button { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid #cbd5dc; border-radius: var(--ept-radius-sm); background: white; color: var(--ept-primary); font: inherit; font-weight: 700; cursor: pointer; }
-  button:hover, button.active { border-color: var(--ept-primary); background: var(--ept-primary); color: white; }
+  button { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid #cbd5dc; border-radius: var(--ept-radius-sm); background: var(--ept-surface); color: var(--ept-primary); font: inherit; font-weight: 700; cursor: pointer; }
+  button:hover, button.active { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
   button:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 1px; }
 }
 

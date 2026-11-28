@@ -19,12 +19,12 @@ export interface Conseil {
   `,
   styles: `
     :host { position: sticky; top: 9rem; display: block; padding: 1.1rem 1.2rem; border: 1px solid #cdebf3;
-      border-radius: var(--ept-radius); background: #eef8fb; }
+      border-radius: var(--ept-radius); background: var(--ept-primary-light); }
     h2 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .75rem; color: var(--ept-primary-dark);
       font-family: var(--ept-font-heading); font-size: 1rem; font-weight: 600; }
     h2 i { color: var(--ept-primary); }
     ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
-    li { color: #2f4b5b; font-size: .88rem; line-height: 1.5; }
+    li { color: var(--ept-primary-dark); font-size: .88rem; line-height: 1.5; }
     strong { display: block; color: var(--ept-primary-dark); font-weight: 600; }
     @media (max-width: 900px) { :host { display: none; } }
   `,

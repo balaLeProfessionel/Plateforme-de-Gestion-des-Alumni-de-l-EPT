@@ -37,7 +37,7 @@
   cursor: pointer;
 
   &:hover { border-color: var(--ept-primary); }
-  &.principale { border-color: var(--ept-primary); background: var(--ept-primary); color: white; }
+  &.principale { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
   &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 2px; }
   &:disabled { cursor: wait; opacity: 0.7; }
 }
@@ -58,7 +58,7 @@
 .colonne-principale { grid-column: 1; grid-row: 1; }
 .colonne-laterale { grid-column: 2; grid-row: 1; }
 .colonne-principale, .colonne-laterale { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-width: 0; }
-.section-profil { padding: 1.5rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius); background: white; }
+.section-profil { padding: 1.5rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius); background: var(--ept-surface); }
 .section-profil h2 { margin: 0; font-size: 1.25rem; }
 .bio { margin: 1rem 0 0; overflow-wrap: anywhere; color: var(--ept-text-secondary); line-height: 1.7; white-space: pre-line; }
 .titre-section { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
@@ -71,7 +71,7 @@ app-parcours-vide { margin-top: 1rem; }
 .etat-vide-public i { font-size: 2rem; }
 .etat-vide-public p { margin: 0; }
 
-.prive { border-color: #b9dce8; background: #f0f9fc; }
+.prive { border-color: #b9dce8; background: var(--ept-primary-light); }
 .prive > p { margin: 0.45rem 0 0; color: var(--ept-text-secondary); font-size: 0.82rem; }
 .titre-prive { display: flex; align-items: center; gap: 0.6rem; }
 .prive dl { display: grid; gap: 0.9rem; margin: 1rem 0 0; }
@@ -79,7 +79,7 @@ app-parcours-vide { margin-top: 1rem; }
 .prive dt { color: var(--ept-text-secondary); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
 .prive dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
 
-.squelette { border-radius: var(--ept-radius); background: #edf1f3; animation: pulsation 1.4s ease-in-out infinite alternate; }
+.squelette { border-radius: var(--ept-radius); background: var(--ept-bg); animation: pulsation 1.4s ease-in-out infinite alternate; }
 .entete-squelette { min-height: 230px; margin-top: 1rem; }
 .contenu-squelette { min-height: 440px; }
 .lateral-squelette { min-height: 300px; }

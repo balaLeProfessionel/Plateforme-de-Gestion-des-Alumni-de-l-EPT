@@ -30,8 +30,8 @@ button {
   &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 1px; }
 }
 
-.principal { background: var(--ept-primary); color: white; }
-.secondaire { background: white; color: var(--ept-primary); }
+.principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
+.secondaire { background: var(--ept-surface); color: var(--ept-primary); }
 .texte { border-color: transparent; background: transparent; color: var(--ept-error-dark); text-decoration: underline; }
 
 .erreur { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-radius: var(--ept-radius-sm); background: var(--ept-error-light); color: var(--ept-error-dark); font-size: 0.86rem; }
@@ -55,7 +55,7 @@ button {
   min-width: 0;
 
   label { color: var(--ept-primary-dark); font-size: 0.82rem; font-weight: 600; }
-  input, select { min-height: 2.5rem; padding: 0.45rem 0.65rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-sm); background: white; color: var(--ept-primary-dark); font: inherit; }
+  input, select { min-height: 2.5rem; padding: 0.45rem 0.65rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-sm); background: var(--ept-surface); color: var(--ept-primary-dark); font: inherit; }
   input:focus-visible, select:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 1px; }
 }
 
@@ -77,7 +77,7 @@ button {
   &::before { content: ''; position: absolute; top: 1.1rem; left: -1.75rem; width: 0.75rem; height: 0.75rem; border: 2px solid white; border-radius: 50%; background: var(--ept-text-secondary); }
   > :not(.quand, .badge) { grid-column: 1 / -1; }
 
-  .planification { margin: 0; background: white; }
+  .planification { margin: 0; background: var(--ept-surface); }
   &.a-venir { border-color: var(--ept-primary); background: var(--ept-primary-light); &::before { background: var(--ept-primary); } }
   &.annulee { opacity: 0.7; .quand strong { text-decoration: line-through; } }
 }
@@ -90,7 +90,7 @@ button {
   span { color: var(--ept-text-secondary); font-size: 0.8rem; }
 }
 
-.badge { align-self: start; padding: 0.15rem 0.55rem; border-radius: 999px; background: white; color: var(--ept-primary); font-size: 0.72rem; font-weight: 700; }
+.badge { align-self: start; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--ept-surface); color: var(--ept-primary); font-size: 0.72rem; font-weight: 700; }
 .lien { justify-self: start; color: var(--ept-primary); font-size: 0.85rem; font-weight: 700; }
 .lieu { margin: 0; color: var(--ept-text-secondary); font-size: 0.85rem; }
 

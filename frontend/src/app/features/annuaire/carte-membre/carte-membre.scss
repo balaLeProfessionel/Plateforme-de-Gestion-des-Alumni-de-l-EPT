@@ -53,7 +53,7 @@
 }
 
 /* Le blanc direct sur l’or n’atteint pas AA : le libellé passe dans une pastille. */
-.carte[data-role='ETUDIANT'] .role { padding: 0.15rem 0.55rem; border-radius: 999px; background: white; }
+.carte[data-role='ETUDIANT'] .role { padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--ept-surface); }
 
 .avatar {
   margin: -2.5rem auto 0;
@@ -140,7 +140,7 @@ h2 {
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.carte-lien:hover .action { background: var(--ept-primary); color: var(--ept-text-on-dark); }
+.carte-lien:hover .action { background: var(--ept-primary); color: var(--ept-text-on-primary); }
 
 @media (prefers-reduced-motion: reduce) {
   .carte, .action { transition: none; }

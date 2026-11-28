@@ -44,7 +44,7 @@
     cursor: pointer;
   }
 
-  button[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-dark); }
+  button[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
 }
 
 .liste-genie { display: grid; gap: 0.3rem; min-width: 0; }

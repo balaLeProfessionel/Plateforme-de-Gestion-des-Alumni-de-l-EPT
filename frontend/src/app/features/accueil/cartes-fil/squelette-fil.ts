@@ -20,7 +20,7 @@ import { Component } from '@angular/core';
       border-radius: var(--ept-radius); background: var(--ept-surface); }
     .entete { display: flex; align-items: center; gap: .75rem; margin-bottom: .3rem; }
     .lignes { display: grid; flex: 1 1 auto; gap: .4rem; }
-    .rond, .barre, .image { display: block; border-radius: .4rem; background: #e8eef2; animation: pulse 1.4s ease-in-out infinite; }
+    .rond, .barre, .image { display: block; border-radius: .4rem; background: var(--ept-primary-light); animation: pulse 1.4s ease-in-out infinite; }
     .rond { flex: 0 0 auto; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
     .barre { height: .8rem; }
     .nom { width: 40%; height: .9rem; }

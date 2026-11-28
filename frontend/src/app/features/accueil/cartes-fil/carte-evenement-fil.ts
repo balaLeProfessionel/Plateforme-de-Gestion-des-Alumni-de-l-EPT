@@ -88,8 +88,8 @@ import { VisuelEvenement } from '../../../shared/images/visuel-evenement';
       border: 1px solid var(--ept-primary); border-radius: var(--ept-radius-sm); background: var(--ept-surface);
       color: var(--ept-primary); font: inherit; font-weight: 600; cursor: pointer; }
     .participer:hover { background: var(--ept-primary-light); }
-    .participer.inscrit { background: var(--ept-primary); color: white; }
-    .participer.inscrit:hover { background: var(--ept-primary-dark); }
+    .participer.inscrit { background: var(--ept-primary); color: var(--ept-text-on-primary); }
+    .participer.inscrit:hover { background: var(--ept-primary-hover); }
     .participer:disabled { cursor: progress; opacity: .7; }
     .participer:focus-visible { outline: 3px solid var(--ept-sky); outline-offset: 2px; }
     .participer i { font-size: .8rem; }

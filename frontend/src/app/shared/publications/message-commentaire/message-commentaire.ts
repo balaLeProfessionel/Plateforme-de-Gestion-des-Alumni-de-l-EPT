@@ -42,7 +42,7 @@ import { AvatarMembre } from '../../images/avatar-membre';
     .auteur { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; font-size: .88rem; }
     .auteur strong { color: var(--ept-primary-dark); font-family: var(--ept-font-heading); font-weight: 600; overflow-wrap: anywhere; }
     .role { color: var(--ept-text-secondary); font-size: .78rem; }
-    .texte { margin-top: .1rem; color: #1d3a4b; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+    .texte { margin-top: .1rem; color: var(--ept-primary-dark); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
     /* Dans le fil, l’aperçu tient en deux lignes ; la publication complète montre tout. */
     .texte.apercu { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
     .pied { display: flex; align-items: center; gap: .75rem; margin-top: .05rem; font-size: .8rem; }

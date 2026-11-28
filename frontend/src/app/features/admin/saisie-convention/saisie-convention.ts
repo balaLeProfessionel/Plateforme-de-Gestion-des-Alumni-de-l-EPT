@@ -23,7 +23,7 @@ const AUJOURDHUI = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Africa/Dakar' }
   styleUrls: ['../formulaire-admin.scss'],
   styles: `
     .statut { margin: 0; padding: 0; border: 0; legend { padding: 0; color: var(--ept-primary-dark); font-size: 0.85rem; font-weight: 600; } }
-    .choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; .bouton[aria-pressed='true'] { background: var(--ept-primary); color: white; } }
+    .choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; .bouton[aria-pressed='true'] { background: var(--ept-primary); color: var(--ept-text-on-primary); } }
   `,
 })
 export class SaisieConvention {

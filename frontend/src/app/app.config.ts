@@ -12,6 +12,7 @@ import { EptPreset } from './theme/ept-preset';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { jwtInterceptor } from './core/interceptors/jwt.interceptors';
 import { RestaurationDefilement } from './core/navigation/restauration-defilement';
+import { ThemeService } from './core/theme/theme';
 
 // Les pipes de date et de nombre s’affichent en français dans toute l’application.
 registerLocaleData(localeFr);
@@ -25,6 +26,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([jwtInterceptor])),
     provideBrowserGlobalErrorListeners(),
     provideAppInitializer(() => inject(RestaurationDefilement).demarrer()),
+    provideAppInitializer(() => { inject(ThemeService); }),
     provideRouter(routes, withInMemoryScrolling({
       scrollPositionRestoration: 'enabled',
       anchorScrolling: 'enabled'
@@ -33,7 +35,8 @@ export const appConfig: ApplicationConfig = {
             theme: {
                 preset: EptPreset,
                 options: {
-                  darkModeSelector: false
+                  // Même classe que le reste de la plateforme : ThemeService la pose sur <html>.
+                  darkModeSelector: '.theme-sombre'
                 }
             },
             license: typeof PRIMENG_LICENSE === 'string' ? PRIMENG_LICENSE : ''

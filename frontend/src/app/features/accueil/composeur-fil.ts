@@ -35,7 +35,7 @@ import { AvatarMembre } from '../../shared/images/avatar-membre';
     .raccourcis a:hover { background: var(--ept-bg); }
     .raccourcis i { font-size: 1.05rem; }
     .publication { color: var(--ept-primary); }
-    .article { color: #4a4785; }
+    .article { color: var(--ept-primary-dark); }
     .evenement { color: var(--ept-success-dark); }
     a:focus-visible { outline: 3px solid var(--ept-sky); outline-offset: 2px; }
     .cache { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
