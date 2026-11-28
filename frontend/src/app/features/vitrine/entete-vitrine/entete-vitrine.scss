@@ -74,7 +74,7 @@
   text-decoration: none;
   white-space: nowrap;
 
-  &:hover { text-decoration: underline; }
+  &:hover { color: var(--ept-sky); }
 }
 
 .lien-connexion:hover { text-decoration: none; }
@@ -151,6 +151,12 @@
   gap: 0.5rem;
   padding: 0.5rem var(--marge-entete);
 }
+
+/* Ordre affiché : logo, rubriques, Nous rejoindre, bouton Menu (le code place le bouton avant les rubriques). */
+.marque { order: 0; }
+.rubriques { order: 1; }
+.bouton-rejoindre { order: 2; }
+.bouton-menu { order: 3; }
 
 .marque {
   display: flex;
