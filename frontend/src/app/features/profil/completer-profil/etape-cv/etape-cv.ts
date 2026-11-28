@@ -5,28 +5,16 @@ import { Subscription, switchMap, takeWhile, timer } from 'rxjs';
 import { ImportCvService } from '../../../../core/services/import-cv/import-cv-service';
 import { BrouillonCv } from '../../../../core/services/import-cv/brouillon-cv';
 import { DisponibiliteImportCv, ImportCv } from '../../../../core/services/models/import-cv.model';
+import {
+  ATTENTE_MAX_CV_MS as ATTENTE_MAX_MS,
+  formatsCvAcceptes,
+  INTERVALLE_SUIVI_CV_MS as INTERVALLE_SUIVI_MS,
+  messageEnvoiCv,
+  tailleLisible,
+  verifierFichiersCv
+} from '../../../../core/services/import-cv/fichiers-cv';
 
 type Etat = 'choix' | 'envoi' | 'analyse' | 'echec';
-
-const INTERVALLE_SUIVI_MS = 2000;
-// Au-dela, on cesse d'attendre a l'ecran : le brouillon restera disponible
-const ATTENTE_MAX_MS = 3 * 60 * 1000;
-
-const TYPES_DOCUMENT = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-const EXTENSIONS_DOCUMENT = /\.(pdf|docx)$/i;
-const EXTENSIONS_IMAGE = /\.(jpe?g|png|webp)$/i;
-
-function estDocument(fichier: File): boolean {
-  return TYPES_DOCUMENT.includes(fichier.type) || EXTENSIONS_DOCUMENT.test(fichier.name);
-}
-
-function estImage(fichier: File): boolean {
-  return fichier.type.startsWith('image/') || EXTENSIONS_IMAGE.test(fichier.name);
-}
-
-function taille(octets: number): string {
-  return octets >= 1024 * 1024 ? `${(octets / (1024 * 1024)).toFixed(1)} Mo` : `${Math.ceil(octets / 1024)} Ko`;
-}
 
 // Depot du CV puis attente de l'analyse. Le fichier n'est pas conserve par
 // le serveur ; le resultat sert seulement a pre-remplir les etapes suivantes.
@@ -51,11 +39,7 @@ export class EtapeCv {
 
   private suivi: Subscription | null = null;
 
-  protected readonly formatsAcceptes = computed(() =>
-    this.disponibilite()?.imagesAcceptees
-      ? '.pdf,.docx,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp'
-      : '.pdf,.docx,application/pdf'
-  );
+  protected readonly formatsAcceptes = computed(() => formatsCvAcceptes(this.disponibilite()));
 
   protected readonly peutEnvoyer = computed(
     () => this.fichiers().length > 0 && this.consentement() && this.etat() === 'choix'
@@ -75,7 +59,7 @@ export class EtapeCv {
   }
 
   protected tailleLisible(fichier: File): string {
-    return taille(fichier.size);
+    return tailleLisible(fichier.size);
   }
 
   protected choisir(evenement: Event): void {
@@ -114,11 +98,7 @@ export class EtapeCv {
       },
       error: (err: { status?: number; error?: { message?: string } }) => {
         this.etat.set('choix');
-        this.erreur.set(
-          err?.status === 413
-            ? 'Les fichiers sont trop lourds : 10 Mo par fichier et 30 Mo en tout.'
-            : (err?.error?.message ?? 'L’envoi a échoué. Vérifiez votre connexion et réessayez.')
-        );
+        this.erreur.set(messageEnvoiCv(err));
       }
     });
   }
@@ -190,24 +170,6 @@ export class EtapeCv {
 
   // Memes regles que le serveur, pour prevenir avant l'envoi
   private verifier(fichiers: readonly File[]): string | null {
-    const disponibilite = this.disponibilite();
-    if (!disponibilite || fichiers.length === 0) return null;
-    const max = disponibilite.fichiersMax;
-    if (fichiers.some((f) => !estDocument(f) && !estImage(f))) {
-      return 'Format non accepté : déposez un PDF, un fichier Word (.docx) ou des images JPG, PNG ou WebP.';
-    }
-    if (fichiers.some((f) => estImage(f) && !estDocument(f)) && !disponibilite.imagesAcceptees) {
-      return 'Les images ne sont pas acceptées pour le moment : déposez un PDF ou un fichier Word.';
-    }
-    if (fichiers.some(estDocument) && fichiers.length > 1) {
-      return `Déposez un seul PDF ou fichier Word, ou jusqu’à ${max} images.`;
-    }
-    if (fichiers.length > max) {
-      return `${max} fichiers au plus.`;
-    }
-    if (fichiers.some((f) => f.size > disponibilite.tailleMaxOctets)) {
-      return `Chaque fichier doit faire ${taille(disponibilite.tailleMaxOctets)} au plus.`;
-    }
-    return null;
+    return verifierFichiersCv(fichiers, this.disponibilite());
   }
 }

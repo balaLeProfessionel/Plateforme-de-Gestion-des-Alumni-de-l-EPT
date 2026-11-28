@@ -66,3 +66,67 @@ export interface ImportCv {
   profil: ProfilExtrait | null;
   expireLe: string | null;
 }
+
+// --- Mise à jour du profil avec un nouveau CV ---
+
+/** NOUVEAU : absent du profil ; MODIFIE : déjà présent, mais le CV dit autre chose. */
+export type NatureDifference = 'NOUVEAU' | 'MODIFIE';
+
+export type ChampIdentiteCv =
+  | 'bio' | 'villeResidence' | 'paysResidence' | 'posteActuel' | 'lienLinkedin' | 'lienPortfolio' | 'telephone';
+
+export interface ChampIdentiteDifferent {
+  cle: string;
+  champ: ChampIdentiteCv;
+  actuel: string | null;
+  propose: string;
+}
+
+export type ChampParcoursCv = 'libelle' | 'poste' | 'typeFormation' | 'typeContrat' | 'dateDebut' | 'dateFin' | 'description';
+
+/** Dates « AAAA-MM » ou « AAAA » ; une date de fin absente signifie « en cours ». */
+export interface ChangementCv {
+  champ: ChampParcoursCv;
+  actuel: string | null;
+  propose: string | null;
+}
+
+export interface FormationDifferente {
+  cle: string;
+  nature: NatureDifference;
+  existanteId: string | null;
+  organismeActuel: string | null;
+  propose: FormationExtraite;
+  changements: ChangementCv[];
+}
+
+export interface ExperienceDifferente {
+  cle: string;
+  nature: NatureDifference;
+  existanteId: string | null;
+  organismeActuel: string | null;
+  propose: ExperienceExtraite;
+  changements: ChangementCv[];
+}
+
+export interface CompetenceNouvelle {
+  cle: string;
+  libelle: string;
+}
+
+export interface LangueProposee {
+  cle: string;
+  nature: NatureDifference;
+  code: string;
+  niveauActuel: string | null;
+  niveauPropose: string;
+}
+
+export interface DifferencesCv {
+  importId: string;
+  identite: ChampIdentiteDifferent[];
+  formations: FormationDifferente[];
+  experiences: ExperienceDifferente[];
+  competences: CompetenceNouvelle[];
+  langues: LangueProposee[];
+}

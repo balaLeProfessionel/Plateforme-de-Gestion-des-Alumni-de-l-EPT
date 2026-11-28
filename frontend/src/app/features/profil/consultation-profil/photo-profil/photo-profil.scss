@@ -1,0 +1,104 @@
+@use 'responsive' as *;
+
+:host { position: relative; display: inline-block; width: max-content; }
+/* Diamètre réduit sur téléphone ; l'avatar reçoit sa taille en style en ligne, d'où !important. */
+:host > app-avatar-membre { --taille: 6rem !important; vertical-align: top; }
+
+.bouton-photo {
+  position: absolute;
+  right: -0.15rem;
+  bottom: -0.15rem;
+  display: inline-grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 3px solid var(--ept-surface);
+  border-radius: 50%;
+  background: var(--ept-primary);
+  color: var(--ept-text-on-dark);
+  cursor: pointer;
+  &:hover { background: var(--ept-primary-dark); }
+  &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+}
+
+.menu {
+  position: absolute;
+  z-index: 5;
+  /* Téléphone : sous l'avatar, au-dessus du nom (à droite, la carte étroite le couperait). */
+  top: calc(100% + 0.5rem);
+  left: 0;
+  display: grid;
+  min-width: 13rem;
+  padding: 0.35rem;
+  border: 1px solid var(--ept-border);
+  border-radius: var(--ept-radius-sm);
+  background: var(--ept-surface);
+  box-shadow: var(--ept-shadow);
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: var(--ept-radius-sm);
+    background: transparent;
+    color: var(--ept-primary);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    &:hover { background: var(--ept-primary-light); }
+    &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: -2px; }
+    &.danger { color: var(--ept-error-dark); }
+    &.danger:hover { background: var(--ept-error-light); }
+  }
+}
+
+.fenetre {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 32rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  border: 0;
+  border-radius: var(--ept-radius);
+  background: var(--ept-surface);
+  color: var(--ept-text);
+  box-shadow: var(--ept-shadow);
+  &::backdrop { background: rgba(1, 40, 60, 0.55); }
+  h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+  p { margin: 0 0 1rem; color: var(--ept-text-secondary); line-height: 1.5; }
+}
+.apercu { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
+.erreur { color: var(--ept-error-dark) !important; font-weight: 600; }
+
+.actions {
+  display: grid;
+  gap: 0.5rem;
+  button {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--ept-primary);
+    border-radius: var(--ept-radius-sm);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
+  }
+  .principal { background: var(--ept-primary); color: var(--ept-text-on-dark); }
+  .principal.danger { border-color: var(--ept-error-dark); background: var(--ept-error-dark); }
+  .secondaire { background: var(--ept-surface); color: var(--ept-primary); }
+}
+/* Le champ global des fichiers exclut .fichier-cache ; le menu déclenche ce champ masqué. */
+.fichier-cache { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@include a-partir-de(tablette) {
+  :host > app-avatar-membre { --taille: 7.5rem !important; }
+  /* À droite de l'avatar, calé sur son bas : en dessous, la carte du profil couperait le menu. */
+  .menu { top: auto; bottom: 0; left: calc(100% + 0.5rem); }
+  .fenetre { padding: 1.5rem; }
+  .actions { display: flex; flex-wrap: wrap; }
+}
