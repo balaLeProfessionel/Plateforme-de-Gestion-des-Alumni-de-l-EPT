@@ -6,10 +6,15 @@ import { firstValueFrom } from 'rxjs';
 import { CampagnesService } from '../../../../core/services/enquetes/campagnes';
 import { LIBELLES_CLASSE } from '../../../../core/services/models/classe.model';
 import {
-  Campagne, LIBELLES_STATUT_CAMPAGNE, LIBELLES_TYPE_RELANCE, ROLES_CIBLABLES,
+  Campagne, LIBELLES_STATUT_CAMPAGNE, LIBELLES_TYPE_RELANCE, ROLES_CIBLABLES, StatutCampagne, tauxReponse,
 } from '../../../../core/services/models/enquete.model';
 import { PageAdmin } from '../../page-admin/page-admin';
 import { ResultatsCampagneComponent } from '../resultats-campagne/resultats-campagne';
+
+/** Étapes du cycle de vie, dans l’ordre. */
+const CYCLE: StatutCampagne[] = ['BROUILLON', 'PROGRAMMEE', 'OUVERTE', 'CLOTUREE', 'ARCHIVEE'];
+
+interface Jalon { statut: StatutCampagne; libelle: string; etat: 'passe' | 'courant' | 'futur'; date: string | null }
 
 type Action = 'programmer' | 'brouillon' | 'cloturer' | 'archiver' | 'relancer' | 'supprimer';
 
@@ -52,6 +57,26 @@ export class DetailCampagne {
   });
   protected readonly classes = computed(() => (this.campagne()?.ciblage.classes ?? []).map((c) => LIBELLES_CLASSE[c]).join(', '));
   protected readonly filieres = computed(() => (this.campagne()?.ciblage.filieres ?? []).map((f) => f.nom).join(', '));
+  protected readonly taux = tauxReponse;
+  /** Jalons Brouillon → Archivée : date réelle si l’étape est franchie, date prévue pour l’ouverture et la clôture. */
+  protected readonly jalons = computed<Jalon[]>(() => {
+    const c = this.campagne();
+    if (!c) return [];
+    const courant = CYCLE.indexOf(c.statut);
+    const dates: Record<StatutCampagne, string | null> = {
+      BROUILLON: c.creeLe, PROGRAMMEE: null, OUVERTE: c.ouverteLe ?? c.dateOuverture,
+      CLOTUREE: c.clotureeLe ?? c.dateCloture, ARCHIVEE: c.archiveeLe,
+    };
+    return CYCLE.map((statut, i) => ({
+      statut, libelle: LIBELLES_STATUT_CAMPAGNE[statut], date: dates[statut],
+      etat: i < courant ? 'passe' : i === courant ? 'courant' : 'futur',
+    }));
+  });
+  /** Jours avant la clôture prévue (arrondi au-dessus, jamais négatif). */
+  protected readonly joursRestants = computed(() => {
+    const c = this.campagne();
+    return c ? Math.max(0, Math.ceil((Date.parse(c.dateCloture) - Date.now()) / 86_400_000)) : 0;
+  });
   protected readonly avecResultats = computed(() => ['OUVERTE', 'CLOTUREE', 'ARCHIVEE'].includes(this.campagne()?.statut ?? ''));
 
   constructor() {

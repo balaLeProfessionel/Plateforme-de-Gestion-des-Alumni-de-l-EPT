@@ -2,13 +2,13 @@ import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, signal } from '@angular/core';
 import { applyEach, form, validate } from '@angular/forms/signals';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { EnquetesService } from '../../../core/services/enquetes/enquetes';
-import { Enquete, QuestionEnquete } from '../../../core/services/models/enquete.model';
+import { Enquete } from '../../../core/services/models/enquete.model';
 import { BoutonRetour } from '../../../shared/bouton-retour/bouton-retour';
 import { QuestionEnqueteComponent } from './question-enquete/question-enquete';
-import { SaisieReponse, erreurDe, questionsDe, saisiesDepuis, valeursDepuis } from './saisie-enquete';
+import { SaisieReponse, erreurDe, estVide, questionsDe, saisiesDepuis, valeursDepuis } from './saisie-enquete';
 
 /** Délai entre la dernière frappe et l’enregistrement automatique du brouillon. */
 export const DELAI_BROUILLON = 1500;
@@ -21,7 +21,7 @@ type EtatSauvegarde = 'aucun' | 'en-cours' | 'enregistre' | 'echec';
  */
 @Component({
   selector: 'app-remplir-enquete',
-  imports: [DatePipe, BoutonRetour, QuestionEnqueteComponent],
+  imports: [DatePipe, RouterLink, BoutonRetour, QuestionEnqueteComponent],
   templateUrl: './remplir-enquete.html',
   styleUrl: './remplir-enquete.scss',
 })
@@ -34,6 +34,8 @@ export class RemplirEnquete {
   protected readonly enquete = signal<Enquete | null>(null);
   protected readonly erreurChargement = signal<string | null>(null);
   protected readonly section = signal(0);
+  /** Dernière section ouverte : les étapes jusqu’à elle se rouvrent d’un clic. */
+  protected readonly atteinte = signal(0);
   protected readonly etatSauvegarde = signal<EtatSauvegarde>('aucun');
   protected readonly enregistreLe = signal<Date | null>(null);
   protected readonly envoiEnCours = signal(false);
@@ -51,6 +53,12 @@ export class RemplirEnquete {
   protected readonly derniere = computed(() => this.section() >= (this.enquete()?.sections.length ?? 1) - 1);
 
   protected readonly modele = signal<{ reponses: SaisieReponse[] }>({ reponses: [] });
+  protected readonly nombreRepondues = computed(() => this.modele().reponses
+    .filter((saisie, i) => this.questions()[i] && !estVide(saisie, this.questions()[i])).length);
+  protected readonly avancement = computed(() =>
+    this.questions().length ? Math.round((this.nombreRepondues() * 100) / this.questions().length) : 0);
+  /** Durée estimée : environ vingt secondes par question, une minute au moins. */
+  protected readonly duree = computed(() => Math.max(1, Math.round(this.questions().length / 3)));
   protected readonly formulaire = form(this.modele, (chemin) => {
     applyEach(chemin.reponses, (reponse) => {
       validate(reponse, ({ value }) => {
@@ -78,8 +86,10 @@ export class RemplirEnquete {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.minuteur));
   }
 
-  protected question(index: number): QuestionEnquete {
-    return this.questions()[index];
+  /** Retour à une section déjà ouverte ; vers l’avant, les questions obligatoires sont d’abord vérifiées. */
+  protected allerVers(cible: number): void {
+    if (cible < this.section()) this.allerA(cible);
+    else if (cible <= this.atteinte() && this.verifier(this.indexDeSection(this.section()))) this.allerA(cible);
   }
 
   protected precedente(): void {
@@ -159,6 +169,7 @@ export class RemplirEnquete {
 
   private allerA(section: number): void {
     this.section.set(section);
+    this.atteinte.update((max) => Math.max(max, section));
     afterNextRender(() => {
       const titre = this.hote.nativeElement.querySelector<HTMLElement>('#titre-section');
       titre?.focus();

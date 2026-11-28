@@ -58,7 +58,9 @@ describe('DetailCampagne', () => {
     expect(racine.textContent).toContain('Annonce d’ouverture');
     expect(racine.textContent).toContain('50 %');
     expect(racine.textContent).toContain('En emploi');
-    expect(racine.textContent).toContain('Moyenne 450');
+    expect(racine.querySelector('.tuiles')?.textContent).toMatch(/Moyenne\s*450/);
+    expect(racine.querySelector('[aria-current="step"]')?.textContent).toContain('Ouverte');
+    expect(racine.querySelectorAll('.jalons .passe').length).toBe(2);
     expect(racine.textContent).toContain('Plus de stages');
 
     bouton(racine, 'Relancer maintenant')!.click();

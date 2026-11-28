@@ -12,6 +12,7 @@ import { LONGUEURS, SaisieReponse } from '../saisie-enquete';
   imports: [FormField],
   templateUrl: './question-enquete.html',
   styleUrl: './question-enquete.scss',
+  host: { '[class.en-erreur]': '!!erreur()' },
 })
 export class QuestionEnqueteComponent {
   readonly champ = input.required<FieldTree<SaisieReponse>>();
@@ -27,6 +28,11 @@ export class QuestionEnqueteComponent {
     const etat = this.champ()();
     return etat.touched() ? etat.errors()[0]?.message ?? null : null;
   });
+
+  /** Touche affichée devant un choix : A, B, C… */
+  protected lettre(index: number): string {
+    return String.fromCharCode(65 + index);
+  }
 
   protected choisirUnique(optionId: string): void {
     this.modifier((s) => ({ ...s, optionIds: [optionId] }));

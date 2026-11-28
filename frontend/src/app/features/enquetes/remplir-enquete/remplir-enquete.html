@@ -5,29 +5,54 @@
     <div class="etat" role="alert"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i><h1>{{ texte }}</h1></div>
   } @else if (enquete(); as e) {
     <header class="entete">
+      <p class="surtitre"><i class="pi pi-clipboard" aria-hidden="true"></i>Enquête EPT Alumni</p>
       <h1>{{ e.titre }}</h1>
       @if (e.description) { <p class="introduction">{{ e.description }}</p> }
-      <p class="meta">
-        @if (e.anonyme) { <span><i class="pi pi-eye-slash" aria-hidden="true"></i>Réponses anonymes</span> }
-        <span><i class="pi pi-calendar" aria-hidden="true"></i>Jusqu’au {{ e.dateCloture | date: 'd MMMM y, HH:mm' }}</span>
-      </p>
+      <ul class="pastilles" aria-label="À propos de cette enquête">
+        <li><i class="pi pi-list" aria-hidden="true"></i>{{ questions().length }} questions · environ {{ duree() }} min</li>
+        <li><i class="pi pi-calendar" aria-hidden="true"></i>Jusqu’au {{ e.dateCloture | date: 'd MMMM, HH:mm' }}</li>
+        @if (e.anonyme) { <li><i class="pi pi-eye-slash" aria-hidden="true"></i>Réponses anonymes</li> }
+      </ul>
+      @if (!soumise() && !fermee()) { <p class="legende"><span aria-hidden="true">*</span> Réponse obligatoire</p> }
     </header>
 
     @if (soumise()) {
-      <div class="etat merci" id="merci" tabindex="-1" role="status">
-        <i class="pi pi-check-circle" aria-hidden="true"></i>
+      <div class="merci" id="merci" tabindex="-1" role="status">
+        <span class="pastille-merci" aria-hidden="true"><i class="pi pi-check"></i></span>
         <h2>Merci pour votre réponse</h2>
-        <p>Elle a été envoyée le {{ e.soumiseLe | date: 'd MMMM y à HH:mm' }}. Elle ne se modifie plus.</p>
+        <p>Elle a été envoyée le {{ e.soumiseLe | date: 'd MMMM y à HH:mm' }}. Elle aide l’école à suivre ses diplômés et à
+          faire évoluer ses formations.</p>
+        <a class="bouton" routerLink="/accueil"><i class="pi pi-home" aria-hidden="true"></i>Retour à l’accueil</a>
       </div>
     } @else if (fermee()) {
       <div class="etat"><i class="pi pi-lock" aria-hidden="true"></i><h2>Cette enquête est clôturée</h2>
         <p>Les réponses ne sont plus acceptées.</p></div>
     } @else {
       @let s = e.sections[section()];
-      <form class="carte" (submit)="$event.preventDefault()" novalidate aria-labelledby="titre-section">
-        <p class="progression">Section {{ section() + 1 }} sur {{ e.sections.length }}</p>
-        <h2 id="titre-section" tabindex="-1">{{ s.titre }}</h2>
-        @if (s.description) { <p class="introduction">{{ s.description }}</p> }
+      <nav class="etapes" aria-label="Sections de l’enquête">
+        <div class="avancement">
+          <span>{{ nombreRepondues() }} sur {{ questions().length }} questions répondues</span>
+          <span class="barre" aria-hidden="true"><span [style.width.%]="avancement()"></span></span>
+        </div>
+        <ol>
+          @for (etape of e.sections; track etape.id; let i = $index) {
+            <li [class.faite]="i < section()" [class.courante]="i === section()">
+              <button type="button" [disabled]="i > atteinte() || i === section()" (click)="allerVers(i)"
+                [attr.aria-current]="i === section() ? 'step' : null">
+                <span class="pastille" aria-hidden="true">@if (i < section()) { <i class="pi pi-check"></i> } @else { {{ i + 1 }} }</span>
+                <span class="nom">{{ etape.titre }}</span>
+              </button>
+            </li>
+          }
+        </ol>
+      </nav>
+
+      <form (submit)="$event.preventDefault()" novalidate aria-labelledby="titre-section">
+        <div class="entete-section">
+          <p class="progression">Section {{ section() + 1 }} sur {{ e.sections.length }}</p>
+          <h2 id="titre-section" tabindex="-1">{{ s.titre }}</h2>
+          @if (s.description) { <p class="introduction">{{ s.description }}</p> }
+        </div>
 
         <div class="questions">
           @for (q of s.questions; track q.id; let j = $index) {
@@ -38,25 +63,27 @@
 
         @if (erreurEnvoi(); as texte) { <p class="message erreur" role="alert">{{ texte }}</p> }
 
-        <div class="navigation">
-          @if (section() > 0) {
-            <button type="button" class="bouton" (click)="precedente()"><i class="pi pi-arrow-left" aria-hidden="true"></i>Précédente</button>
-          }
-          @if (derniere()) {
-            <button type="button" class="bouton principal" [disabled]="envoiEnCours()" (click)="envoyer()">
-              <i class="pi pi-send" aria-hidden="true"></i>Envoyer mes réponses</button>
-          } @else {
-            <button type="button" class="bouton principal" (click)="suivante()">Suivante<i class="pi pi-arrow-right" aria-hidden="true"></i></button>
-          }
+        <div class="barre-navigation">
+          <p class="sauvegarde" role="status">
+            @switch (etatSauvegarde()) {
+              @case ('en-cours') { <i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Enregistrement… }
+              @case ('enregistre') { <i class="pi pi-cloud-upload" aria-hidden="true"></i> Brouillon enregistré à {{ enregistreLe() | date: 'HH:mm' }} }
+              @case ('echec') { <i class="pi pi-exclamation-triangle" aria-hidden="true"></i> Brouillon non enregistré : vos réponses restent ici. }
+              @default { <i class="pi pi-cloud" aria-hidden="true"></i> Enregistrement automatique }
+            }
+          </p>
+          <div class="boutons">
+            @if (section() > 0) {
+              <button type="button" class="bouton" (click)="precedente()"><i class="pi pi-arrow-left" aria-hidden="true"></i>Précédente</button>
+            }
+            @if (derniere()) {
+              <button type="button" class="bouton principal" [disabled]="envoiEnCours()" (click)="envoyer()">
+                <i class="pi pi-send" aria-hidden="true"></i>Envoyer mes réponses</button>
+            } @else {
+              <button type="button" class="bouton principal" (click)="suivante()">Suivante<i class="pi pi-arrow-right" aria-hidden="true"></i></button>
+            }
+          </div>
         </div>
-        <p class="sauvegarde" role="status">
-          @switch (etatSauvegarde()) {
-            @case ('en-cours') { Enregistrement du brouillon… }
-            @case ('enregistre') { <i class="pi pi-check" aria-hidden="true"></i> Brouillon enregistré à {{ enregistreLe() | date: 'HH:mm' }} }
-            @case ('echec') { Le brouillon n’a pas pu être enregistré : vos réponses restent sur cette page. }
-            @default { Vos réponses sont enregistrées au fil de la saisie ; l’envoi est définitif. }
-          }
-        </p>
       </form>
     }
   } @else {

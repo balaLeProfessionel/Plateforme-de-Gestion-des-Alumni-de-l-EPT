@@ -2,7 +2,7 @@ import { DatePipe, DecimalPipe, DOCUMENT } from '@angular/common';
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { CampagnesService } from '../../../../core/services/enquetes/campagnes';
 import { enregistrerFichier } from '../../../../shared/telecharger';
-import { ResultatQuestion, ResultatsCampagne, tauxReponse } from '../../../../core/services/models/enquete.model';
+import { LIBELLES_TYPE_QUESTION, ResultatQuestion, ResultatsCampagne } from '../../../../core/services/models/enquete.model';
 
 /**
  * Résultats d’une campagne ouverte, clôturée ou archivée (#55) : taux de réponse, répartition des choix et des notes
@@ -23,7 +23,7 @@ export class ResultatsCampagneComponent {
   protected readonly erreur = signal(false);
   protected readonly exportEnCours = signal(false);
   protected readonly erreurExport = signal(false);
-  protected readonly taux = tauxReponse;
+  protected readonly libellesType = LIBELLES_TYPE_QUESTION;
 
   constructor() {
     effect(() => this.charger(this.campagneId()));
@@ -40,6 +40,17 @@ export class ResultatsCampagneComponent {
   /** Part d’une répartition, en pourcentage des réponses à la question. */
   protected part(nombre: number, question: ResultatQuestion): number {
     return question.nombreReponses === 0 ? 0 : Math.round((nombre * 100) / question.nombreReponses);
+  }
+
+  /** Plus grand effectif d’une répartition : la réponse en tête est mise en avant. */
+  protected maximum(question: ResultatQuestion): number {
+    return Math.max(0, ...question.repartition.map((ligne) => ligne.nombre));
+  }
+
+  /** Hauteur d’une colonne de l’échelle, relative à la note la plus donnée. */
+  protected hauteur(nombre: number, question: ResultatQuestion): number {
+    const max = this.maximum(question);
+    return max === 0 ? 0 : Math.round((nombre * 100) / max);
   }
 
   protected exporter(): void {
