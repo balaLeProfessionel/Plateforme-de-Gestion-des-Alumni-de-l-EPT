@@ -70,6 +70,8 @@ export class EspaceMembre implements OnDestroy {
   private readonly organisme = computed(() => this.authService.utilisateur()?.role === 'ORGANISME');
   /** Étudiants, alumni et personnel consultent les organismes partenaires de l’EPT. */
   private readonly voitPartenaires = computed(() => ['ETUDIANT', 'ALUMNI', 'PERSONNEL'].includes(this.authService.utilisateur()?.role ?? ''));
+  /** Les enseignants consultent les statistiques d’insertion (lecture seule). */
+  private readonly enseignant = computed(() => this.authService.utilisateur()?.role === 'PERSONNEL');
   private readonly lienMobilites = computed(() => {
     const role = this.authService.utilisateur()?.role;
     if (role === 'ETUDIANT' || role === 'PERSONNEL') return '/mobilites';
@@ -95,12 +97,14 @@ export class EspaceMembre implements OnDestroy {
         ...(this.lienMobilites() ? [{ libelle: 'Mobilités', icone: 'pi-globe', route: this.lienMobilites() ?? '', exact: false }] : []),
         ...(this.organisme() ? [{ libelle: 'Partenariat', icone: 'pi-building', route: '/partenariats', exact: false }] : []),
         ...(this.voitPartenaires() ? [{ libelle: 'Partenaires', icone: 'pi-building', route: '/partenaires', exact: false }] : []),
+        ...(this.enseignant() ? [{ libelle: 'Statistiques', icone: 'pi-chart-bar', route: '/statistiques', exact: false }] : []),
       ] }];
     }
     const peut = (permission: PermissionAdmin) => this.authService.aPermission(permission);
     const groupes: GroupeNavigation[] = [
       { titre: 'Pilotage', liens: peut('CONSULTER_TABLEAU_DE_BORD')
-        ? [{ libelle: 'Tableau de bord', icone: 'pi-th-large', route: '/admin', exact: true }] : [] },
+        ? [{ libelle: 'Tableau de bord', icone: 'pi-th-large', route: '/admin', exact: true },
+          { libelle: 'Statistiques', icone: 'pi-chart-bar', route: '/statistiques', exact: false }] : [] },
       { titre: 'Membres', liens: peut('GERER_COMPTES') ? [
         {
           libelle: 'Inscriptions', icone: 'pi-user-plus', route: '/admin/inscriptions', exact: false,
@@ -149,7 +153,6 @@ export class EspaceMembre implements OnDestroy {
     return groupes.filter((groupe) => groupe.liens.length > 0);
   });
   protected readonly rubriquesAVenir = computed<readonly RubriqueAVenir[]>(() => this.administration() ? [
-    { libelle: 'Statistiques', icone: 'pi-chart-bar' },
     { libelle: 'Enquêtes', icone: 'pi-clipboard' },
   ] : [
     // Les actualités vivent dans le fil de l’accueil : plus de rubrique à part.
@@ -175,6 +178,7 @@ export class EspaceMembre implements OnDestroy {
       ...(this.lienMobilites() ? [{ libelle: 'Mobilités', icone: 'pi-globe', route: this.lienMobilites() ?? '' }] : []),
       ...(this.organisme() ? [{ libelle: 'Partenariat', icone: 'pi-building', route: '/partenariats' }] : []),
       ...(this.voitPartenaires() ? [{ libelle: 'Partenaires', icone: 'pi-building', route: '/partenaires' }] : []),
+      ...(this.enseignant() ? [{ libelle: 'Statistiques', icone: 'pi-chart-bar', route: '/statistiques' }] : []),
     ]);
 
   private readonly urlCourante = toSignal(this.router.events.pipe(

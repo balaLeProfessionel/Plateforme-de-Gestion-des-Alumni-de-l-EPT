@@ -29,7 +29,7 @@ describe('Formulaire', () => {
     component['role'].set('ORGANISME');
     component['modele'].set({
       nom: 'Contact', prenom: 'Test', nomOrganisme: '', email: 'test@example.invalid',
-      password: 'MotDePasse123', filiere: '', anneeSortie: '', telephone: ''
+      password: 'MotDePasse123', filiere: '', anneeSortie: '', telephone: '', genre: ''
     });
     component['continuer']();
     fixture.detectChanges();

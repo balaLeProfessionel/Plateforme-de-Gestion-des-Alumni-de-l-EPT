@@ -28,6 +28,8 @@ describe('TableauDeBord', () => {
   });
 
   afterEach(() => {
+    // La carte d’insertion charge ses propres indicateurs.
+    http.match('/api/statistiques/insertion');
     http.verify();
     vi.useRealTimers();
   });

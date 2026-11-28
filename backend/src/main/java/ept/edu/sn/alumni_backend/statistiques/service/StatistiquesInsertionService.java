@@ -8,7 +8,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -22,14 +21,16 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import ept.edu.sn.alumni_backend.enums.TypeContrat;
 import ept.edu.sn.alumni_backend.enums.TypeDiplome;
-import ept.edu.sn.alumni_backend.filiere.entity.ChefDepartement;
+import ept.edu.sn.alumni_backend.enums.TypeOrganisme;
 import ept.edu.sn.alumni_backend.filiere.repository.ChefDepartementRepository;
 import ept.edu.sn.alumni_backend.organisme.SecteurActivite;
 import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse;
 import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Compte;
+import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.ContratsDuSecteur;
 import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Delai;
-import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Flux;
+import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Parite;
 import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Perimetre;
 import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Repartition;
 import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Synthese;
@@ -37,6 +38,8 @@ import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.
 import ept.edu.sn.alumni_backend.statistiques.repository.LigneDiplome;
 import ept.edu.sn.alumni_backend.statistiques.repository.LigneEmploi;
 import ept.edu.sn.alumni_backend.statistiques.repository.StatistiquesInsertionRepository;
+import ept.edu.sn.alumni_backend.utilisateur.Genre;
+import ept.edu.sn.alumni_backend.utilisateur.SituationActuelle;
 import ept.edu.sn.alumni_backend.utilisateur.Utilisateur;
 
 /**
@@ -45,12 +48,11 @@ import ept.edu.sn.alumni_backend.utilisateur.Utilisateur;
  *   cours hors stage dans le parcours vaut « en poste » (compté dans deduits).
  * - Taux d'insertion = en poste / (en poste + en recherche) : les études et « autre » n'y entrent pas.
  * - Premier emploi = la plus ancienne expérience hors stage ; diplomation = 31 juillet de l'année de sortie.
- * - Périmètre : un administrateur voit tout ; un chef de département, son génie seul ; les autres enseignants,
- *   toute l'école. Les enseignants ne voient ni les employeurs ni l'export.
+ * - Périmètre : administration et enseignants voient l'école et chaque génie. Les employeurs sont réservés à
+ *   l'administration et aux chefs de département ; l'export, à l'administration.
  */
 @Service
 public class StatistiquesInsertionService {
-    static final int SEUIL_MASQUAGE = 5;
     private static final int MOIS_DIPLOMATION = 7;
     private static final int JOUR_DIPLOMATION = 31;
     private static final int NOMBRE_EMPLOYEURS = 10;
@@ -59,6 +61,16 @@ public class StatistiquesInsertionService {
     private static final Map<TypeDiplome, String> LIBELLES_DIPLOME = Map.of(
         TypeDiplome.INGENIEUR, "Ingénieur", TypeDiplome.LICENCE, "Licence", TypeDiplome.MASTER, "Master",
         TypeDiplome.MASTERE, "Mastère", TypeDiplome.DOCTORAT, "Doctorat");
+
+    private static final int NOMBRE_SECTEURS_CONTRATS = 8;
+    private static final List<String> ORDRE_CONTRATS = List.of(
+        "CDI", "CDD", "FONCTION_PUBLIQUE", "FREELANCE", "ENTREPRENEUR", "STAGE", "NON_RENSEIGNE");
+    private static final Map<String, String> LIBELLES_CONTRAT = Map.of(
+        "CDI", "CDI", "CDD", "CDD", "FREELANCE", "Indépendant", "FONCTION_PUBLIQUE", "Fonction publique",
+        "STAGE", "Stage", "ENTREPRENEUR", "Entrepreneur", "NON_RENSEIGNE", "Non renseigné");
+    private static final Map<String, String> LIBELLES_TYPE_ORGANISME = Map.of(
+        "ENTREPRISE", "Entreprise", "ETABLISSEMENT_ENSEIGNEMENT", "Enseignement et recherche",
+        "INSTITUTION_PUBLIQUE", "Institution publique", "ONG", "ONG", "AUTRE", "Autre", "NON_RENSEIGNE", "Non renseigné");
 
     enum Categorie { EN_POSTE, EN_RECHERCHE, EN_ETUDES, AUTRE, NON_RENSEIGNE }
 
@@ -77,7 +89,7 @@ public class StatistiquesInsertionService {
     record Diplome(LigneDiplome ligne, Categorie categorie, boolean deduit, LigneEmploi posteEnCours, LigneEmploi premierEmploi) {
     }
 
-    private record Cle(UUID filiere, Integer promotion, TypeDiplome diplome, UUID filiereImposee, boolean employeursVisibles) {
+    private record Cle(UUID filiere, Integer promotion, TypeDiplome diplome, boolean employeursVisibles) {
     }
 
     private record Entree(Instant calculeLe, StatistiquesInsertionResponse reponse) {
@@ -97,9 +109,8 @@ public class StatistiquesInsertionService {
 
     @Transactional(readOnly = true)
     public StatistiquesInsertionResponse consulter(Utilisateur lecteur, UUID filiere, Integer promotion, TypeDiplome diplome) {
-        Perimetre perimetre = perimetre(lecteur, filiere);
-        UUID filtreFiliere = perimetre.filiereImposee() != null ? perimetre.filiereImposee() : filiere;
-        Cle cle = new Cle(filtreFiliere, promotion, diplome, perimetre.filiereImposee(), perimetre.employeursVisibles());
+        Perimetre perimetre = perimetre(lecteur);
+        Cle cle = new Cle(filiere, promotion, diplome, perimetre.employeursVisibles());
         Instant maintenant = Instant.now();
         Entree entree = cache.get(cle);
         if (entree != null && entree.calculeLe().plus(dureeCache).isAfter(maintenant)) {
@@ -108,22 +119,18 @@ public class StatistiquesInsertionService {
         if (cache.size() > 500) {
             cache.clear();
         }
-        StatistiquesInsertionResponse reponse = calculer(perimetre, filtreFiliere, promotion, diplome, maintenant);
+        StatistiquesInsertionResponse reponse = calculer(perimetre, filiere, promotion, diplome, maintenant);
         cache.put(cle, new Entree(maintenant, reponse));
         return reponse;
     }
 
-    private Perimetre perimetre(Utilisateur lecteur, UUID filiereDemandee) {
+    private Perimetre perimetre(Utilisateur lecteur) {
         return switch (lecteur.getRole()) {
-            case ADMIN -> new Perimetre(null, null, true, true, SEUIL_MASQUAGE);
+            case ADMIN -> new Perimetre(List.of(), true, true);
             case PERSONNEL -> {
-                List<ChefDepartement> departements = chefsRepository.findByChef_Id(lecteur.getId());
-                if (departements.isEmpty()) {
-                    yield new Perimetre(null, null, false, false, SEUIL_MASQUAGE);
-                }
-                ChefDepartement choisi = departements.stream()
-                    .filter(d -> d.getFiliereId().equals(filiereDemandee)).findFirst().orElse(departements.getFirst());
-                yield new Perimetre(choisi.getFiliereId(), choisi.getFiliere().getNom(), false, false, SEUIL_MASQUAGE);
+                List<UUID> dirigees = chefsRepository.findByChef_Id(lecteur.getId()).stream()
+                    .map(c -> c.getFiliereId()).sorted().toList();
+                yield new Perimetre(dirigees, !dirigees.isEmpty(), false);
             }
             default -> throw new SecurityException("Les statistiques d'insertion sont réservées à l'administration et aux enseignants.");
         };
@@ -137,7 +144,7 @@ public class StatistiquesInsertionService {
             .map(l -> evaluer(l, emplois.getOrDefault(l.id(), List.of()), aujourdHui)).toList();
         List<Diplome> retenus = filiere == null ? population
             : population.stream().filter(d -> filiere.equals(d.ligne().filiereId())).toList();
-        List<Diplome> comparaison = perimetre.filiereImposee() != null ? retenus : population;
+        List<Diplome> comparaison = population;
         List<Diplome> enPoste = retenus.stream().filter(d -> d.categorie() == Categorie.EN_POSTE).toList();
 
         return new StatistiquesInsertionResponse(
@@ -154,8 +161,11 @@ public class StatistiquesInsertionService {
             secteurs(enPoste),
             pays(enPoste),
             zones(enPoste),
-            flux(enPoste),
-            perimetre.employeursVisibles() ? employeurs(retenus) : List.of());
+            perimetre.employeursVisibles() ? employeurs(retenus) : List.of(),
+            pariteParPromotion(retenus),
+            contrats(enPoste),
+            typesOrganisme(enPoste),
+            contratsParSecteur(enPoste));
     }
 
     static Diplome evaluer(LigneDiplome ligne, List<LigneEmploi> emplois, LocalDate aujourdHui) {
@@ -185,9 +195,9 @@ public class StatistiquesInsertionService {
         Map<Categorie, Integer> n = compterCategories(diplomes);
         int deduits = (int) diplomes.stream().filter(Diplome::deduit).count();
         int declares = (int) diplomes.stream().filter(d -> d.ligne().situation() != null).count();
-        return new Synthese(masquer(diplomes.size()), masquer(declares), masquer(deduits),
-            masquer(n.get(Categorie.EN_POSTE)), masquer(n.get(Categorie.EN_RECHERCHE)), masquer(n.get(Categorie.EN_ETUDES)),
-            masquer(n.get(Categorie.AUTRE)), masquer(n.get(Categorie.NON_RENSEIGNE)),
+        return new Synthese(diplomes.size(), declares, deduits,
+            n.get(Categorie.EN_POSTE), n.get(Categorie.EN_RECHERCHE), n.get(Categorie.EN_ETUDES),
+            n.get(Categorie.AUTRE), n.get(Categorie.NON_RENSEIGNE),
             taux(n.get(Categorie.EN_POSTE), n.get(Categorie.EN_POSTE) + n.get(Categorie.EN_RECHERCHE)),
             taux(declares + deduits, diplomes.size()));
     }
@@ -209,9 +219,9 @@ public class StatistiquesInsertionService {
 
     private static Repartition repartition(String cle, String libelle, List<Diplome> groupe) {
         Map<Categorie, Integer> n = compterCategories(groupe);
-        return new Repartition(cle, libelle, masquer(n.get(Categorie.EN_POSTE)), masquer(n.get(Categorie.EN_RECHERCHE)),
-            masquer(n.get(Categorie.EN_ETUDES)), masquer(n.get(Categorie.AUTRE)), masquer(n.get(Categorie.NON_RENSEIGNE)),
-            masquer(groupe.size()), taux(n.get(Categorie.EN_POSTE), n.get(Categorie.EN_POSTE) + n.get(Categorie.EN_RECHERCHE)));
+        return new Repartition(cle, libelle, n.get(Categorie.EN_POSTE), n.get(Categorie.EN_RECHERCHE),
+            n.get(Categorie.EN_ETUDES), n.get(Categorie.AUTRE), n.get(Categorie.NON_RENSEIGNE),
+            groupe.size(), taux(n.get(Categorie.EN_POSTE), n.get(Categorie.EN_POSTE) + n.get(Categorie.EN_RECHERCHE)));
     }
 
     private static Map<Categorie, Integer> compterCategories(List<Diplome> diplomes) {
@@ -251,9 +261,9 @@ public class StatistiquesInsertionService {
         }
         int base = mois.size();
         List<Compte> parTranche = tranches.entrySet().stream()
-            .map(e -> new Compte(e.getKey().name(), e.getKey().libelle, masquer(e.getValue()))).toList();
-        if (base < SEUIL_MASQUAGE) {
-            return new Delai(masquer(base), null, null, null, parTranche);
+            .map(e -> new Compte(e.getKey().name(), e.getKey().libelle, e.getValue())).toList();
+        if (base == 0) {
+            return new Delai(base, null, null, null, parTranche);
         }
         List<Long> tries = mois.stream().sorted().toList();
         double mediane = base % 2 == 1 ? tries.get(base / 2) : (tries.get(base / 2 - 1) + tries.get(base / 2)) / 2.0;
@@ -290,23 +300,59 @@ public class StatistiquesInsertionService {
             else if (CodesPays.africain(code)) afrique++;
             else ailleurs++;
         }
-        return new Zones(masquer(senegal), masquer(afrique), masquer(ailleurs), masquer(inconnu));
+        return new Zones(senegal, afrique, ailleurs, inconnu);
     }
 
-    private static List<Flux> flux(List<Diplome> enPoste) {
-        Map<String, Map<String, Integer>> n = new LinkedHashMap<>();
-        for (Diplome d : enPoste) {
-            if (d.ligne().nomFiliere() == null) {
-                continue;
-            }
-            SecteurActivite s = d.posteEnCours() == null ? null : d.posteEnCours().secteur();
-            String secteur = s == null ? "Non renseigné" : s.libelle();
-            n.computeIfAbsent(d.ligne().nomFiliere(), k -> new LinkedHashMap<>()).merge(secteur, 1, Integer::sum);
-        }
-        List<Flux> resultat = new ArrayList<>();
-        n.forEach((filiere, parSecteur) -> parSecteur.forEach((secteur, nombre) -> resultat.add(new Flux(filiere, secteur, masquer(nombre)))));
-        resultat.sort(Comparator.comparing(Flux::filiere).thenComparing(Flux::secteur));
-        return resultat;
+    private static List<Parite> pariteParPromotion(List<Diplome> diplomes) {
+        Map<Integer, List<Diplome>> groupes = diplomes.stream().filter(d -> d.ligne().anneeSortie() != null)
+            .collect(Collectors.groupingBy(d -> d.ligne().anneeSortie()));
+        return groupes.keySet().stream().sorted()
+            .map(annee -> parite(String.valueOf(annee), "Promotion " + annee, groupes.get(annee))).toList();
+    }
+
+    static Parite parite(String cle, String libelle, List<Diplome> groupe) {
+        int femmes = (int) groupe.stream().filter(d -> d.ligne().genre() == Genre.FEMME).count();
+        int hommes = (int) groupe.stream().filter(d -> d.ligne().genre() == Genre.HOMME).count();
+        return new Parite(cle, libelle, femmes, hommes, groupe.size() - femmes - hommes,
+            taux(femmes, femmes + hommes));
+    }
+
+    private static String contratDe(Diplome d) {
+        if (d.ligne().situation() == SituationActuelle.ENTREPRENEUR) return "ENTREPRENEUR";
+        TypeContrat contrat = d.posteEnCours() == null ? null : d.posteEnCours().typeContrat();
+        return contrat == null ? "NON_RENSEIGNE" : contrat.name();
+    }
+
+    private static String secteurDe(Diplome d) {
+        SecteurActivite s = d.posteEnCours() == null ? null : d.posteEnCours().secteur();
+        return s == null ? "NON_RENSEIGNE" : s.name();
+    }
+
+    private static List<Compte> contrats(List<Diplome> enPoste) {
+        return compterPar(enPoste, StatistiquesInsertionService::contratDe, cle -> LIBELLES_CONTRAT.getOrDefault(cle, cle));
+    }
+
+    /** Les secteurs les plus fréquents (hors non renseigné), chacun avec ses contrats dans un ordre fixe. */
+    static List<ContratsDuSecteur> contratsParSecteur(List<Diplome> enPoste) {
+        Map<String, List<Diplome>> parSecteur = enPoste.stream().filter(d -> !secteurDe(d).equals("NON_RENSEIGNE"))
+            .collect(Collectors.groupingBy(StatistiquesInsertionService::secteurDe));
+        return parSecteur.entrySet().stream()
+            .sorted(Comparator.<Map.Entry<String, List<Diplome>>>comparingInt(e -> e.getValue().size()).reversed()
+                .thenComparing(Map.Entry::getKey))
+            .limit(NOMBRE_SECTEURS_CONTRATS)
+            .map(e -> {
+                Map<String, Long> n = e.getValue().stream().collect(Collectors.groupingBy(StatistiquesInsertionService::contratDe, Collectors.counting()));
+                List<Compte> contrats = ORDRE_CONTRATS.stream().filter(n::containsKey)
+                    .map(c -> new Compte(c, LIBELLES_CONTRAT.get(c), n.get(c).intValue())).toList();
+                return new ContratsDuSecteur(e.getKey(), SecteurActivite.valueOf(e.getKey()).libelle(), e.getValue().size(), contrats);
+            }).toList();
+    }
+
+    private static List<Compte> typesOrganisme(List<Diplome> enPoste) {
+        return compterPar(enPoste, d -> {
+            TypeOrganisme type = d.posteEnCours() == null ? null : d.posteEnCours().typeOrganisme();
+            return type == null ? "NON_RENSEIGNE" : type.name();
+        }, cle -> LIBELLES_TYPE_ORGANISME.getOrDefault(cle, cle));
     }
 
     private static List<Compte> employeurs(List<Diplome> diplomes) {
@@ -323,15 +369,11 @@ public class StatistiquesInsertionService {
         return n.entrySet().stream()
             .sorted(Map.Entry.<String, Long>comparingByValue().reversed()
                 .thenComparing(e -> libelle.apply(e.getKey())))
-            .map(e -> new Compte(e.getKey(), libelle.apply(e.getKey()), masquer(e.getValue().intValue()))).toList();
-    }
-
-    static Integer masquer(int nombre) {
-        return nombre > 0 && nombre < SEUIL_MASQUAGE ? null : nombre;
+            .map(e -> new Compte(e.getKey(), libelle.apply(e.getKey()), e.getValue().intValue())).toList();
     }
 
     static Double taux(int numerateur, int base) {
-        return base < SEUIL_MASQUAGE ? null : arrondir((double) numerateur / base, 3);
+        return base == 0 ? null : arrondir((double) numerateur / base, 3);
     }
 
     private static double arrondir(double valeur, int decimales) {

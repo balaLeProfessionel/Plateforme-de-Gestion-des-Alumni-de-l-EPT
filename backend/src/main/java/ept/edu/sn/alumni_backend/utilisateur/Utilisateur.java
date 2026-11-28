@@ -94,6 +94,15 @@ public class Utilisateur {
     @Column(length = 20)
     private SituationActuelle situationActuelle;
 
+    /** « Plus tard » sur l'encart « Où en êtes-vous ? » : l'encart ne revient pas avant cette date. */
+    @Column(name = "situation_reportee_jusqu_au")
+    private LocalDate situationReporteeJusquAu;
+
+    /** Genre déclaré, facultatif et privé : seulement pour les statistiques de parité. */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 10)
+    private Genre genre;
+
     /** Pays de résidence, code ISO 3166-1 alpha-2 (SN, FR…) ; complète la ville. */
     @Column(length = 2)
     private String paysResidence;

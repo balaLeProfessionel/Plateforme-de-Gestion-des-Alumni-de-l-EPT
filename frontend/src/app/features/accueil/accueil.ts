@@ -16,6 +16,7 @@ import { ColonneFil } from './colonne-fil';
 import { ComposeurFil } from './composeur-fil';
 import { AuthService } from '../../core/services/auth/auth-service';
 import { EtatPublicationCreee } from '../publications/creation-publication/creation-publication';
+import { EncartSituation } from './encart-situation/encart-situation';
 
 /** Nombre de cartes après lesquelles une même raison de suggestion peut réapparaître. */
 const ESPACEMENT_RAISON = 3;
@@ -47,7 +48,7 @@ function reessayer<T>(delai: number): MonoTypeOperatorFunction<T> {
  * Fil d’actualité personnalisé : publications, événements et programmes classés par l’API selon ce qui
  * rapproche le membre de leurs auteurs (promotion, filière, organismes, réactions) et leur fraîcheur.
  */
-@Component({ selector: 'app-accueil', imports: [ComposeurFil, ColonneFil, ColonneCollante, CartePublication, CarteEvenementFil, CarteProgrammeFil, SqueletteFil],
+@Component({ selector: 'app-accueil', imports: [EncartSituation, ComposeurFil, ColonneFil, ColonneCollante, CartePublication, CarteEvenementFil, CarteProgrammeFil, SqueletteFil],
   templateUrl: './accueil.html', styleUrl: './accueil.scss' })
 export class Accueil {
   private readonly fil = inject(FilService);

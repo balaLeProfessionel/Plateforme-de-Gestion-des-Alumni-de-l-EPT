@@ -5,6 +5,8 @@ import { PAYS } from '../../../../core/data/pays';
 import { SITUATIONS } from '../../../../core/data/situations';
 import { IdentiteExtraite } from '../../../../core/services/models/import-cv.model';
 import {
+  Genre,
+  GENRES,
   Profil,
   ProfilRequest,
   SituationActuelle
@@ -21,6 +23,7 @@ interface ModeleInfos {
   villeResidence: string;
   paysResidence: string;
   situationActuelle: SituationActuelle | '';
+  genre: Genre | '';
   posteActuel: string;
   lienLinkedin: string;
   lienPortfolio: string;
@@ -35,6 +38,7 @@ const MODELE_VIDE: ModeleInfos = {
   villeResidence: '',
   paysResidence: '',
   situationActuelle: '',
+  genre: '',
   posteActuel: '',
   lienLinkedin: '',
   lienPortfolio: '',
@@ -66,6 +70,7 @@ function versModele(profil: Profil | null): ModeleInfos {
     villeResidence: profil.villeResidence ?? '',
     paysResidence: profil.paysResidence ?? '',
     situationActuelle: profil.situationActuelle ?? '',
+    genre: profil.genre ?? '',
     posteActuel: profil.posteActuel ?? '',
     lienLinkedin: profil.lienLinkedin ?? '',
     lienPortfolio: profil.lienPortfolio ?? '',
@@ -115,6 +120,7 @@ export class InfosPersonnelles {
 
   protected readonly pays = PAYS;
   protected readonly situations = SITUATIONS;
+  protected readonly genres = GENRES;
 
   // La situation professionnelle ne concerne que les alumni
   protected readonly afficherSituation = computed(() => this.profil()?.role === 'ALUMNI');
@@ -175,6 +181,7 @@ export class InfosPersonnelles {
       villeResidence: valeurs.villeResidence.trim(),
       paysResidence: valeurs.paysResidence,
       ...(this.afficherSituation() ? { situationActuelle: valeurs.situationActuelle } : {}),
+      genre: valeurs.genre,
       posteActuel: valeurs.posteActuel.trim(),
       lienLinkedin: valeurs.lienLinkedin.trim(),
       lienPortfolio: valeurs.lienPortfolio.trim(),

@@ -21,6 +21,8 @@ tar -C "$temporaire" --exclude=photos-libres.sql -cf - . | MSYS_NO_PATHCONV=1 do
 docker exec -i alumni-db psql -q -U root -d alumni_db -v compte_modele="$compte_modele" < "$dossier/donnees-demo.sql"
 docker exec -i alumni-db psql -q -U root -d alumni_db -v compte_modele="$compte_modele" < "$dossier/donnees-demo-etendues.sql"
 docker exec -i alumni-db psql -q -U root -d alumni_db < "$dossier/donnees-demo-temoignages.sql"
+# Statistiques d'insertion : situations fictives des alumni de démonstration, avec leur historique.
+docker exec -i alumni-db psql -q -U root -d alumni_db < "$dossier/donnees-demo-insertion.sql"
 # Fil d'actualité : publications, annonces, appels à projets, commentaires et « J'aime » des membres ci-dessus.
 docker exec -i alumni-db psql -q -U root -d alumni_db < "$dossier/donnees-demo-publications.sql"
 # Articles de fond et leur publication porteuse dans le fil.

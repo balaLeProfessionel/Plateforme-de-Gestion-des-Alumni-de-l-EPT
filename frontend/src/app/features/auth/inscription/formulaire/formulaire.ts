@@ -9,6 +9,7 @@ import { FilieresService } from '../../../../core/services/filieres/filieres';
 import { ChampFormulaire } from '../../../../shared/formulaires/champ-formulaire/champ-formulaire';
 import { focaliserPremiereErreur } from '../../../../shared/formulaires/focus-premiere-erreur';
 import { CadreInscription } from '../cadre-inscription/cadre-inscription';
+import { GENRES } from '../../../../core/services/models/profil.model';
 
 const LONGUEUR_MOT_DE_PASSE = 8;
 /** Profils ouverts à l'inscription libre (les étudiants sont créés par l'école). */
@@ -48,6 +49,7 @@ export class Formulaire {
   protected readonly role = linkedSignal(() => this.roleAdresse());
 
   protected readonly filieres = inject(FilieresService).proposees();
+  protected readonly genres = GENRES;
 
   constructor() {
     // Profil inconnu dans l'adresse (ETUDIANT, faute de frappe…) : retour au choix,
@@ -88,7 +90,8 @@ export class Formulaire {
     password: '',
     filiere: '',
     anneeSortie: '',
-    telephone: ''
+    telephone: '',
+    genre: ''
   });
 
   protected readonly formulaire = form(this.modele, (champ) => {
@@ -184,6 +187,8 @@ export class Formulaire {
     }
     if (this.estOrganisme()) {
       corps['nomOrganisme'] = m.nomOrganisme.trim();
+    } else if (m.genre) {
+      corps['genre'] = m.genre;
     }
 
     this.authService.inscrire(corps).subscribe({

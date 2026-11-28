@@ -5,9 +5,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Indicateurs d'insertion des diplômés (épic A9). Tout effectif compris entre 1 et seuilMasquage - 1 vaut null
- * (affiché « < 5 »), et tout taux calculé sur moins de seuilMasquage personnes vaut null : une petite promotion ne
- * permet pas de reconnaître quelqu'un. Les taux sont des fractions entre 0 et 1.
+ * Indicateurs d'insertion des diplômés (épic A9). Tous les effectifs sont exacts ; un taux vaut null quand sa base est
+ * vide. Les taux sont des fractions entre 0 et 1.
  */
 public record StatistiquesInsertionResponse(
     Instant calculeLe,
@@ -15,7 +14,7 @@ public record StatistiquesInsertionResponse(
     Synthese synthese,
     /** Une ligne par année de sortie, de la plus ancienne à la plus récente. */
     List<Repartition> parPromotion,
-    /** Une ligne par génie ; ignore le filtre de génie pour comparer les génies entre eux (sauf chef de département). */
+    /** Une ligne par génie ; ignore le filtre de génie pour comparer les génies entre eux. */
     List<Repartition> parFiliere,
     /** Une ligne par diplôme (ingénieur, master…). */
     List<Repartition> parNiveau,
@@ -25,13 +24,23 @@ public record StatistiquesInsertionResponse(
     /** Pays du poste en cours (code ISO), à défaut pays de résidence, des diplômés en poste. */
     List<Compte> pays,
     Zones zones,
-    /** Génie → secteur du poste en cours, pour le diagramme de flux. */
-    List<Flux> flux,
     /** Organismes du premier emploi les plus fréquents ; vide si le périmètre ne les montre pas. */
-    List<Compte> employeurs) {
+    List<Compte> employeurs,
+    /** Part de femmes par année de sortie, de la plus ancienne à la plus récente. */
+    List<Parite> pariteParPromotion,
+    /** Contrat du poste en cours des diplômés en poste ; les entrepreneurs forment leur propre catégorie. */
+    List<Compte> contrats,
+    /** Type de l'organisme du poste en cours des diplômés en poste. */
+    List<Compte> typesOrganisme,
+    /** Contrats des diplômés en poste dans chacun des secteurs les plus fréquents. */
+    List<ContratsDuSecteur> contratsParSecteur) {
 
-    public record Perimetre(UUID filiereImposee, String nomFiliereImposee, boolean employeursVisibles, boolean exportAutorise,
-        int seuilMasquage) {
+    /** filieresDirigees : génies dont le lecteur est chef de département (il voit alors les employeurs). */
+    public record Perimetre(List<UUID> filieresDirigees, boolean employeursVisibles, boolean exportAutorise) {
+    }
+
+    /** total = diplômés en poste dans le secteur ; contrats dans l'ordre de LIBELLES_CONTRAT. */
+    public record ContratsDuSecteur(String cle, String libelle, Integer total, List<Compte> contrats) {
     }
 
     /**
@@ -59,6 +68,7 @@ public record StatistiquesInsertionResponse(
     public record Zones(Integer senegal, Integer afrique, Integer horsAfrique, Integer inconnu) {
     }
 
-    public record Flux(String filiere, String secteur, Integer nombre) {
+    /** partFemmes = femmes / (femmes + hommes) ; les genres non renseignés n'y entrent pas. */
+    public record Parite(String cle, String libelle, Integer femmes, Integer hommes, Integer nonRenseigne, Double partFemmes) {
     }
 }

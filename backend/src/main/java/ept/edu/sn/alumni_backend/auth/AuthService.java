@@ -87,6 +87,7 @@ public class AuthService {
         utilisateur.setStatutCompte(StatutCompte.EN_ATTENTE);
         utilisateur.setTelephone(request.telephone());
         utilisateur.setAnneeSortie(request.anneeSortie());
+        utilisateur.setGenre(request.role() == TypeRole.ORGANISME ? null : request.genre());
         utilisateur.setFiliere(filiereService.exigerExistante(request.filiere()));
 
         if (request.role() == TypeRole.ORGANISME) {
@@ -283,6 +284,7 @@ public class AuthService {
         utilisateur.setAnneeSortie(request.anneeSortie());
         utilisateur.setFiliere(filiereService.trouverOuCreer(request.filiere(), auteur));
         utilisateur.setClasse(request.role() == TypeRole.ETUDIANT ? request.classe() : null);
+        utilisateur.setGenre(request.role() == TypeRole.ORGANISME ? null : request.genre());
 
         utilisateur = utilisateurRepository.save(utilisateur);
 

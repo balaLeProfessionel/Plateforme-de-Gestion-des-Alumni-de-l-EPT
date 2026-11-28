@@ -76,7 +76,8 @@ class ApplicationProfilExtrait {
             null,
             null,
             null,
-            siVide(membre.getPaysResidence(), i.paysResidence())));
+            siVide(membre.getPaysResidence(), i.paysResidence()),
+            null));
     }
 
     private void formations(Utilisateur membre, List<FormationExtraite> extraites) {

@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 import ept.edu.sn.alumni_backend.competence.dto.CompetencesLanguesResponse;
+import ept.edu.sn.alumni_backend.utilisateur.Genre;
 import ept.edu.sn.alumni_backend.utilisateur.SituationActuelle;
 import ept.edu.sn.alumni_backend.utilisateur.Utilisateur;
 import ept.edu.sn.alumni_backend.utilisateur.dto.ProfilRequest;
@@ -37,7 +38,8 @@ public class ProfilMapper {
             u.getAnneeSortie(),
             u.isRecherchePublique(),
             u.getSituationActuelle() == null ? null : u.getSituationActuelle().name(),
-            u.getPaysResidence()
+            u.getPaysResidence(),
+            u.getGenre() == null ? null : u.getGenre().name()
         );
     }
 
@@ -88,6 +90,9 @@ public class ProfilMapper {
         if (request.situationActuelle() != null) {
             u.setSituationActuelle(request.situationActuelle().isEmpty()
                 ? null : SituationActuelle.valueOf(request.situationActuelle()));
+        }
+        if (request.genre() != null) {
+            u.setGenre(request.genre().isEmpty() ? null : Genre.valueOf(request.genre()));
         }
         if (request.paysResidence() != null) {
             u.setPaysResidence(request.paysResidence().isEmpty() ? null : request.paysResidence());

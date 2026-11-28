@@ -16,7 +16,7 @@ public interface StatistiquesInsertionRepository extends Repository<Utilisateur,
     /** Diplômés non suspendus, filtrés par promotion et diplôme (null = tous). */
     @Query("""
         select new ept.edu.sn.alumni_backend.statistiques.repository.LigneDiplome(
-            u.id, f.id, f.nom, u.diplome, u.anneeSortie, u.situationActuelle, u.paysResidence)
+            u.id, f.id, f.nom, u.diplome, u.anneeSortie, u.situationActuelle, u.paysResidence, u.genre)
         from Utilisateur u left join u.filiere f
         where u.role = ept.edu.sn.alumni_backend.enums.TypeRole.ALUMNI
           and u.statutCompte <> ept.edu.sn.alumni_backend.enums.StatutCompte.SUSPENDU
@@ -28,7 +28,7 @@ public interface StatistiquesInsertionRepository extends Repository<Utilisateur,
     /** Expériences hors stage de tous les diplômés, avec leur organisme. */
     @Query("""
         select new ept.edu.sn.alumni_backend.statistiques.repository.LigneEmploi(
-            e.utilisateur.id, e.dateDebut, e.dateFin, o.id, o.nom, o.secteur, o.pays)
+            e.utilisateur.id, e.dateDebut, e.dateFin, o.id, o.nom, o.secteur, o.pays, e.typeContrat, o.typeOrganisme)
         from ExperienceProfessionelle e join e.organisme o
         where e.estStage = false and e.utilisateur.role = ept.edu.sn.alumni_backend.enums.TypeRole.ALUMNI
         """)

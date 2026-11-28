@@ -17,6 +17,13 @@ import ept.edu.sn.alumni_backend.utilisateur.Utilisateur;
 
 @Repository
 public interface ExperienceRepository extends JpaRepository<ExperienceProfessionelle, UUID> {
+    /** Un poste hors stage en cours (sans fin, ou finissant aujourd'hui ou plus tard). */
+    @Query("""
+        select count(e) > 0 from ExperienceProfessionelle e
+        where e.utilisateur.id = :utilisateurId and e.estStage = false and (e.dateFin is null or e.dateFin >= :aujourdHui)
+        """)
+    boolean posteEnCours(@Param("utilisateurId") UUID utilisateurId, @Param("aujourdHui") java.time.LocalDate aujourdHui);
+
     List<ExperienceProfessionelle> findByUtilisateurOrderByDateDebutDesc(Utilisateur utilisateur);
 
     /** Organismes du parcours de plusieurs membres à la fois, en une requête. */

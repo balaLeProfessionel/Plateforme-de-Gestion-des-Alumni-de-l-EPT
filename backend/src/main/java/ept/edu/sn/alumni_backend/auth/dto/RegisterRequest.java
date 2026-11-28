@@ -1,5 +1,6 @@
 package ept.edu.sn.alumni_backend.auth.dto;
 
+import ept.edu.sn.alumni_backend.utilisateur.Genre;
 import ept.edu.sn.alumni_backend.enums.TypeRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -27,5 +28,7 @@ public record RegisterRequest(
     String telephone,
     Integer anneeSortie,
     String filiere,
-    String nomOrganisme
+    String nomOrganisme,
+    /** Facultatif ; seulement pour les statistiques de parité. */
+    Genre genre
 ) { }

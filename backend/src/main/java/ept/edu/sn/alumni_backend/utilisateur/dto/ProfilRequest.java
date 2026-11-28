@@ -38,5 +38,8 @@ public record ProfilRequest(
         message = "Situation actuelle inconnue")
     String situationActuelle,
     @Pattern(regexp = "^([A-Z]{2})?$", message = "Le pays doit être un code ISO à deux lettres (SN, FR…)")
-    String paysResidence
+    String paysResidence,
+    // Chaîne vide : efface la valeur
+    @Pattern(regexp = "^(FEMME|HOMME)?$", message = "Genre inconnu")
+    String genre
 ) {}
