@@ -1,0 +1,63 @@
+<p class="consigne" id="consigne-apercu">
+  Cochez ce que vous voulez reprendre de votre CV. Les ajouts sont cochés ; un changement de ce que vous avez
+  déjà saisi ne l’est jamais d’office.
+</p>
+
+<div class="tout" role="group" aria-label="Sélection rapide">
+  <button type="button" class="btn-lien" (click)="toutCocher(true)" [disabled]="enregistrement()">Tout cocher</button>
+  <button type="button" class="btn-lien" (click)="toutCocher(false)" [disabled]="enregistrement()">Tout décocher</button>
+</div>
+
+@for (rubrique of rubriques(); track rubrique.id) {
+  <fieldset class="rubrique" [disabled]="enregistrement()">
+    <legend>{{ rubrique.titre }} <span class="compte">({{ rubrique.propositions.length }})</span></legend>
+    <ul>
+      @for (proposition of rubrique.propositions; track proposition.cle) {
+        <li class="proposition" [class.cochee]="acceptees().has(proposition.cle)">
+          <input type="checkbox" [id]="proposition.id" [checked]="acceptees().has(proposition.cle)"
+            [attr.aria-describedby]="proposition.detail || proposition.changements.length ? proposition.id + '-detail' : null"
+            (change)="surChangement(proposition.cle, $event)" />
+          <div class="contenu">
+            <label [for]="proposition.id">
+              <span class="badge" [class.modifie]="!proposition.nouveau">{{ proposition.nouveau ? 'Ajout' : 'Modification' }}</span>
+              <span class="titre">{{ proposition.titre }}</span>
+            </label>
+            @if (proposition.detail || proposition.changements.length) {
+              <div class="detail" [id]="proposition.id + '-detail'">
+                @if (proposition.detail) { <p>{{ proposition.detail }}</p> }
+                @if (proposition.changements.length) {
+                  <dl>
+                    @for (changement of proposition.changements; track changement.champ) {
+                      <div class="changement">
+                        <dt>{{ changement.champ }}</dt>
+                        <dd>
+                          <span class="avant"><span class="sr-only">Actuellement : </span>{{ changement.actuel }}</span>
+                          <i class="pi pi-arrow-right" aria-hidden="true"></i>
+                          <span class="apres"><span class="sr-only">Dans le CV : </span>{{ changement.propose }}</span>
+                        </dd>
+                      </div>
+                    }
+                  </dl>
+                }
+              </div>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  </fieldset>
+}
+
+<div class="zone-message" aria-live="polite">
+  @if (erreur(); as texte) { <div class="alerte" role="alert">{{ texte }}</div> }
+</div>
+
+<div class="actions">
+  <button type="button" class="btn-ept" (click)="envoyer()" [disabled]="nombre() === 0 || enregistrement()"
+    [attr.aria-busy]="enregistrement()">
+    @if (enregistrement()) { Enregistrement… } @else {
+      Mettre à jour mon profil ({{ nombre() }} {{ nombre() > 1 ? 'éléments' : 'élément' }})
+    }
+  </button>
+  <button type="button" class="btn-discret" (click)="annuler.emit()" [disabled]="enregistrement()">Ne rien changer</button>
+</div>

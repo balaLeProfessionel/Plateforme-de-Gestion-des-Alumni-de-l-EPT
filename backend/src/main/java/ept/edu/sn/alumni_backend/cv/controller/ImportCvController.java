@@ -2,6 +2,7 @@ package ept.edu.sn.alumni_backend.cv.controller;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
@@ -10,16 +11,20 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import ept.edu.sn.alumni_backend.cv.dto.DifferencesCvResponse;
 import ept.edu.sn.alumni_backend.cv.dto.DisponibiliteImportCvResponse;
 import ept.edu.sn.alumni_backend.cv.dto.ImportCvResponse;
+import ept.edu.sn.alumni_backend.cv.dto.SelectionCvRequest;
 import ept.edu.sn.alumni_backend.cv.service.ImportCvService;
 import ept.edu.sn.alumni_backend.security.UtilisateurPrincipal;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -64,6 +69,19 @@ public class ImportCvController {
     @PatchMapping("/{id}/appliquer")
     public ImportCvResponse appliquer(@AuthenticationPrincipal UtilisateurPrincipal principal, @PathVariable UUID id) {
         return service.appliquer(principal.getUtilisateur(), id);
+    }
+
+    /** Mise à jour depuis le profil : ce que le nouveau CV ajouterait ou changerait. */
+    @GetMapping("/{id}/differences")
+    public DifferencesCvResponse differences(@AuthenticationPrincipal UtilisateurPrincipal principal, @PathVariable UUID id) {
+        return service.differences(principal.getUtilisateur(), id);
+    }
+
+    /** N'écrit que les propositions acceptées par le membre. */
+    @PatchMapping("/{id}/appliquer-selection")
+    public ImportCvResponse appliquerSelection(@AuthenticationPrincipal UtilisateurPrincipal principal,
+            @PathVariable UUID id, @Valid @RequestBody SelectionCvRequest selection) {
+        return service.appliquerSelection(principal.getUtilisateur(), id, Set.copyOf(selection.cles()));
     }
 
     @PatchMapping("/{id}/abandonner")

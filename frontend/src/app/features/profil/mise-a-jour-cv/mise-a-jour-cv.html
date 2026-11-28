@@ -1,0 +1,110 @@
+<div class="page-mise-a-jour">
+  <app-bouton-retour secours="/profil" />
+  <h1>Mettre à jour mon profil avec un CV</h1>
+  <p class="intro">
+    Déposez votre CV le plus récent : nous le comparons à votre profil et vous choisissez ce qui change.
+    Rien n’est modifié sans votre accord.
+  </p>
+
+  <section class="carte" [attr.aria-busy]="etat() === 'chargement' || etat() === 'analyse'">
+    @switch (etat()) {
+      @case ('chargement') {
+        <h2 id="titre-etape" class="sr-only">Chargement</h2>
+        <p class="aide" role="status">Chargement…</p>
+      }
+      @case ('indisponible') {
+        <h2 id="titre-etape">Import de CV indisponible</h2>
+        <p class="aide">
+          L’import de CV n’est pas ouvert à votre compte pour le moment. Vous pouvez modifier votre profil à la main.
+        </p>
+        <a class="btn-ept lien-bouton" routerLink="/profil/parametres">Modifier mon profil</a>
+      }
+      @case ('analyse') {
+        <h2 id="titre-etape" class="sr-only">Analyse du CV</h2>
+        <div class="analyse" role="status" aria-live="polite">
+          <span class="indicateur" aria-hidden="true"></span>
+          <p class="titre-analyse">Analyse en cours…</p>
+          <p class="aide">Moins d’une minute en général.</p>
+          <button type="button" class="btn-discret" (click)="annuler()">Annuler</button>
+        </div>
+      }
+      @case ('echec') {
+        <h2 id="titre-etape">L’analyse n’a pas abouti</h2>
+        <div class="alerte" role="alert">{{ erreur() }}</div>
+        <div class="actions">
+          <button type="button" class="btn-ept" (click)="recommencer()">Réessayer</button>
+          <a class="btn-discret" routerLink="/profil/parametres">Modifier mon profil à la main</a>
+        </div>
+      }
+      @case ('termine') {
+        <div class="succes" role="status">
+          <span class="icone-succes" aria-hidden="true"><i class="pi pi-check"></i></span>
+          <h2 id="titre-termine">Votre profil est à jour</h2>
+          <p class="aide">
+            {{ nombreAppliques() }} {{ nombreAppliques() > 1 ? 'éléments repris' : 'élément repris' }} de votre CV.
+          </p>
+          <a class="btn-ept lien-bouton" routerLink="/profil">Voir mon profil</a>
+        </div>
+      }
+      @default {
+        @if (etat() === 'apercu' || etat() === 'enregistrement') {
+          @if (differences(); as d) {
+            <h2 id="titre-apercu">Ce que votre CV change</h2>
+            @if (aucuneDifference()) {
+              <p class="aide" role="status">Votre profil dit déjà tout ce que contient ce CV : rien à mettre à jour.</p>
+              <div class="actions">
+                <button type="button" class="btn-ept" (click)="annuler()">Déposer un autre CV</button>
+                <a class="btn-discret" routerLink="/profil">Revenir à mon profil</a>
+              </div>
+            } @else {
+              <app-apercu-differences [differences]="d" [enregistrement]="etat() === 'enregistrement'" [erreur]="erreur()"
+                (valider)="appliquer($event)" (annuler)="annuler()" />
+            }
+          }
+        } @else if (disponibilite(); as dispo) {
+          <h2 id="titre-etape">Votre CV</h2>
+          <div class="champ">
+            <label for="fichiers-cv">Fichier du CV</label>
+            <input id="fichiers-cv" type="file" [attr.accept]="formatsAcceptes()"
+              [attr.multiple]="dispo.imagesAcceptees ? '' : null" [disabled]="etat() === 'envoi'"
+              aria-describedby="limites-fichiers" (change)="choisir($event)" />
+            <small id="limites-fichiers" class="limites">
+              {{ dispo.imagesAcceptees ? 'PDF, Word ou jusqu’à ' + dispo.fichiersMax + ' images' : 'PDF ou Word' }} · 10 Mo max.
+            </small>
+          </div>
+
+          @if (fichiers().length > 0) {
+            <ul class="fichiers" aria-label="Fichiers choisis">
+              @for (fichier of fichiers(); track $index; let i = $index) {
+                <li>
+                  <span class="nom-fichier">{{ fichier.name }}</span>
+                  <span class="taille">{{ tailleLisible(fichier) }}</span>
+                  <button type="button" class="btn-retirer" (click)="retirer(i)" [disabled]="etat() === 'envoi'"
+                    [attr.aria-label]="'Retirer ' + fichier.name">Retirer</button>
+                </li>
+              }
+            </ul>
+          }
+
+          <div class="consentement">
+            <input id="consentement-cv" type="checkbox" [checked]="consentement()" [disabled]="etat() === 'envoi'"
+              (change)="majConsentement($event)" />
+            <label for="consentement-cv">
+              J’accepte que {{ dispo.fournisseur }} lise mon CV pour le comparer à mon profil. Le fichier n’est pas conservé.
+            </label>
+          </div>
+
+          <div class="zone-message" aria-live="polite">
+            @if (erreur(); as texte) { <div class="alerte">{{ texte }}</div> }
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-ept" (click)="envoyer()" [disabled]="!peutEnvoyer()"
+              [attr.aria-busy]="etat() === 'envoi'">{{ etat() === 'envoi' ? 'Envoi…' : 'Analyser mon CV' }}</button>
+            <a class="btn-discret" routerLink="/profil">Annuler</a>
+          </div>
+        }
+      }
+    }
+  </section>
+</div>

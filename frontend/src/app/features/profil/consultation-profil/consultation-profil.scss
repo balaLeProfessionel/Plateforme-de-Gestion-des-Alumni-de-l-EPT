@@ -8,7 +8,7 @@
 .carte[data-role='PERSONNEL'] { --bandeau: var(--ept-primary); }
 .carte[data-role='VISITEUR'] { --bandeau: var(--ept-border); }
 .bandeau { height: 5.5rem; background: var(--bandeau); }
-.corps { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 0.75rem 1.5rem; padding: 0 1.75rem 1.25rem; }
+.corps { display: grid; grid-template-columns: auto minmax(14rem, 1fr) auto; align-items: end; gap: 0.75rem 1.5rem; padding: 0 1.75rem 1.25rem; }
 .avatar { margin-top: -3.25rem; border: 5px solid var(--ept-surface); border-radius: 50%; }
 .identite { min-width: 0; }
 .ligne-nom { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
@@ -100,7 +100,6 @@ app-parcours-vide { margin-top: 1rem; }
   .page-profil { width: min(100% - 2rem, 1180px); }
   .bandeau { height: 4rem; }
   .corps { grid-template-columns: minmax(0, 1fr); padding: 0 1.1rem 1rem; }
-  .avatar { --taille: 6rem !important; }
   .separateur { display: none; }
   .organisme-actuel { display: block; }
   .action { flex: 1 1 auto; justify-content: center; }

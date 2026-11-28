@@ -17,7 +17,7 @@ import {
 } from '../../../core/services/models/profil.model';
 import { ProfilService } from '../../../core/services/profil/profil-service';
 import { BoutonRetour } from '../../../shared/bouton-retour/bouton-retour';
-import { AvatarMembre } from '../../../shared/images/avatar-membre';
+import { PhotoProfil } from './photo-profil/photo-profil';
 import { CompletudeProfil, EtapeCompletude, etapesCompletude } from '../../../shared/profil/completude-profil';
 import { OffreMentoratProfil } from '../../mentorat/offre-mentorat-profil/offre-mentorat-profil';
 import { FenetreParcours, ParcoursOuvert } from './fenetre-parcours/fenetre-parcours';
@@ -49,7 +49,7 @@ interface ProfilAffiche extends ProfilPublic {
 
 @Component({
   selector: 'app-consultation-profil',
-  imports: [DatePipe, RouterLink, BoutonRetour, AvatarMembre, CompletudeProfil, OffreMentoratProfil, FenetreParcours, FriseParcours,
+  imports: [DatePipe, RouterLink, BoutonRetour, PhotoProfil, CompletudeProfil, OffreMentoratProfil, FenetreParcours, FriseParcours,
     ParcoursVide, BandeauProfilCv],
   templateUrl: './consultation-profil.html',
   styleUrl: './consultation-profil.scss'
@@ -189,6 +189,12 @@ export class ConsultationProfil {
     });
   }
 
+
+  /** Photo changée depuis l'avatar : la carte et la barre latérale suivent sans recharger le profil. */
+  protected photoModifiee(profil: Profil): void {
+    this.profil.update((actuel) => (actuel ? { ...actuel, urlPhoto: profil.urlPhoto } : actuel));
+    this.authService.synchroniserProfil(profil);
+  }
 
   protected ouvrirDepuisFrise(): void {
     this.ouvertureInterne = true;

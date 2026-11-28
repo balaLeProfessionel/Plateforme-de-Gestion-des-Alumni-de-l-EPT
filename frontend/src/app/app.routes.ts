@@ -367,6 +367,14 @@ export const routes: Routes = [
           )
       },
       {
+        path: 'profil/mise-a-jour-cv',
+        title: 'Mettre à jour mon profil avec un CV | EPT Alumni',
+        canActivate: [authGuard, changementInitialRequisGuard, roleGuard],
+        data: { roles: ['ETUDIANT', 'ALUMNI', 'PERSONNEL'] },
+        loadComponent: () =>
+          import('./features/profil/mise-a-jour-cv/mise-a-jour-cv').then((m) => m.MiseAJourCv)
+      },
+      {
         path: 'profil/parametres',
         title: 'Modifier mon profil | EPT Alumni',
         canActivate: [authGuard, changementInitialRequisGuard, roleGuard],
