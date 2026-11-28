@@ -95,6 +95,13 @@
           </div>
         }
         <div class="champ">
+          <label for="compte-genre">Genre (facultatif)</label>
+          <select id="compte-genre" [formField]="formulaire.genre">
+            <option value="">Non renseigné</option>
+            @for (g of genres; track g.valeur) { <option [value]="g.valeur">{{ g.libelle }}</option> }
+          </select>
+        </div>
+        <div class="champ">
           <label for="compte-entree">Année d’entrée (facultative)</label>
           <input id="compte-entree" type="text" inputmode="numeric" autocomplete="off" placeholder="2024" [formField]="formulaire.anneeEntree"
             [attr.aria-invalid]="formulaire.anneeEntree().touched() && formulaire.anneeEntree().invalid()" aria-describedby="erreur-entree" />

@@ -1,0 +1,93 @@
+<h2 class="titre-zone" id="titre-ecole">L’école</h2>
+<ng-content />
+
+@if (stats().synthese.diplomes === 0) {
+  <p class="vide">Aucun diplômé pour ces critères : choisissez un autre cycle ou une autre promotion.</p>
+} @else {
+<app-indicateurs [stats]="stats()" />
+
+<section class="carte" aria-labelledby="titre-situation-ecole">
+  <h3 id="titre-situation-ecole">Situation des diplômés</h3>
+  <p class="aide">« En poste » regroupe salariés et entrepreneurs. Le taux d’insertion rapporte les diplômés en poste
+    à ceux en poste ou en recherche d’emploi.</p>
+  <app-barre-situation [synthese]="stats().synthese" />
+</section>
+
+<div class="grille-2">
+  <section class="carte" aria-labelledby="titre-part-genies">
+    <h3 id="titre-part-genies">Les diplômés par génie</h3>
+    <app-graphique [options]="optionsGenies()" description="Anneau de la part de chaque génie parmi les diplômés." hauteur="22rem" />
+    <app-tableau-donnees titre="Diplômés par génie" [colonnes]="['Génie', 'Diplômés', 'Part']" [lignes]="tableGenies()" />
+  </section>
+  <section class="carte" aria-labelledby="titre-part-cycles">
+    <h3 id="titre-part-cycles">Les diplômés par cycle</h3>
+    <app-graphique [options]="optionsCycles()" description="Anneau de la part de chaque cycle parmi les diplômés." hauteur="22rem" />
+    <app-tableau-donnees titre="Diplômés par cycle" [colonnes]="['Cycle', 'Diplômés', 'Part']" [lignes]="tableCycles()" />
+  </section>
+</div>
+
+<section class="carte" aria-labelledby="titre-comparaison">
+  <h3 id="titre-comparaison">Comparer les génies</h3>
+  <app-graphique [options]="optionsComparaison()" [hauteur]="hauteurComparaison()"
+    description="Barres empilées de la situation des diplômés de chaque génie, en pourcentage." />
+  <app-tableau-donnees titre="Situation par génie" [colonnes]="colonnesRepartition" [lignes]="tableComparaison()" />
+</section>
+
+<section class="carte" aria-labelledby="titre-parite-ecole">
+  <h3 id="titre-parite-ecole">Parité femmes – hommes par promotion</h3>
+  <p class="aide">Part de femmes et d’hommes parmi les diplômés dont le genre est renseigné ; le trait marque la parité (50 %).</p>
+  <app-graphique [options]="optionsParite()" [largeurMinimale]="largeurParite()" description="Colonnes de la part de femmes et d’hommes pour chaque promotion." hauteur="18rem" />
+  <app-tableau-donnees titre="Parité par promotion" [colonnes]="['', 'Femmes', 'Hommes', 'Non renseigné', 'Part de femmes']" [lignes]="tableParite()" />
+</section>
+
+<section class="carte" aria-labelledby="titre-delai-ecole">
+  <h3 id="titre-delai-ecole">Délai d’accès au premier emploi</h3>
+  <p class="aide">Hors stages, compté depuis le 31 juillet de l’année de sortie.</p>
+  <app-graphique [options]="optionsDelai()" description="Colonnes du nombre de diplômés par délai d’accès au premier emploi." hauteur="14rem" />
+  <app-tableau-donnees titre="Premiers emplois par délai" [colonnes]="['Délai', 'Diplômés']" [lignes]="tableDelai()" />
+</section>
+
+<section class="carte" aria-labelledby="titre-pays-ecole">
+  <h3 id="titre-pays-ecole">Où travaillent-ils ?</h3>
+  <ul class="zones">
+    <li><strong>{{ effectif(stats().zones.senegal) }}</strong><span>au Sénégal</span></li>
+    <li><strong>{{ effectif(stats().zones.afrique) }}</strong><span>ailleurs en Afrique</span></li>
+    <li><strong>{{ effectif(stats().zones.horsAfrique) }}</strong><span>hors d’Afrique</span></li>
+  </ul>
+  <app-graphique [options]="optionsCarte()" [preparer]="preparerCarte" hauteur="17rem"
+    description="Carte du monde colorée selon le nombre de diplômés en poste dans chaque pays." />
+  <app-tableau-donnees titre="Diplômés en poste par pays" [colonnes]="['Pays', 'Diplômés']" [lignes]="tablePays()" />
+</section>
+
+<div class="grille-2">
+  <section class="carte" aria-labelledby="titre-contrats-ecole">
+    <h3 id="titre-contrats-ecole">Types de contrat</h3>
+    <p class="aide">Contrat du poste en cours ; les entrepreneurs sont comptés à part.</p>
+    <app-graphique [options]="optionsContrats()" description="Barres du nombre de diplômés en poste par type de contrat." hauteur="13rem" />
+    <app-tableau-donnees titre="Diplômés en poste par contrat" [colonnes]="['Contrat', 'Diplômés']" [lignes]="tableContrats()" />
+  </section>
+  <section class="carte" aria-labelledby="titre-types-ecole">
+    <h3 id="titre-types-ecole">Types d’employeur</h3>
+    <p class="aide">Nature de l’organisme du poste en cours.</p>
+    <app-graphique [options]="optionsTypes()" description="Barres du nombre de diplômés en poste par type d’organisme." hauteur="13rem" />
+    <app-tableau-donnees titre="Diplômés en poste par type d’organisme" [colonnes]="['Type', 'Diplômés']" [lignes]="tableTypes()" />
+  </section>
+</div>
+
+<section class="carte" aria-labelledby="titre-contrats-secteur-ecole">
+  <h3 id="titre-contrats-secteur-ecole">Contrats par secteur</h3>
+  <p class="aide">Répartition des contrats des diplômés en poste dans les huit secteurs qui en emploient le plus.</p>
+  <app-graphique [options]="optionsContratsSecteur()" [hauteur]="hauteurContratsSecteur()"
+    description="Barres empilées de la part de chaque type de contrat dans les principaux secteurs." />
+  <app-tableau-donnees titre="Contrats par secteur" [colonnes]="['Secteur', 'En poste', 'Contrats']" [lignes]="tableContratsSecteur()" />
+</section>
+
+@if (stats().perimetre.employeursVisibles) {
+  <section class="carte" aria-labelledby="titre-employeurs-ecole">
+    <h3 id="titre-employeurs-ecole">Premiers employeurs</h3>
+    <p class="aide">Organismes du premier emploi hors stage, les dix plus fréquents.</p>
+    <app-graphique [options]="optionsEmployeurs()" description="Barres des organismes qui ont recruté le plus de diplômés à leur premier emploi." hauteur="20rem" />
+    <app-tableau-donnees titre="Premiers employeurs" [colonnes]="['Organisme', 'Diplômés']" [lignes]="tableEmployeurs()" />
+  </section>
+}
+}

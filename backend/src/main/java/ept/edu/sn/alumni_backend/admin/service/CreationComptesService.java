@@ -1,5 +1,6 @@
 package ept.edu.sn.alumni_backend.admin.service;
 
+import ept.edu.sn.alumni_backend.utilisateur.Genre;
 import ept.edu.sn.alumni_backend.filiere.service.FiliereService;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -79,14 +80,16 @@ public class CreationComptesService {
             int numero = i + 1;
             String email = ligne.email() == null ? "" : ligne.email().trim().toLowerCase(Locale.ROOT);
             Classe classe = null;
+            Genre genre = null;
             String erreur = null;
             try {
                 classe = request.role() == TypeRole.ETUDIANT ? Classe.lire(ligne.classe()) : null;
+                genre = Genre.lire(ligne.genre());
             } catch (IllegalArgumentException e) {
                 erreur = e.getMessage();
             }
             CreerCompteRequest demande = new CreerCompteRequest(
-                vide(ligne.nom()), vide(ligne.prenom()), email, request.role(), ligne.anneeEntree(), ligne.filiere(), ligne.anneeSortie(), classe);
+                vide(ligne.nom()), vide(ligne.prenom()), email, request.role(), ligne.anneeEntree(), ligne.filiere(), ligne.anneeSortie(), classe, genre);
             if (erreur == null) erreur = premiereErreur(demande);
             if (erreur == null && !emailsVus.add(email)) {
                 erreur = "Cette adresse apparaît plusieurs fois dans le fichier.";

@@ -23,5 +23,7 @@ public record ProfilResponse(
     Integer anneeSortie,
     boolean recherchePublique,
     String situationActuelle,
-    String paysResidence
+    String paysResidence,
+    /** Visible de son seul titulaire : absent du profil public. */
+    String genre
 ) {}

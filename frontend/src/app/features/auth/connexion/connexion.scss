@@ -14,7 +14,7 @@
 .panneau-marque {
   position: relative;
   overflow: hidden;
-  background: var(--ept-primary);
+  background: var(--ept-fond-marque);
   color: var(--ept-text-on-dark);
   display: flex;
   align-items: flex-end;
@@ -55,7 +55,7 @@
       padding: 0.3rem;
       border: 1px solid var(--ept-border);
       border-radius: var(--ept-radius-sm);
-      background: white;
+      background: var(--ept-surface);
       object-fit: contain;
     }
   }
@@ -120,7 +120,7 @@
     font-weight: 700;
     text-decoration: none;
 
-    img { padding: 0.2rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-sm); background: white; }
+    img { padding: 0.2rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-sm); background: var(--ept-surface); }
     &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 3px; border-radius: var(--ept-radius-sm); }
 
     @media (min-width: 901px) { display: none; }

@@ -95,6 +95,32 @@
         </app-champ-formulaire>
       }
 
+      @if (!estOrganisme()) {
+        <app-champ-formulaire #cGenre="champ" pour="genre" libelle="Genre · facultatif" icone="pi-user"
+                              aide="Privé : sert seulement aux statistiques de parité de l’école.">
+          <select id="genre" [formField]="formulaire.genre" [attr.aria-describedby]="cGenre.idMessage">
+            <option value="">Ne pas renseigner</option>
+            @for (g of genres; track g.valeur) {
+              <option [value]="g.valeur">{{ g.libelle }}</option>
+            }
+          </select>
+          <i suffixe class="pi pi-chevron-down chevron" aria-hidden="true"></i>
+        </app-champ-formulaire>
+      }
+
+      @if (!estOrganisme()) {
+        <app-champ-formulaire #cGenre="champ" pour="genre" libelle="Genre · facultatif" icone="pi-user"
+                              aide="Privé : sert seulement aux statistiques de parité de l’école.">
+          <select id="genre" [formField]="formulaire.genre" [attr.aria-describedby]="cGenre.idMessage">
+            <option value="">Ne pas renseigner</option>
+            @for (g of genres; track g.valeur) {
+              <option [value]="g.valeur">{{ g.libelle }}</option>
+            }
+          </select>
+          <i suffixe class="pi pi-chevron-down chevron" aria-hidden="true"></i>
+        </app-champ-formulaire>
+      }
+
       <!-- Pas de mot de passe avec Google : il pourra être choisi plus tard par « Mot de passe oublié » -->
       @if (!google()) {
         <app-champ-formulaire #cMdp="champ" pour="password" libelle="Mot de passe" icone="pi-lock" [obligatoire]="true"

@@ -51,13 +51,13 @@
   border: 0;
   border-radius: 999px;
   background: var(--ept-primary);
-  color: var(--ept-text-on-dark);
+  color: var(--ept-text-on-primary);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
 
-  &:hover { background: var(--ept-primary-dark); }
+  &:hover { background: var(--ept-primary-hover); }
   &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
 }
 
@@ -112,7 +112,7 @@
   padding: 0 0.35rem;
   border-radius: 999px;
   background: var(--ept-primary);
-  color: var(--ept-text-on-dark);
+  color: var(--ept-text-on-primary);
   font-size: 0.68rem;
   line-height: 1.15rem;
   text-align: center;

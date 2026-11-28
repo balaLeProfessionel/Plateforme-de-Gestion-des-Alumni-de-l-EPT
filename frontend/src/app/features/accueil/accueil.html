@@ -2,6 +2,7 @@
   <section class="fil" aria-labelledby="titre-fil" [attr.aria-busy]="chargement()">
     <h1 id="titre-fil">Fil d’actualité</h1>
     <app-bandeau-enquetes />
+    <app-encart-situation />
     <app-composeur-fil />
     @if (confirmation()) {
       <p class="confirmation" role="status"><i class="pi pi-check-circle" aria-hidden="true"></i> {{ confirmation() }}

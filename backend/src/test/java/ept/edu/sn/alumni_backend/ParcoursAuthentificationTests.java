@@ -180,7 +180,7 @@ class ParcoursAuthentificationTests {
     private RegisterRequest inscription(TypeRole role, String email) {
         return new RegisterRequest(
             "Diop", "Awa", email, "MotDePasse2026!", role,
-            null, null, null, null
+            null, null, null, null, null
         );
     }
 

@@ -57,7 +57,7 @@
     font-weight: 600;
     cursor: pointer;
 
-    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-dark); }
+    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
     &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
   }
 
@@ -66,7 +66,7 @@
     padding: 0 0.35rem;
     border-radius: 999px;
     background: var(--ept-error);
-    color: #fff;
+    color: var(--ept-text-on-primary);
     font-size: 0.75rem;
     line-height: 1.25rem;
     text-align: center;

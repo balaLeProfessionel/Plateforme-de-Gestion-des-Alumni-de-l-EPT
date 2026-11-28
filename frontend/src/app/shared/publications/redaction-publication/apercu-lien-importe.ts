@@ -23,7 +23,7 @@ import { ApercuLien, apercuLisible, estLinkedin } from '../../../core/services/p
     :host { display: block; margin-top: .55rem; }
     .ligne { display: flex; align-items: center; gap: .6rem; }
     .ligne > .pi { flex: 0 0 auto; color: var(--ept-primary); font-size: 1.05rem; }
-    .ligne > .pi.linkedin { color: #0a66c2; }
+    .ligne > .pi.linkedin { color: var(--ept-primary); }
     .texte { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--ept-text-secondary); font-size: .88rem; line-height: 1.4; }
     strong { display: block; overflow: hidden; color: var(--ept-primary-dark); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
     button { font: inherit; cursor: pointer; }

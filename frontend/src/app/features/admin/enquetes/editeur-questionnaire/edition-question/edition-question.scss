@@ -21,7 +21,7 @@ input[type='text'], select {
   border-radius: 8px; background: white; color: var(--ept-primary-dark); font: inherit; font-size: 0.9rem;
   &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 1px; }
   &[aria-invalid='true'] { border-color: var(--ept-error); }
-  &:disabled { background: #f3f5f6; color: var(--ept-text-secondary); }
+  &:disabled { background: var(--ept-bg); color: var(--ept-text-secondary); }
 }
 
 .case {

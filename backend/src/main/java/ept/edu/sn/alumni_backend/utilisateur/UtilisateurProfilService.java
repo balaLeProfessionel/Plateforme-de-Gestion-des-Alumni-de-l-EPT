@@ -14,6 +14,8 @@ import ept.edu.sn.alumni_backend.utilisateur.mapper.ProfilMapper;
 import ept.edu.sn.alumni_backend.competence.service.CompetencesLanguesService;
 import ept.edu.sn.alumni_backend.parcours.service.ExperienceService;
 import ept.edu.sn.alumni_backend.parcours.service.FormationService;
+import ept.edu.sn.alumni_backend.statistiques.SourceSituation;
+import ept.edu.sn.alumni_backend.statistiques.service.HistoriqueSituations;
 import ept.edu.sn.alumni_backend.utilisateur.photo.StockagePhotoProfil;
 import lombok.RequiredArgsConstructor;
 
@@ -26,6 +28,7 @@ public class UtilisateurProfilService {
     private final FormationService formationService;
     private final CompetencesLanguesService competencesLangues;
     private final StockagePhotoProfil stockagePhoto;
+    private final HistoriqueSituations historiqueSituations;
 
     public ProfilResponse obtenirProfil(Utilisateur utilisateur) {
         return this.profilMapper.versResponse(utilisateur);
@@ -54,8 +57,11 @@ public class UtilisateurProfilService {
         Utilisateur gere = this.utilisateurRepository.findById(utilisateur.getId())
             .orElseThrow(() -> new IllegalStateException("Utilisateur introuvable"));
 
+        SituationActuelle situationAvant = gere.getSituationActuelle();
         this.profilMapper.appliquer(gere, request);
-        return this.profilMapper.versResponse(utilisateurRepository.save(gere));
+        Utilisateur enregistre = utilisateurRepository.save(gere);
+        this.historiqueSituations.consigner(enregistre, situationAvant, SourceSituation.PROFIL);
+        return this.profilMapper.versResponse(enregistre);
     }
 
     @Transactional

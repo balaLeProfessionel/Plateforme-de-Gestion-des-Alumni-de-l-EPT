@@ -30,7 +30,7 @@ import { ImagePublication } from '../../images/image-publication/image-publicati
     .etiquette { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: 0; color: var(--ept-primary);
       font-size: .8rem; font-weight: 600; }
     h3 { margin: 0; color: var(--ept-primary-dark); font-family: var(--ept-font-heading); font-size: 1.15rem; line-height: 1.3; }
-    .resume { display: -webkit-box; margin: 0; overflow: hidden; color: #3d5566; line-height: 1.5;
+    .resume { display: -webkit-box; margin: 0; overflow: hidden; color: var(--ept-primary-dark); line-height: 1.5;
       -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
     .lire { display: inline-flex; align-items: center; justify-self: start; gap: .4rem; margin-top: .25rem;
       color: var(--ept-primary); font-weight: 600; text-decoration: none; }

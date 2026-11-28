@@ -66,14 +66,14 @@
   &:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
-.principal { background: var(--ept-primary); color: var(--ept-text-on-dark); }
-.principal:hover:not(:disabled) { background: var(--ept-primary-dark); }
+.principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
+.principal:hover:not(:disabled) { background: var(--ept-primary-hover); }
 /* Désactivé : un bleu très pâle plutôt qu’un bleu délavé, le texte reste lisible (≥ 4,5:1). */
 .principal:disabled { background: var(--ept-primary-light); color: var(--ept-text-secondary); opacity: 1; }
 .secondaire { background: transparent; color: var(--ept-primary); }
 .secondaire:hover:not(:disabled) { background: var(--ept-primary-light); }
 .danger { background: var(--ept-error-light); color: var(--ept-error-dark); }
-.danger:hover:not(:disabled) { background: #f5d5d2; }
+.danger:hover:not(:disabled) { background: var(--ept-error-light); }
 
 /* Champ d’une fenêtre (nom d’un groupe, description) : champ « rempli » gris clair aux coins arrondis,
    qui passe en blanc avec un halo bleu au focus ; aide ou erreur dessous. */

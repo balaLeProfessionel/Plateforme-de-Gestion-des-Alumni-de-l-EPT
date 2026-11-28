@@ -54,4 +54,4 @@ textarea { min-height: 5.5rem; resize: vertical; }
   &:disabled { opacity: .6; cursor: default; }
 }
 .secondaire { border: 1px solid var(--ept-border); background: var(--ept-surface); color: var(--ept-primary); }
-.principal { border: 1px solid var(--ept-primary); background: var(--ept-primary); color: white; &:hover:not(:disabled) { background: var(--ept-primary-dark); } }
+.principal { border: 1px solid var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); &:hover:not(:disabled) { background: var(--ept-primary-hover); } }

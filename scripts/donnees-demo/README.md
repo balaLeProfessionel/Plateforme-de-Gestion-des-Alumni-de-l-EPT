@@ -32,6 +32,11 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
   doit avoir démarré au moins une fois.
 - Pour modifier les données étendues : éditer `generer-sql-etendu.py` puis
   `python generer-sql-etendu.py donnees-demo-etendues.sql visuels-etendus.json`.
+- Insertion (`donnees-demo-insertion.sql`, chargé après les données étendues) : situations **fictives** des alumni de
+  démonstration pour les statistiques (en poste, entrepreneur, en recherche, en études, autre, ou non déclarée),
+  avec leur historique (source `DEMO`). Ceux qui ne sont plus en poste voient leur poste en cours clos ; une partie
+  devient master ou doctorat ; le pays de résidence suit l'organisme du poste ; le genre (fictif) est celui que le
+  générateur donne au membre (liste de prénoms `PRENOMS_F` / `PRENOMS_H`). À ne jamais charger en production.
 - Fil d'actualité (`donnees-demo-publications.sql`, chargé en dernier) : 35 publications des membres de
   démonstration sur les dix derniers jours (offres de stage et d'emploi, retours d'expérience, questions
   d'étudiants, annonces officielles et appels à projets de l'administration, publications réservées aux

@@ -18,6 +18,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import ept.edu.sn.alumni_backend.organisme.SecteurActivite;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -32,6 +36,11 @@ public class Organisme {
     private String nom;
     private String description;
     private String secteurActivite;
+    /** Secteur du référentiel, déduit de secteurActivite à chaque enregistrement (statistiques d'insertion). */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 30)
+    @Setter(AccessLevel.NONE)
+    private SecteurActivite secteur;
     @Enumerated(EnumType.STRING)
     private TypeOrganisme typeOrganisme;
     private String adresse;
@@ -61,4 +70,10 @@ public class Organisme {
 
     @OneToOne(mappedBy = "organisme")
     private Utilisateur contact;
+
+    @PrePersist
+    @PreUpdate
+    void deduireSecteur() {
+        secteur = SecteurActivite.depuis(secteurActivite);
+    }
 }

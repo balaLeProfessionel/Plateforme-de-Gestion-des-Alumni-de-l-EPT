@@ -345,6 +345,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/partenaires/liste-partenaires/liste-partenaires').then((m) => m.ListePartenaires)
       },
       {
+        path: 'statistiques',
+        title: 'Statistiques d’insertion | EPT Alumni',
+        canActivate: [authGuard, changementInitialRequisGuard, roleGuard],
+        data: { roles: ['ADMIN', 'PERSONNEL'] },
+        loadComponent: () => import('./features/statistiques/page-statistiques/page-statistiques').then((m) => m.PageStatistiques)
+      },
+      {
         path: 'partenariats',
         canActivate: [authGuard, changementInitialRequisGuard],
         loadChildren: () => import('./features/partenariats/partenariats.routes').then((m) => m.PARTENARIATS_ROUTES)

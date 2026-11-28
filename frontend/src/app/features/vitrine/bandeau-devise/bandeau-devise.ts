@@ -14,7 +14,7 @@ import { Component } from '@angular/core';
   styles: `
     @use 'responsive' as *;
 
-    :host { display: block; overflow: hidden; padding-block: 1.25rem; background: var(--ept-primary-dark); color: var(--ept-text-on-dark); }
+    :host { display: block; overflow: hidden; padding-block: 1.25rem; background: var(--ept-fond-marque); color: var(--ept-text-on-dark); }
     .piste { display: flex; width: max-content; }
     p {
       display: flex; align-items: center; gap: 1.75rem; margin: 0; padding-right: 1.75rem;

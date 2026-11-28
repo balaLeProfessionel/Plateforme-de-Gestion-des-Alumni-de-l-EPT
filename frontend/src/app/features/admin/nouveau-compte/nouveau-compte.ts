@@ -13,12 +13,14 @@ import { Classe, CLASSES_PAR_CYCLE, LIBELLES_CLASSE } from '../../../core/servic
 import { focaliserPremiereErreur } from '../../../shared/formulaires/focus-premiere-erreur';
 import { PageAdmin } from '../page-admin/page-admin';
 import { anneeOuNull, erreurAnnee } from '../saisie-annee';
+import { Genre, GENRES } from '../../../core/services/models/profil.model';
 
 /** Valeur de la liste des filières qui ouvre la saisie libre. */
 const AUTRE_FILIERE = 'autre';
 const VIERGE = {
   prenom: '', nom: '', email: '', role: 'ETUDIANT' as RoleAttribuable, filiere: '', filiereAutre: '', anneeEntree: '', anneeSortie: '',
   classe: '' as Classe | '',
+  genre: '' as Genre | '',
 };
 
 /** Création d’un compte par l’administration : le mot de passe provisoire est montré une fois, et envoyé par e-mail. */
@@ -42,6 +44,7 @@ export class NouveauCompte {
   protected readonly filieres = this.filieresService.proposees();
   protected readonly autreFiliere = AUTRE_FILIERE;
   protected readonly classesParCycle = CLASSES_PAR_CYCLE;
+  protected readonly genres = GENRES;
   protected readonly libellesClasse = LIBELLES_CLASSE;
   protected readonly parents = [{ libelle: 'Comptes', lien: '/admin/comptes' }];
   /** Le tableau de bord ouvre ce formulaire avec ?role=ADMIN quand la plateforme n’a qu’un super administrateur. */
@@ -88,6 +91,7 @@ export class NouveauCompte {
       filiere: (this.avecFiliereAutre() ? saisie.filiereAutre.trim() : saisie.filiere) || null, anneeEntree: anneeOuNull(saisie.anneeEntree),
       anneeSortie: this.avecSortie() ? anneeOuNull(saisie.anneeSortie) : null,
       classe: this.avecClasse() ? saisie.classe || null : null,
+      genre: saisie.genre || null,
     }).subscribe({
       next: (cree) => {
         this.enCours.set(false);

@@ -29,12 +29,12 @@ $icone-envoi: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
     border: 0;
     border-radius: var(--ept-radius-sm);
     background: var(--ept-primary) url($icone-envoi) no-repeat .85rem center / 1rem;
-    color: white;
+    color: var(--ept-text-on-primary);
     font: 600 .9rem var(--ept-font-heading);
     cursor: pointer;
     transition: background-color .15s;
   }
-  &:hover::file-selector-button { background-color: var(--ept-primary-dark); }
+  &:hover::file-selector-button { background-color: var(--ept-primary-hover); }
 
   // Sur un écran étroit, le bouton prend toute la largeur et le nom du fichier passe dessous, en entier.
   @media (max-width: 560px) {

@@ -30,6 +30,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "countries-110m.json",
+                "input": "node_modules/world-atlas",
+                "output": "cartes"
               }
             ],
             "styles": [

@@ -30,6 +30,7 @@ import ept.edu.sn.alumni_backend.utilisateur.CodeVerification;
 import ept.edu.sn.alumni_backend.utilisateur.CodeVerificationRepository;
 import ept.edu.sn.alumni_backend.utilisateur.CodeReinitialisationMotDePasse;
 import ept.edu.sn.alumni_backend.utilisateur.CodeReinitialisationMotDePasseRepository;
+import ept.edu.sn.alumni_backend.utilisateur.Genre;
 import ept.edu.sn.alumni_backend.utilisateur.Utilisateur;
 import ept.edu.sn.alumni_backend.utilisateur.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
@@ -62,6 +63,48 @@ public class AuthService {
     @Transactional
     public InscriptionResponse inscrire(RegisterRequest request) {
         String email = normaliser(request.email());
+
+        if (!ROLES_INSCRIPTION_LIBRE.contains(request.role())) {
+            throw new RoleNonAutoriseException(
+                "L'inscription n'est pas ouverte pour ce type de compte. "
+                + "Les comptes étudiants sont créés par l'administration de l'EPT.");
+        }
+        utilisateurRepository.findByEmail(email).ifPresent(existant -> {
+            throw new EmailDejaUtiliseException(existant.getStatutCompte() == StatutCompte.SUSPENDU
+                ? "Un compte suspendu existe déjà avec cet email. Contactez l'administration de l'EPT pour le réactiver."
+                : "Cet email est déjà utilisé");
+        });
+        if (request.role() == TypeRole.ORGANISME
+                && (request.nomOrganisme() == null || request.nomOrganisme().isBlank())) {
+            throw new NomOrganismeManquantException("Le nom de l'organisme est obligatoire");
+        }
+
+        Utilisateur utilisateur = new Utilisateur();
+        utilisateur.setNom(request.nom());
+        utilisateur.setPrenom(request.prenom());
+        utilisateur.setEmail(email);
+        utilisateur.setPassword(passwordEncoder.encode(request.password()));
+        utilisateur.setRole(request.role());
+        utilisateur.setEmailVerifie(false);
+        utilisateur.setStatutCompte(StatutCompte.EN_ATTENTE);
+        utilisateur.setTelephone(request.telephone());
+        utilisateur.setAnneeSortie(request.anneeSortie());
+        utilisateur.setGenre(request.role() == TypeRole.ORGANISME ? null : request.genre());
+        utilisateur.setFiliere(filiereService.exigerExistante(request.filiere()));
+
+        if (request.role() == TypeRole.ORGANISME) {
+            Organisme organisme = new Organisme();
+            organisme.setNom(request.nomOrganisme());
+            organisme.setEmail(email);
+            organisme.setTelephone(request.telephone());
+            organisme.setStatutValidation(StatutCompte.EN_ATTENTE);
+            organisme = organismeRepository.save(organisme);
+            
+            utilisateur.setOrganisme(organisme);
+        }
+
+        utilisateur = utilisateurRepository.save(utilisateur);
+    
         Utilisateur utilisateur = creerCompte(email, passwordEncoder.encode(request.password()), new ProfilInscription(
             request.nom(), request.prenom(), request.role(), request.telephone(),
             request.anneeSortie(), request.filiere(), request.nomOrganisme()));
@@ -279,6 +322,7 @@ public class AuthService {
         utilisateur.setAnneeSortie(request.anneeSortie());
         utilisateur.setFiliere(filiereService.trouverOuCreer(request.filiere(), auteur));
         utilisateur.setClasse(request.role() == TypeRole.ETUDIANT ? request.classe() : null);
+        utilisateur.setGenre(request.role() == TypeRole.ORGANISME ? null : request.genre());
 
         utilisateur = utilisateurRepository.save(utilisateur);
 
@@ -378,7 +422,7 @@ public class AuthService {
 
     /** Ce que la personne déclare à l'inscription, hors adresse et mot de passe. */
     public record ProfilInscription(String nom, String prenom, TypeRole role, String telephone,
-                                    Integer anneeSortie, String filiere, String nomOrganisme) {}
+                                    Integer anneeSortie, String filiere, String nomOrganisme, Genre genre) {}
 
     /** Règles communes aux deux inscriptions : rôle ouvert, adresse libre, nom d'organisme. */
     private Utilisateur creerCompte(String email, String motDePasseChiffre, ProfilInscription profil) {
@@ -407,6 +451,7 @@ public class AuthService {
         utilisateur.setStatutCompte(StatutCompte.EN_ATTENTE);
         utilisateur.setTelephone(profil.telephone());
         utilisateur.setAnneeSortie(profil.anneeSortie());
+        utilisateur.setGenre(profil.role() == TypeRole.ORGANISME ? null : profil.genre());
         utilisateur.setFiliere(filiereService.exigerExistante(profil.filiere()));
 
         if (profil.role() == TypeRole.ORGANISME) {

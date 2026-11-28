@@ -31,7 +31,7 @@ export const PRESENTATION_ROLES_MEMBRE: Record<string, PresentationRole> = {
       padding: 0.15rem 0.5rem;
       border: 1px solid var(--ept-border);
       border-radius: 999px;
-      background: white;
+      background: var(--ept-surface);
       color: var(--couleur);
       font-size: 0.68rem;
       font-weight: 700;

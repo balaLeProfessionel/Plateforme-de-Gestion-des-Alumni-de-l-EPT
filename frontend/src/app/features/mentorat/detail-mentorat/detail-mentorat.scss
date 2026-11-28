@@ -99,9 +99,9 @@ blockquote { margin: 0; padding: 0.75rem 1rem; border-left: 3px solid var(--ept-
   &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 2px; }
 }
 
-.principal { background: var(--ept-primary); color: white; }
-.secondaire { background: white; color: var(--ept-primary); }
-.danger { border-color: var(--ept-error); background: white; color: var(--ept-error-dark); }
+.principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
+.secondaire { background: var(--ept-surface); color: var(--ept-primary); }
+.danger { border-color: var(--ept-error); background: var(--ept-surface); color: var(--ept-error-dark); }
 
 .confirmation {
   display: grid;
@@ -128,7 +128,7 @@ blockquote { margin: 0; padding: 0.75rem 1rem; border-left: 3px solid var(--ept-
   p { color: var(--ept-text-secondary); }
 }
 
-.squelette { min-height: 20rem; border-radius: var(--ept-radius); background: #edf1f3; }
+.squelette { min-height: 20rem; border-radius: var(--ept-radius); background: var(--ept-bg); }
 
 @media (max-width: 900px) {
   .colonnes { grid-template-columns: minmax(0, 1fr); }

@@ -57,7 +57,7 @@ describe('InfosPersonnelles', () => {
     composant['modele'].set({
       nom: ' Diop ', prenom: ' Awa ', bio: '', villeResidence: '', posteActuel: '',
       lienLinkedin: '', lienPortfolio: '', telephone: '', dateNaissance: '',
-      paysResidence: '', situationActuelle: ''
+      paysResidence: '', situationActuelle: '', genre: ''
     });
 
     composant['valider']();
@@ -65,7 +65,7 @@ describe('InfosPersonnelles', () => {
     expect(sauvegarde).toHaveBeenCalledWith({
       nom: 'Diop', prenom: 'Awa', bio: '', villeResidence: '', posteActuel: '',
       lienLinkedin: '', lienPortfolio: '', telephone: '', dateNaissance: undefined,
-      paysResidence: '', situationActuelle: '',
+      paysResidence: '', situationActuelle: '', genre: '',
       effacerDateNaissance: true
     });
   });

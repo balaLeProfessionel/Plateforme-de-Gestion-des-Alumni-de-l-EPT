@@ -33,7 +33,7 @@ import { Component, input } from '@angular/core';
     }
   `,
   styles: `
-    :host { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ept-primary-dark); container-type: inline-size; }
+    :host { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ept-fond-marque); container-type: inline-size; }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     .affiche {

@@ -15,9 +15,9 @@
   border: 3px solid var(--ept-surface);
   border-radius: 50%;
   background: var(--ept-primary);
-  color: var(--ept-text-on-dark);
+  color: var(--ept-text-on-primary);
   cursor: pointer;
-  &:hover { background: var(--ept-primary-dark); }
+  &:hover { background: var(--ept-primary-hover); }
   &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
 }
 
@@ -87,7 +87,7 @@
     &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
     &:disabled { opacity: 0.6; cursor: not-allowed; }
   }
-  .principal { background: var(--ept-primary); color: var(--ept-text-on-dark); }
+  .principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
   .principal.danger { border-color: var(--ept-error-dark); background: var(--ept-error-dark); }
   .secondaire { background: var(--ept-surface); color: var(--ept-primary); }
 }

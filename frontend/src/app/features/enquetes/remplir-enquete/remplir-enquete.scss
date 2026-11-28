@@ -25,7 +25,7 @@ h1, h2 { margin: 0; color: var(--ept-primary-dark); font-family: var(--ept-font-
 .etapes { margin-bottom: 1rem; }
 .avancement {
   display: grid; gap: 0.35rem; margin-bottom: 0.7rem; color: var(--ept-text-secondary); font-size: 0.8rem;
-  .barre { height: 0.4rem; overflow: hidden; border-radius: 999px; background: #dfe6ea; }
+  .barre { height: 0.4rem; overflow: hidden; border-radius: 999px; background: var(--ept-primary-light); }
   .barre > span { display: block; height: 100%; border-radius: inherit; background: var(--ept-primary); transition: width 0.3s; }
 }
 ol { display: flex; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
@@ -43,7 +43,7 @@ ol > li button {
 }
 .nom { display: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .courante button { border-color: var(--ept-primary); color: var(--ept-primary-dark); font-weight: 600; }
-.courante .pastille { background: var(--ept-primary); color: white; }
+.courante .pastille { background: var(--ept-primary); color: var(--ept-text-on-primary); }
 .courante .nom { display: block; }
 .faite .pastille { background: var(--ept-primary-light); color: var(--ept-primary); }
 .faite button:hover { background: var(--ept-bg); }
@@ -65,9 +65,9 @@ ol > li button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.5rem 1.1rem;
   border: 1px solid var(--ept-primary); border-radius: var(--ept-radius-sm); background: white; color: var(--ept-primary);
   font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
-  &.principal { background: var(--ept-primary); color: white; }
+  &.principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
   &:hover:not(:disabled) { background: var(--ept-primary-light); }
-  &.principal:hover:not(:disabled) { background: var(--ept-primary-dark); }
+  &.principal:hover:not(:disabled) { background: var(--ept-primary-hover); }
   &:disabled { opacity: 0.6; cursor: wait; }
   &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
 }

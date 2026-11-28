@@ -37,7 +37,7 @@ import { PHOTO_APPEL_FINAL } from '../contenu-vitrine';
       position: relative;
       overflow: hidden;
       border-radius: 1.75rem;
-      background: var(--ept-primary-dark);
+      background: var(--ept-fond-marque);
       color: var(--ept-text-on-dark);
     }
 
