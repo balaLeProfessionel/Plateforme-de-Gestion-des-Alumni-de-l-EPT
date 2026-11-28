@@ -5,8 +5,8 @@
   </a>
 
   <div class="onglets" role="group" aria-label="Campagnes affichées">
-    <button type="button" [attr.aria-pressed]="!archivees()" (click)="afficher(false)">En cours</button>
-    <button type="button" [attr.aria-pressed]="archivees()" (click)="afficher(true)">Archivées</button>
+    <button type="button" [attr.aria-pressed]="!archivees()" (click)="afficher(false)"><i class="pi pi-send" aria-hidden="true"></i>En cours</button>
+    <button type="button" [attr.aria-pressed]="archivees()" (click)="afficher(true)"><i class="pi pi-box" aria-hidden="true"></i>Archivées</button>
   </div>
 
   @if (erreurChargement()) {
@@ -30,23 +30,31 @@
     } @else {
       <ul class="liste" aria-label="Campagnes">
         @for (campagne of page.contenu; track campagne.id) {
-          <li class="ligne-carte carte-cliquable">
-            <div class="entete-ligne">
+          <li class="ligne-carte carte-cliquable" [class]="campagne.statut">
+            <div class="principal-carte">
+              <div class="entete-ligne">
+                <span class="statut" [class]="campagne.statut">{{ libelles[campagne.statut] }}</span>
+                @if (campagne.anonyme) { <span class="statut"><i class="pi pi-eye-slash" aria-hidden="true"></i>Anonyme</span> }
+              </div>
               <h2><a class="lien-etire" [routerLink]="['/admin/enquetes/campagnes', campagne.id]">{{ campagne.titre }}</a></h2>
-              <span class="statut" [class]="campagne.statut">{{ libelles[campagne.statut] }}</span>
-              @if (campagne.anonyme) { <span class="statut"><i class="pi pi-eye-slash" aria-hidden="true"></i>Anonyme</span> }
-            </div>
-            <p class="details">
-              {{ campagne.questionnaire }} · du {{ campagne.dateOuverture | date: 'd MMM y' }}
-              au {{ campagne.dateCloture | date: 'd MMM y' }}
-            </p>
-            @if (campagne.statut !== 'BROUILLON' && campagne.statut !== 'PROGRAMMEE') {
-              <p class="details">
-                {{ campagne.nombreSoumises }} réponse{{ campagne.nombreSoumises > 1 ? 's' : '' }} sur
-                {{ campagne.nombreInvites }} invité{{ campagne.nombreInvites > 1 ? 's' : '' }}
-                ({{ taux(campagne.nombreSoumises, campagne.nombreInvites) }} %)
+              <p class="meta">
+                <span><i class="pi pi-clipboard" aria-hidden="true"></i>{{ campagne.questionnaire }}</span>
+                <span><i class="pi pi-calendar" aria-hidden="true"></i>{{ campagne.dateOuverture | date: 'd MMM y' }} → {{ campagne.dateCloture | date: 'd MMM y' }}</span>
               </p>
-            }
+            </div>
+            <div class="indicateur">
+              @switch (campagne.statut) {
+                @case ('BROUILLON') { <p class="attente"><i class="pi pi-pencil" aria-hidden="true"></i>À programmer</p> }
+                @case ('PROGRAMMEE') { <p class="attente"><i class="pi pi-clock" aria-hidden="true"></i>Ouvre le {{ campagne.dateOuverture | date: 'd MMM, HH:mm' }}</p> }
+                @default {
+                  @let t = taux(campagne.nombreSoumises, campagne.nombreInvites);
+                  <p class="pourcentage"><strong>{{ t }} %</strong>
+                    <span>{{ campagne.nombreSoumises }} réponse{{ campagne.nombreSoumises > 1 ? 's' : '' }} sur
+                      {{ campagne.nombreInvites }} invité{{ campagne.nombreInvites > 1 ? 's' : '' }}</span></p>
+                  <span class="barre" aria-hidden="true"><span [style.width.%]="t"></span></span>
+                }
+              }
+            </div>
           </li>
         }
       </ul>

@@ -37,7 +37,7 @@ describe('ListeCampagnes', () => {
     const cartes = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.ligne-carte')];
     expect(cartes[0].textContent).toContain('Ouverte');
     expect(cartes[0].textContent).toContain('Anonyme');
-    expect(cartes[0].textContent).toContain('2 réponses sur 8 invités (25 %)');
+    expect(cartes[0].textContent).toMatch(/25 %.*2 réponses sur 8 invités/s);
     expect(cartes[1].textContent).toContain('Brouillon');
     expect(cartes[1].textContent).not.toContain('réponse');
   });

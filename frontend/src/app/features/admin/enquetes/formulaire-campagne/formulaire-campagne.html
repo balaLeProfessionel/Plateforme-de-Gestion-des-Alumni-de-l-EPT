@@ -19,133 +19,150 @@
     }
     @if (messageErreur(); as texte) { <p class="message erreur" role="alert">{{ texte }}</p> }
 
-    <form (submit)="enregistrer($event)" novalidate aria-label="Campagne">
-      <div class="carte">
-        <h2>Présentation</h2>
-        <div class="grille-champs">
-          <div class="champ large">
-            <label for="campagne-titre">Titre</label>
-            <input id="campagne-titre" type="text" autocomplete="off" [formField]="formulaire.titre"
-              [attr.aria-invalid]="formulaire.titre().touched() && formulaire.titre().invalid()" aria-describedby="erreur-titre" />
-            @if (formulaire.titre().touched() && formulaire.titre().errors()[0]; as erreur) {
-              <small id="erreur-titre" class="erreur-champ">{{ erreur.message }}</small>
-            }
-          </div>
-          <div class="champ large">
-            <label for="campagne-description">Introduction <span class="facultatif">(facultatif)</span></label>
-            <textarea id="campagne-description" rows="3" [formField]="formulaire.description"
-              aria-describedby="aide-description erreur-description"></textarea>
-            <p id="aide-description" class="aide">Affichée en tête de l’enquête pour les répondants.</p>
-            @if (formulaire.description().touched() && formulaire.description().errors()[0]; as erreur) {
-              <small id="erreur-description" class="erreur-champ">{{ erreur.message }}</small>
-            }
-          </div>
-          <div class="champ large">
-            <label for="campagne-questionnaire">Questionnaire</label>
-            <select id="campagne-questionnaire" [formField]="formulaire.questionnaireId"
-              [attr.aria-invalid]="formulaire.questionnaireId().touched() && formulaire.questionnaireId().invalid()"
-              aria-describedby="erreur-questionnaire">
-              <option value="">Choisir…</option>
-              @if (questionnaireHorsListe(); as q) { <option [value]="q.id">{{ q.titre }}</option> }
-              @for (q of questionnaires(); track q.id) {
-                <option [value]="q.id">{{ q.titre }} ({{ q.nombreQuestions }} questions)</option>
+    <form class="mise-en-page" (submit)="enregistrer($event)" novalidate aria-label="Campagne">
+      <div class="colonne">
+        <section class="carte" aria-labelledby="etape-presentation">
+          <h2 id="etape-presentation"><span class="etape" aria-hidden="true">1</span>Présentation</h2>
+          <div class="grille-champs">
+            <div class="champ large">
+              <label for="campagne-titre">Titre</label>
+              <input id="campagne-titre" type="text" autocomplete="off" placeholder="Enquête d’insertion 2026" [formField]="formulaire.titre"
+                [attr.aria-invalid]="formulaire.titre().touched() && formulaire.titre().invalid()" aria-describedby="erreur-titre" />
+              @if (formulaire.titre().touched() && formulaire.titre().errors()[0]; as erreur) {
+                <small id="erreur-titre" class="erreur-champ">{{ erreur.message }}</small>
               }
-            </select>
-            @if (formulaire.questionnaireId().touched() && formulaire.questionnaireId().errors()[0]; as erreur) {
-              <small id="erreur-questionnaire" class="erreur-champ">{{ erreur.message }}</small>
-            }
+            </div>
+            <div class="champ large">
+              <label for="campagne-description">Introduction <span class="facultatif">(facultatif)</span></label>
+              <textarea id="campagne-description" rows="3" placeholder="Pourquoi cette enquête, combien de temps elle prend…"
+                [formField]="formulaire.description" aria-describedby="aide-description erreur-description"></textarea>
+              <p id="aide-description" class="aide">Affichée en tête de l’enquête pour les répondants.</p>
+              @if (formulaire.description().touched() && formulaire.description().errors()[0]; as erreur) {
+                <small id="erreur-description" class="erreur-champ">{{ erreur.message }}</small>
+              }
+            </div>
+            <div class="champ large">
+              <label for="campagne-questionnaire">Questionnaire</label>
+              <select id="campagne-questionnaire" [formField]="formulaire.questionnaireId"
+                [attr.aria-invalid]="formulaire.questionnaireId().touched() && formulaire.questionnaireId().invalid()"
+                aria-describedby="erreur-questionnaire">
+                <option value="">Choisir…</option>
+                @if (questionnaireHorsListe(); as q) { <option [value]="q.id">{{ q.titre }}</option> }
+                @for (q of questionnaires(); track q.id) {
+                  <option [value]="q.id">{{ q.titre }} ({{ q.nombreQuestions }} questions)</option>
+                }
+              </select>
+              @if (formulaire.questionnaireId().touched() && formulaire.questionnaireId().errors()[0]; as erreur) {
+                <small id="erreur-questionnaire" class="erreur-champ">{{ erreur.message }}</small>
+              }
+            </div>
+            <label class="interrupteur large">
+              <input type="checkbox" role="switch" [formField]="formulaire.anonyme" aria-describedby="aide-anonyme" />
+              <span class="piste" aria-hidden="true"></span>
+              <span><strong>Réponses anonymes</strong>
+                <span id="aide-anonyme" class="aide">Ni le nom ni la date de réponse dans les résultats et l’export. Figé à la programmation.</span></span>
+            </label>
           </div>
-          <label class="case large">
-            <input type="checkbox" [formField]="formulaire.anonyme" aria-describedby="aide-anonyme" />
-            Réponses anonymes
-          </label>
-          <p id="aide-anonyme" class="aide large">Les résultats et l’export ne montreront ni le nom ni la date de réponse. Ce choix se fige à la programmation.</p>
-        </div>
-      </div>
+        </section>
 
-      <div class="carte">
-        <h2>Période</h2>
-        <div class="grille-champs">
-          <div class="champ">
-            <label for="campagne-ouverture">Ouverture</label>
-            <input id="campagne-ouverture" type="datetime-local" [formField]="formulaire.ouverture"
-              [attr.aria-invalid]="formulaire.ouverture().touched() && formulaire.ouverture().invalid()" aria-describedby="erreur-ouverture" />
-            @if (formulaire.ouverture().touched() && formulaire.ouverture().errors()[0]; as erreur) {
-              <small id="erreur-ouverture" class="erreur-champ">{{ erreur.message }}</small>
-            }
+        <section class="carte" aria-labelledby="etape-periode">
+          <h2 id="etape-periode"><span class="etape" aria-hidden="true">2</span>Période</h2>
+          <div class="grille-champs">
+            <div class="champ">
+              <label for="campagne-ouverture">Ouverture</label>
+              <input id="campagne-ouverture" type="datetime-local" [formField]="formulaire.ouverture"
+                [attr.aria-invalid]="formulaire.ouverture().touched() && formulaire.ouverture().invalid()" aria-describedby="erreur-ouverture" />
+              @if (formulaire.ouverture().touched() && formulaire.ouverture().errors()[0]; as erreur) {
+                <small id="erreur-ouverture" class="erreur-champ">{{ erreur.message }}</small>
+              }
+            </div>
+            <div class="champ">
+              <label for="campagne-cloture">Clôture</label>
+              <input id="campagne-cloture" type="datetime-local" [formField]="formulaire.cloture"
+                [attr.aria-invalid]="formulaire.cloture().touched() && formulaire.cloture().invalid()" aria-describedby="erreur-cloture" />
+              @if (formulaire.cloture().touched() && formulaire.cloture().errors()[0]; as erreur) {
+                <small id="erreur-cloture" class="erreur-champ">{{ erreur.message }}</small>
+              }
+            </div>
           </div>
-          <div class="champ">
-            <label for="campagne-cloture">Clôture</label>
-            <input id="campagne-cloture" type="datetime-local" [formField]="formulaire.cloture"
-              [attr.aria-invalid]="formulaire.cloture().touched() && formulaire.cloture().invalid()" aria-describedby="erreur-cloture" />
-            @if (formulaire.cloture().touched() && formulaire.cloture().errors()[0]; as erreur) {
-              <small id="erreur-cloture" class="erreur-champ">{{ erreur.message }}</small>
+          <p class="aide"><i class="pi pi-info-circle" aria-hidden="true"></i> Une date d’ouverture passée ouvre la campagne dès sa programmation.
+            Des rappels partent 7 et 2 jours avant la clôture.</p>
+        </section>
+
+        <section class="carte" aria-labelledby="etape-public">
+          <h2 id="etape-public"><span class="etape" aria-hidden="true">3</span>Personnes invitées</h2>
+          <fieldset class="groupe publics" [disabled]="ciblageFige()" aria-describedby="erreur-roles">
+            <legend>Public</legend>
+            @for (r of rolesCiblables; track r.role) {
+              <label class="public"><input type="checkbox" [checked]="modele().roles.includes(r.role)" (change)="basculerRole(r.role)" />
+                <i class="pi" [class]="iconesPublic[r.role]" aria-hidden="true"></i><span>{{ r.libelle }}</span></label>
             }
-          </div>
-        </div>
-        <p class="aide">Une date d’ouverture passée ouvre la campagne dès sa programmation. Des rappels partent 7 et 2 jours avant la clôture.</p>
-      </div>
-
-      <div class="carte">
-        <h2>Personnes invitées</h2>
-        <fieldset class="groupe" [disabled]="ciblageFige()" aria-describedby="erreur-roles">
-          <legend>Public</legend>
-          @for (r of rolesCiblables; track r.role) {
-            <label class="case"><input type="checkbox" [checked]="modele().roles.includes(r.role)" (change)="basculerRole(r.role)" />{{ r.libelle }}</label>
-          }
-          @if (formulaire.roles().touched() && formulaire.roles().errors()[0]; as erreur) {
-            <small id="erreur-roles" class="erreur-champ">{{ erreur.message }}</small>
-          }
-        </fieldset>
-
-        @if (filieres().length) {
-          <fieldset class="groupe" [disabled]="ciblageFige()">
-            <legend>Filières <span class="facultatif">(toutes si aucune n’est cochée)</span></legend>
-            @for (f of filieres(); track f.id) {
-              <label class="case"><input type="checkbox" [checked]="modele().filiereIds.includes(f.id)" (change)="basculerFiliere(f.id)" />{{ f.nom }}</label>
+            @if (formulaire.roles().touched() && formulaire.roles().errors()[0]; as erreur) {
+              <small id="erreur-roles" class="erreur-champ">{{ erreur.message }}</small>
             }
           </fieldset>
-        }
 
-        @if (cibleAlumni()) {
-          <div class="champ">
-            <label for="campagne-promotions">Promotions des alumni <span class="facultatif">(toutes si vide)</span></label>
-            <input id="campagne-promotions" type="text" inputmode="numeric" placeholder="2022, 2023" [formField]="formulaire.promotions"
-              [attr.aria-invalid]="formulaire.promotions().invalid()" aria-describedby="erreur-promotions" />
-            @if (formulaire.promotions().errors()[0]; as erreur) {
-              <small id="erreur-promotions" class="erreur-champ">{{ erreur.message }}</small>
-            }
-          </div>
-        }
-
-        @if (cibleEtudiants()) {
-          <fieldset class="groupe" [disabled]="ciblageFige()">
-            <legend>Classes des étudiants <span class="facultatif">(toutes si aucune n’est cochée)</span></legend>
-            @for (cycle of cycles; track cycle.cycle) {
-              @for (classe of cycle.classes; track classe) {
-                <label class="case"><input type="checkbox" [checked]="modele().classes.includes(classe)" (change)="basculerClasse(classe)" />{{ libellesClasse[classe] }}</label>
+          @if (filieres().length) {
+            <fieldset class="groupe" [disabled]="ciblageFige()">
+              <legend>Filières <span class="facultatif">(toutes si aucune n’est choisie)</span></legend>
+              @for (f of filieres(); track f.id) {
+                <label class="case"><input type="checkbox" [checked]="modele().filiereIds.includes(f.id)" (change)="basculerFiliere(f.id)" />{{ f.nom }}</label>
               }
-            }
-          </fieldset>
-        }
+            </fieldset>
+          }
 
+          @if (cibleAlumni()) {
+            <div class="champ">
+              <label for="campagne-promotions">Promotions des alumni <span class="facultatif">(toutes si vide)</span></label>
+              <input id="campagne-promotions" type="text" inputmode="numeric" placeholder="2022, 2023" [formField]="formulaire.promotions"
+                [attr.aria-invalid]="formulaire.promotions().invalid()" aria-describedby="erreur-promotions" />
+              @if (formulaire.promotions().errors()[0]; as erreur) {
+                <small id="erreur-promotions" class="erreur-champ">{{ erreur.message }}</small>
+              }
+            </div>
+          }
+
+          @if (cibleEtudiants()) {
+            <fieldset class="groupe" [disabled]="ciblageFige()">
+              <legend>Classes des étudiants <span class="facultatif">(toutes si aucune n’est choisie)</span></legend>
+              @for (cycle of cycles; track cycle.cycle) {
+                @for (classe of cycle.classes; track classe) {
+                  <label class="case"><input type="checkbox" [checked]="modele().classes.includes(classe)" (change)="basculerClasse(classe)" />{{ libellesClasse[classe] }}</label>
+                }
+              }
+            </fieldset>
+          }
+        </section>
+      </div>
+
+      <aside class="recapitulatif" aria-label="Récapitulatif">
         <p class="population" role="status">
           @switch (population()) {
-            @case ('calcul') { Calcul du nombre de personnes invitées… }
+            @case ('calcul') { <span class="chiffre" aria-hidden="true">…</span> Calcul du nombre de personnes invitées… }
             @case (null) { Le nombre de personnes invitées n’a pas pu être calculé. }
             @default {
               @let n = +population()!;
-              <strong>{{ n }}</strong> membre{{ n > 1 ? 's' : '' }} actif{{ n > 1 ? 's' : '' }} correspond{{ n > 1 ? 'ent' : '' }} aujourd’hui.
+              <strong class="chiffre">{{ n }}</strong> membre{{ n > 1 ? 's' : '' }} actif{{ n > 1 ? 's' : '' }} correspond{{ n > 1 ? 'ent' : '' }} aujourd’hui.
             }
           }
         </p>
-      </div>
-
-      <div class="boutons">
+        <dl>
+          <div><dt><i class="pi pi-clipboard" aria-hidden="true"></i>Questionnaire</dt>
+            <dd>@if (questionnaireChoisi(); as q) { {{ q.titre }} · {{ q.nombreQuestions }} questions } @else { À choisir }</dd></div>
+          <div><dt><i class="pi pi-calendar" aria-hidden="true"></i>Durée</dt>
+            <dd>@if (dureeJours(); as jours) { {{ jours }} jour{{ jours > 1 ? 's' : '' }} } @else { Dates à choisir }</dd></div>
+          @if (rappels().length) {
+            <div><dt><i class="pi pi-bell" aria-hidden="true"></i>Rappels automatiques</dt>
+              <dd>{{ rappels().join(' et ') }}</dd></div>
+          }
+          <div><dt><i class="pi" [class]="modele().anonyme ? 'pi-eye-slash' : 'pi-eye'" aria-hidden="true"></i>Réponses</dt>
+            <dd>{{ modele().anonyme ? 'Anonymes' : 'Nominatives' }}</dd></div>
+        </dl>
         <button type="submit" class="bouton principal" [disabled]="formulaire().submitting()">
           <i class="pi pi-check" aria-hidden="true"></i>Enregistrer
         </button>
-      </div>
+        <p class="aide">La campagne reste en brouillon : vous la programmerez depuis sa page.</p>
+      </aside>
     </form>
   }
 </app-page-admin>

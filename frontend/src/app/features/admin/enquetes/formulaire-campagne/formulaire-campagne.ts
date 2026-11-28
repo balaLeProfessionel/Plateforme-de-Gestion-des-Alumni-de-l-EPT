@@ -1,5 +1,6 @@
+import { formatDate } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, effect, ElementRef, inject, Injector, signal } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, Injector, LOCALE_ID, signal } from '@angular/core';
 import { disabled, form, FormField, maxLength, required, submit, validate } from '@angular/forms/signals';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -29,9 +30,11 @@ export class FormulaireCampagne {
   private readonly router = inject(Router);
   private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
+  private readonly locale = inject(LOCALE_ID);
 
   protected readonly parents = [{ libelle: 'Campagnes', lien: '/admin/enquetes/campagnes' }];
   protected readonly rolesCiblables = ROLES_CIBLABLES;
+  protected readonly iconesPublic: Record<RoleCiblable, string> = { ALUMNI: 'pi-graduation-cap', ETUDIANT: 'pi-book', PERSONNEL: 'pi-briefcase' };
   protected readonly cycles = CLASSES_PAR_CYCLE;
   protected readonly libellesClasse = LIBELLES_CLASSE;
   protected readonly filieres = inject(FilieresService).proposees();
@@ -78,6 +81,24 @@ export class FormulaireCampagne {
   protected readonly questionnaireHorsListe = computed(() => {
     const lie = this.campagne()?.questionnaire;
     return lie && !this.questionnaires().some((q) => q.id === lie.id) ? lie : null;
+  });
+  /** Récapitulatif : questionnaire choisi, durée et dates des rappels automatiques (J-7 et J-2). */
+  protected readonly questionnaireChoisi = computed(() => {
+    const id = this.modele().questionnaireId;
+    return this.questionnaires().find((q) => q.id === id) ?? this.campagne()?.questionnaire ?? null;
+  });
+  protected readonly dureeJours = computed(() => {
+    const { ouverture, cloture } = this.modele();
+    const ecart = Date.parse(cloture) - Date.parse(ouverture);
+    return ecart > 0 ? Math.max(1, Math.round(ecart / 86_400_000)) : null;
+  });
+  protected readonly rappels = computed(() => {
+    const { ouverture, cloture } = this.modele();
+    const debut = Date.parse(ouverture);
+    const fin = Date.parse(cloture);
+    if (!(fin > debut)) return [];
+    return [7, 2].map((jours) => fin - jours * 86_400_000).filter((moment) => moment > debut)
+      .map((moment) => formatDate(moment, 'd MMM', this.locale));
   });
   protected readonly cibleAlumni = computed(() => this.modele().roles.includes('ALUMNI'));
   protected readonly cibleEtudiants = computed(() => this.modele().roles.includes('ETUDIANT'));

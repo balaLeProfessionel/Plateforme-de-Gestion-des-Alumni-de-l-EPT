@@ -57,6 +57,9 @@ describe('FormulaireCampagne', () => {
     saisir(racine, '#campagne-cloture', '2026-12-31T18:00');
     saisir(racine, '#campagne-promotions', '2024, 2023');
     await rafraichir();
+    const recapitulatif = racine.querySelector('.recapitulatif')!.textContent!.replace(/\s+/g, ' ');
+    expect(recapitulatif).toContain('30 jours');
+    expect(recapitulatif).toMatch(/Rappels automatiques.*24 Dec et 29 Dec/);
     enregistrer(racine);
     const creation = await vi.waitFor(() => http.expectOne({ method: 'POST', url: BASE }));
     expect(creation.request.body).toMatchObject({

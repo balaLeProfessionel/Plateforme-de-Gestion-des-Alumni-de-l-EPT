@@ -12,7 +12,7 @@ import { PaginationAdmin } from '../../pagination-admin/pagination-admin';
   selector: 'app-liste-campagnes',
   imports: [DatePipe, RouterLink, PageAdmin, PaginationAdmin],
   templateUrl: './liste-campagnes.html',
-  styleUrls: ['../../formulaire-admin.scss', '../../etats-admin.scss', '../enquetes-admin.scss'],
+  styleUrls: ['../../formulaire-admin.scss', '../../etats-admin.scss', '../enquetes-admin.scss', './liste-campagnes.scss'],
 })
 export class ListeCampagnes implements OnInit {
   private readonly service = inject(CampagnesService);
