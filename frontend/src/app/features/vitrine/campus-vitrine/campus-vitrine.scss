@@ -1,0 +1,98 @@
+@use 'responsive' as *;
+@use '../vitrine' as *;
+
+:host { display: block; }
+
+.campus {
+  @include conteneur;
+  @include rythme-section;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+h2 { @include titre-section; }
+.chapo { @include chapo; }
+.lien { @include lien; }
+
+.reperes {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  margin: 0;
+  border-top: 1px solid var(--ept-border);
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--ept-border);
+  }
+
+  dt { color: var(--ept-primary-dark); font: 700 1.25rem var(--ept-font-vitrine); }
+  dd { margin: 0; color: var(--ept-text-secondary); }
+}
+
+// Grande photo arrondie, chevauchée par une photo ronde.
+.collage {
+  position: relative;
+  padding: 0 0 4rem 2.5rem;
+}
+
+.grande {
+  @include cadre-photo;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 2.5rem;
+  box-shadow: var(--ept-ombre-vitrine);
+}
+
+.ronde {
+  @include cadre-photo;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44%;
+  aspect-ratio: 1;
+  border: 10px solid var(--ept-bg);
+  border-radius: 50%;
+  box-shadow: var(--ept-ombre-vitrine);
+}
+
+.lieu {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: var(--ept-surface);
+  color: var(--ept-primary-dark);
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: var(--ept-ombre-vitrine);
+
+  i { color: var(--ept-primary); }
+}
+
+@include a-partir-de(tablette) {
+  .reperes div { flex-direction: row; align-items: baseline; gap: 1.125rem; }
+  .reperes dt { flex: 0 0 9.5rem; }
+}
+
+@include a-partir-de(bureau) {
+  .campus { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5.5rem; }
+  .collage { padding-left: 4.5rem; }
+}

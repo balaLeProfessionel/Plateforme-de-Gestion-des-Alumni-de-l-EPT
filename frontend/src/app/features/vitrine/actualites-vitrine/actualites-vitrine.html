@@ -1,19 +1,22 @@
 @if (!masquee()) {
-  <section id="actualites" aria-labelledby="titre-actualites" [attr.aria-busy]="!evenements()">
-    <div class="section-contenu">
-      <div class="entete-section">
-        <h2 id="titre-actualites">Actualités</h2>
+  <section id="actualites" class="actualites" aria-labelledby="titre-actualites" [attr.aria-busy]="!evenements()">
+    <div class="fond">
+      <div class="entete">
+        <div>
+          <h2 id="titre-actualites">Prochains rendez-vous.</h2>
+          <p class="chapo">Les prochains événements officiels de l’école, ouverts à tous.</p>
+        </div>
         <a routerLink="/evenements">Tous les événements, après connexion</a>
       </div>
 
-      <ul class="grille">
-        @for (evenement of evenements(); track evenement.titre) {
-          <li>
-            <app-visuel-evenement [urlImage]="evenement.urlImage" [dateDebut]="evenement.dateDebut"
-              [lieu]="evenement.lieu" [officiel]="true" [chargementDiffere]="true" />
-            <p class="date">{{ evenement.dateDebut | date: 'd MMMM y' }}</p>
+      <ul class="cartes">
+        @for (evenement of evenements(); track evenement.titre; let premier = $first) {
+          <li [class.une]="premier">
+            <time [attr.datetime]="evenement.dateDebut">
+              {{ evenement.dateDebut | date: 'dd' }}<span>{{ evenement.dateDebut | date: 'MMMM y' }}</span>
+            </time>
             <h3>{{ evenement.titre }}</h3>
-            @if (evenement.lieu; as lieu) { <p class="lieu">{{ lieu }}</p> }
+            @if (evenement.lieu; as lieu) { <p>{{ lieu }}</p> }
           </li>
         }
       </ul>

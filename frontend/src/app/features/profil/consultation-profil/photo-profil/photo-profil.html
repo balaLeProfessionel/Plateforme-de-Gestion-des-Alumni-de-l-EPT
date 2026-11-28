@@ -1,0 +1,72 @@
+<app-avatar-membre [urlPhoto]="urlPhoto()" [prenom]="prenom()" [nom]="nom()" [roleMembre]="roleMembre()" [taille]="7.5"
+  [libelle]="urlPhoto() ? 'Photo de ' + prenom() + ' ' + nom() : null" />
+
+@if (modifiable()) {
+  <button type="button" class="bouton-photo" aria-label="Modifier la photo de profil" aria-controls="menu-photo"
+    [attr.aria-expanded]="menuOuvert()" (click)="basculerMenu()">
+    <i class="pi pi-camera" aria-hidden="true"></i>
+  </button>
+  @if (menuOuvert()) {
+    <div class="menu" id="menu-photo">
+      <button type="button" (click)="choisirFichier()">
+        <i class="pi pi-image" aria-hidden="true"></i>{{ urlPhoto() ? 'Changer la photo' : 'Ajouter une photo' }}
+      </button>
+      @if (urlPhoto()) {
+        <button type="button" class="danger" (click)="demanderSuppression()">
+          <i class="pi pi-trash" aria-hidden="true"></i>Supprimer la photo
+        </button>
+      }
+    </div>
+  }
+  <input #champ class="fichier-cache" type="file" accept="image/jpeg,image/png" hidden aria-label="Choisir une photo de profil"
+    (change)="choisir($event)" />
+  <span class="sr-only" role="status">{{ annonce() }}</span>
+
+  <dialog #dialogue class="fenetre" aria-labelledby="titre-fenetre-photo" (close)="fermer()">
+    @switch (etape()) {
+      @case ('recadrage') {
+        <h2 id="titre-fenetre-photo">Recadrer la photo</h2>
+        @if (aRecadrer(); as image) {
+          <app-recadreur-image [image]="image" [format]="format" [rond]="true" libelle="Recadrer la photo de profil"
+            (recadree)="recadree($event)" (annulee)="fermer()" />
+        }
+      }
+      @case ('apercu') {
+        <h2 id="titre-fenetre-photo">Aperçu de la photo</h2>
+        <div class="apercu">
+          <app-avatar-membre [urlPhoto]="apercu()" [prenom]="prenom()" [nom]="nom()" [roleMembre]="roleMembre()"
+            [taille]="9" libelle="Aperçu de la nouvelle photo de profil" />
+          <p>Voici comment votre photo apparaîtra sur votre profil et dans l’annuaire.</p>
+        </div>
+        @if (erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
+        <div class="actions">
+          <button type="button" class="principal" [disabled]="enCours()" [attr.aria-busy]="enCours()" (click)="enregistrer()">
+            {{ enCours() ? 'Enregistrement…' : 'Enregistrer la photo' }}
+          </button>
+          <button type="button" class="secondaire" [disabled]="enCours()" (click)="choisirFichier()">Choisir une autre photo</button>
+          <button type="button" class="secondaire" [disabled]="enCours()" (click)="fermer()">Annuler</button>
+        </div>
+      }
+      @case ('suppression') {
+        <h2 id="titre-fenetre-photo">Supprimer votre photo ?</h2>
+        <p>Vos initiales s’afficheront à sa place. Vous pourrez en ajouter une autre à tout moment.</p>
+        @if (erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
+        <div class="actions">
+          <button type="button" class="principal danger" [disabled]="enCours()" [attr.aria-busy]="enCours()" (click)="supprimer()">
+            {{ enCours() ? 'Suppression…' : 'Supprimer la photo' }}
+          </button>
+          <button type="button" class="secondaire" [disabled]="enCours()" (click)="fermer()">Annuler</button>
+        </div>
+      }
+      @case ('erreur') {
+        <h2 id="titre-fenetre-photo">Photo impossible à utiliser</h2>
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+        <p>Formats acceptés : JPEG ou PNG, 5 Mo au plus, 200 × 200 pixels au moins.</p>
+        <div class="actions">
+          <button type="button" class="principal" (click)="choisirFichier()">Choisir une autre photo</button>
+          <button type="button" class="secondaire" (click)="fermer()">Fermer</button>
+        </div>
+      }
+    }
+  </dialog>
+}

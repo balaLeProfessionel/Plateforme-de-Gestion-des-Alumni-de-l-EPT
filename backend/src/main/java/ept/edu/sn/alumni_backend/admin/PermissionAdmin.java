@@ -28,7 +28,11 @@ public enum PermissionAdmin {
     /** Traiter les signalements et masquer une publication ; voit aussi les publications de toutes les audiences. */
     MODERER_PUBLICATIONS("Modérer les publications"),
     /** Lister, créer et modifier les communautés de la messagerie (sans en devenir membre). */
-    GERER_COMMUNAUTES("Communautés");
+    GERER_COMMUNAUTES("Communautés"),
+    /** Voir toutes les offres d'emploi ; vérifier, refuser ou retirer une offre et traiter ses signalements (#224). */
+    GERER_OFFRES_EMPLOI("Offres d'emploi"),
+    /** Composer les questionnaires, lancer les campagnes d'enquête et consulter leurs résultats. */
+    GERER_ENQUETES("Enquêtes");
 
     private final String libelle;
 

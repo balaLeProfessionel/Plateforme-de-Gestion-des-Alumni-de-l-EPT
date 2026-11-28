@@ -1,0 +1,45 @@
+// Éléments communs aux pages de campagnes d’enquête : liste de cartes, pastilles de statut, groupe d’onglets.
+@use 'responsive' as *;
+
+.liste { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.ligne-carte {
+  display: grid; gap: 0.4rem; min-width: 0; padding: 1rem;
+  border: 1px solid var(--ept-border); border-radius: var(--ept-radius); background: var(--ept-surface);
+}
+.entete-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; min-width: 0; }
+.entete-ligne h2 {
+  margin: 0; min-width: 0; font-size: 1.02rem; overflow-wrap: anywhere;
+  a { color: var(--ept-primary-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+}
+.details { margin: 0; color: var(--ept-text-secondary); font-size: 0.85rem; overflow-wrap: anywhere; }
+
+.statut {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.55rem; border-radius: 999px;
+  background: var(--ept-bg); color: var(--ept-text-secondary); font-size: 0.75rem; font-weight: 700;
+  &.PROGRAMMEE { background: var(--ept-gold-light); color: var(--ept-gold-dark); }
+  &.OUVERTE { background: var(--ept-success-light); color: var(--ept-success-dark); }
+  &.CLOTUREE { background: var(--ept-primary-light); color: var(--ept-primary-dark); }
+}
+
+.onglets {
+  display: flex; gap: 0.4rem; margin-bottom: 1rem;
+  button {
+    flex: 1; min-height: 2.6rem; padding: 0.45rem 0.9rem; border: 1px solid var(--ept-border-champ);
+    border-radius: var(--ept-radius-sm); background: white; color: var(--ept-primary-dark); font: inherit;
+    font-weight: 600; cursor: pointer;
+    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
+    &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+  }
+}
+
+.barre { height: 0.55rem; overflow: hidden; border-radius: 999px; background: var(--ept-primary-light); }
+.barre > span { display: block; height: 100%; border-radius: inherit; background: var(--ept-primary); }
+
+.bouton.danger { border-color: var(--ept-error-dark); background: var(--ept-error-dark); color: white; }
+
+@include a-partir-de(tablette) {
+  .ligne-carte { padding: 1.1rem 1.25rem; }
+  .onglets button { flex: 0 0 auto; }
+}

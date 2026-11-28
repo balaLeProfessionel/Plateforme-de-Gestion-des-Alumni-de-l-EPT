@@ -23,9 +23,16 @@
   <div class="barre-principale">
     <div class="entete-contenu">
       <a class="marque" routerLink="/">
-        <img src="/images/logo-ept.png" alt="" width="52" height="52" />
+        <img ngSrc="/images/logo-ept-104.png" alt="" width="52" height="52" priority />
         <span class="nom-marque">EPT Alumni</span>
       </a>
+
+      <!-- Avant les rubriques dans le code : au clavier, Tab passe du bouton au menu qu'il vient d'ouvrir
+           (après, il sautait le menu et le refermait). L'ordre affiché vient du CSS (propriété order). -->
+      <button class="bouton-menu" type="button" aria-label="Menu des rubriques" aria-controls="rubriques-entete"
+        [attr.aria-expanded]="menuMobileOuvert()" (click)="basculerMenuMobile()">
+        <i class="pi" [class.pi-bars]="!menuMobileOuvert()" [class.pi-times]="menuMobileOuvert()" aria-hidden="true"></i>
+      </button>
 
       <nav class="rubriques" id="rubriques-entete" aria-label="Rubriques" [class.ouvert]="menuMobileOuvert()">
         <ul class="liste-rubriques">
@@ -53,11 +60,6 @@
       </nav>
 
       <a class="bouton-rejoindre" routerLink="/inscription">Nous rejoindre</a>
-
-      <button class="bouton-menu" type="button" aria-label="Menu des rubriques" aria-controls="rubriques-entete"
-        [attr.aria-expanded]="menuMobileOuvert()" (click)="basculerMenuMobile()">
-        <i class="pi" [class.pi-bars]="!menuMobileOuvert()" [class.pi-times]="menuMobileOuvert()" aria-hidden="true"></i>
-      </button>
     </div>
   </div>
 </header>

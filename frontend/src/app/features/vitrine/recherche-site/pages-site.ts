@@ -18,7 +18,6 @@ const PAGES_SITE: readonly PageSite[] = [
     description: 'Annuaire, mentorat, événements et parcours.'
   },
   { titre: 'Actualités', lien: '/', fragment: 'actualites', description: 'Les prochains événements officiels de l’école.' },
-  { titre: 'Témoignages', lien: '/', fragment: 'temoignages', description: 'Le parcours de diplômés de l’EPT, racontés par eux-mêmes.' },
   { titre: 'Rejoindre le réseau', lien: '/', fragment: 'rejoindre', description: 'Les étapes de l’inscription et la vérification des comptes.' },
   { titre: 'Annuaire des diplômés', lien: '/annuaire-diplomes', description: 'Retrouver un diplômé de l’EPT par son nom.' },
   {
@@ -32,6 +31,12 @@ const PAGES_SITE: readonly PageSite[] = [
     lien: '/mentorat',
     precision: 'Après connexion',
     description: 'Proposer votre mentorat ou demander celui d’un diplômé, puis planifier vos séances.'
+  },
+  {
+    titre: 'Offres d’emploi',
+    lien: '/offres-emploi',
+    precision: 'Après connexion',
+    description: 'Les offres relayées par les membres et celles des organismes partenaires, avec candidature en ligne.'
   },
   {
     titre: 'Profil et parcours',

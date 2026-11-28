@@ -1,3 +1,4 @@
+import { BandeauEnquetes } from './bandeau-enquetes/bandeau-enquetes';
 import { DOCUMENT } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, effect, ElementRef, inject, InjectionToken, signal, viewChild } from '@angular/core';
@@ -48,7 +49,7 @@ function reessayer<T>(delai: number): MonoTypeOperatorFunction<T> {
  * Fil d’actualité personnalisé : publications, événements et programmes classés par l’API selon ce qui
  * rapproche le membre de leurs auteurs (promotion, filière, organismes, réactions) et leur fraîcheur.
  */
-@Component({ selector: 'app-accueil', imports: [EncartSituation, ComposeurFil, ColonneFil, ColonneCollante, CartePublication, CarteEvenementFil, CarteProgrammeFil, SqueletteFil],
+@Component({ selector: 'app-accueil', imports: [BandeauEnquetes, EncartSituation, ComposeurFil, ColonneFil, ColonneCollante, CartePublication, CarteEvenementFil, CarteProgrammeFil, SqueletteFil],
   templateUrl: './accueil.html', styleUrl: './accueil.scss' })
 export class Accueil {
   private readonly fil = inject(FilService);

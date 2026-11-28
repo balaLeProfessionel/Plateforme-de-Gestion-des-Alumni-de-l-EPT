@@ -7,6 +7,8 @@
   // ===== Typographie =====
   --ept-font-heading: 'Space Grotesk', system-ui, sans-serif;
   --ept-font-body: 'Inter', system-ui, sans-serif;
+  // Titres des pages publiques seulement (page d'accueil, en-tête et pied publics).
+  --ept-font-vitrine: 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
 
   // Fond et surfaces
   --ept-bg: #F8F9FA;
@@ -25,6 +27,7 @@
   --ept-sky-text-on: var(--ept-primary);   // texte à utiliser SUR un fond ciel
   --ept-sky-on-dark: var(--ept-sky);       // couleur à utiliser comme texte SUR fond foncé
   --ept-focus-clair: var(--ept-primary);   // anneau de focus sur fond clair : le ciel n'y atteint que 1,6:1
+  --ept-sky-pale: #DCF2F9;                 // grandes surfaces claires de la page d'accueil
 
   // Doré premium — badges, éléments valorisants
   --ept-gold: #A9782F;
@@ -56,6 +59,7 @@
   --ept-radius-lg: 18px;
   // Ombres
   --ept-shadow: 0 2px 8px rgba(1, 67, 101, 0.08);
+  --ept-ombre-vitrine: 0 18px 50px -18px rgba(1, 67, 101, 0.28);
   // Barre latérale et navigation mobile : fond propre, distinct de --ept-primary (qui s’éclaircit en sombre).
   --ept-nav-fond: var(--ept-primary);
   --ept-nav-bord: var(--ept-primary-dark);

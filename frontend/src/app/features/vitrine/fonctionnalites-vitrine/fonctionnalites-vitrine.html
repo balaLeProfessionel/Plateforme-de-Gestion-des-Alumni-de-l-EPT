@@ -1,16 +1,33 @@
-<section id="plateforme" class="section" aria-labelledby="titre-plateforme">
-  <div class="section-contenu">
-    <h2 id="titre-plateforme">Sur la plateforme</h2>
+<section id="plateforme" class="plateforme" aria-labelledby="titre-plateforme">
+  <div class="contenu">
+    <div class="entete">
+      <h2 id="titre-plateforme">Un seul endroit pour le réseau de l’école.</h2>
+      <p class="chapo">Survolez ou touchez un volet pour voir ce que la plateforme permet.</p>
+    </div>
 
-    <ul class="grille">
-      @for (fonctionnalite of fonctionnalites; track fonctionnalite.titre) {
-        <li class="fonction">
-          <span class="cercle-exterieur" aria-hidden="true">
-            <span class="cercle-interieur"><i [class]="fonctionnalite.icone"></i></span>
-          </span>
-          <h3>{{ fonctionnalite.titre }}</h3>
-          <p>{{ fonctionnalite.description }}</p>
-          <a [routerLink]="fonctionnalite.lien" [fragment]="fonctionnalite.fragment">{{ fonctionnalite.action }}</a>
+    <ul class="volets">
+      @for (volet of volets; track volet.titre; let index = $index) {
+        <li class="volet" [class.ouvert]="index === actif()" (mouseenter)="ouvrir(index)" (focusin)="ouvrir(index)">
+          <img [ngSrc]="volet.photo.src" alt="" fill sizes="(min-width: 861px) 55vw, 100vw"
+            [style.object-position]="volet.photo.cadrage" />
+          <span class="voile"></span>
+
+          <div class="corps">
+            <h3>
+              <button type="button" [attr.aria-expanded]="index === actif()" [attr.aria-controls]="'volet-' + index"
+                (click)="ouvrir(index)">{{ volet.titre }}</button>
+            </h3>
+            <!-- Pas d'inert : le lien reste atteignable au clavier et focusin ouvre son volet. -->
+            <div class="detail" [id]="'volet-' + index">
+              <div>
+                @if (volet.precision === 'À venir') { <span class="bientot">Bientôt disponible</span> }
+                <p>{{ volet.description }}</p>
+                <a [routerLink]="volet.lien" [fragment]="volet.fragment">
+                  {{ volet.libelle }}@if (volet.precision === 'Après connexion') {<span class="sr-only"> (après connexion)</span>}
+                </a>
+              </div>
+            </div>
+          </div>
         </li>
       }
     </ul>

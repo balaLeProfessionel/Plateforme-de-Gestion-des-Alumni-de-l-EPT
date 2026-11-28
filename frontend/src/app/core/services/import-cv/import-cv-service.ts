@@ -1,7 +1,7 @@
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { map } from 'rxjs';
-import { DisponibiliteImportCv, ImportCv } from '../models/import-cv.model';
+import { DifferencesCv, DisponibiliteImportCv, ImportCv } from '../models/import-cv.model';
 
 // Seul point de contact avec /api/imports-cv. Sans etat : le brouillon en
 // cours de relecture est tenu par BrouillonCv.
@@ -40,6 +40,16 @@ export class ImportCvService {
   /** Écrit le résultat dans le profil, sans écraser ce que le membre a déjà saisi. */
   appliquer(id: string) {
     return this.http.patch<ImportCv>(`/api/imports-cv/${id}/appliquer`, null);
+  }
+
+  /** Ce que le CV ajouterait ou changerait dans le profil actuel. */
+  differences(id: string) {
+    return this.http.get<DifferencesCv>(`/api/imports-cv/${encodeURIComponent(id)}/differences`);
+  }
+
+  /** N'écrit que les propositions acceptées (leurs clés) ; les autres sont écartées. */
+  appliquerSelection(id: string, cles: readonly string[]) {
+    return this.http.patch<ImportCv>(`/api/imports-cv/${encodeURIComponent(id)}/appliquer-selection`, { cles });
   }
 
   abandonner(id: string) {

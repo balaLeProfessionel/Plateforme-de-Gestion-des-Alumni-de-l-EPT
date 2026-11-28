@@ -1,24 +1,44 @@
 <section class="banniere" aria-labelledby="titre-vitrine">
-  <div class="banniere-contenu">
-    <div class="texte">
-      <h1 id="titre-vitrine">Le réseau des diplômés de l’EPT</h1>
-      <p class="accroche">
-        La plateforme de l’École Polytechnique de Thiès pour retrouver un diplômé,
-        proposer ou demander un mentorat et suivre les événements de l’école.
-      </p>
-      <div class="actions">
-        <a class="bouton bouton-principal" routerLink="/inscription">Rejoindre le réseau</a>
-        <a class="bouton bouton-contour" routerLink="/connexion">Se connecter</a>
-      </div>
+  <div class="texte">
+    <h1 id="titre-vitrine">Les diplômés de Polytechnique Thiès se retrouvent ici.</h1>
+    <p class="chapo">
+      L’annuaire officiel de l’école. Retrouvez un camarade par filière ou par promotion,
+      proposez du mentorat aux étudiants et suivez les événements du campus.
+    </p>
+
+    <div class="actions">
+      <a class="principal" routerLink="/annuaire-diplomes">Rechercher un diplômé</a>
+      <a class="secondaire" routerLink="/inscription">Créer mon compte</a>
     </div>
   </div>
 
-  <img
-    class="photo-campus"
-    src="/images/campus-vue-aerienne.jpg"
-    width="470"
-    height="380"
-    fetchpriority="high"
-    alt="Vue aérienne du campus de l’École Polytechnique de Thiès."
-  />
+  <div class="arches">
+    @for (photo of photos; track photo.src; let index = $index) {
+      <figure class="arche" [class]="'arche-' + (index + 1)">
+        <img [ngSrc]="photo.src" [alt]="photo.alt" fill [priority]="index === 1"
+          sizes="(min-width: 861px) 18vw, 33vw" [style.object-position]="photo.cadrage" />
+      </figure>
+    }
+
+    <svg class="devise" viewBox="0 0 140 140" aria-hidden="true">
+      <circle cx="70" cy="70" r="70" />
+      <path id="cercle-devise" d="M70 70 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0" fill="none" />
+      <text><textPath href="#cercle-devise" textLength="306" lengthAdjust="spacing">SAGESSE • DEVOIR • DEPUIS 1973 •</textPath></text>
+      <circle class="centre" cx="70" cy="70" r="9" />
+    </svg>
+
+    @if (diplomes; as chiffre) {
+      <p class="pastille">
+        <span class="tetes" aria-hidden="true">
+          @for (tete of tetes; track tete.src) {
+            <span><img [ngSrc]="tete.src" alt="" fill sizes="5vw" [style.object-position]="tete.cadrage" /></span>
+          }
+        </span>
+        <span>
+          <strong>{{ chiffre.valeur | number }}</strong>
+          <small>{{ chiffre.libelle }}@if (chiffre.provisoire) {, chiffre provisoire}</small>
+        </span>
+      </p>
+    }
+  </div>
 </section>

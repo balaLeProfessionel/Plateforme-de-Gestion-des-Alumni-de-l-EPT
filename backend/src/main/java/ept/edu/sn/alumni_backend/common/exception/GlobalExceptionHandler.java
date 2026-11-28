@@ -34,6 +34,8 @@ import ept.edu.sn.alumni_backend.partenariat.exception.AccordIntrouvableExceptio
 import ept.edu.sn.alumni_backend.partenariat.exception.ConflitConventionException;
 import ept.edu.sn.alumni_backend.partenariat.exception.ConventionIntrouvableException;
 import ept.edu.sn.alumni_backend.mobilite.exception.OffreMobiliteIntrouvableException;
+import ept.edu.sn.alumni_backend.emploi.exception.ConflitOffreEmploiException;
+import ept.edu.sn.alumni_backend.emploi.exception.OffreEmploiIntrouvableException;
 import ept.edu.sn.alumni_backend.stage.exception.ConflitStageException;
 import ept.edu.sn.alumni_backend.stage.exception.OffreStageIntrouvableException;
 import ept.edu.sn.alumni_backend.evenement.exception.ImageEvenementIntrouvableException;
@@ -62,6 +64,30 @@ import jakarta.validation.ConstraintViolationException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.enquete.exception.CampagneIntrouvableException.class)
+    public ResponseEntity<Map<String, String>> handleCampagneIntrouvable(
+            ept.edu.sn.alumni_backend.enquete.exception.CampagneIntrouvableException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.enquete.exception.ConflitCampagneException.class)
+    public ResponseEntity<Map<String, String>> handleConflitCampagne(
+            ept.edu.sn.alumni_backend.enquete.exception.ConflitCampagneException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.enquete.exception.QuestionnaireIntrouvableException.class)
+    public ResponseEntity<Map<String, String>> handleQuestionnaireIntrouvable(
+            ept.edu.sn.alumni_backend.enquete.exception.QuestionnaireIntrouvableException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.enquete.exception.ConflitQuestionnaireException.class)
+    public ResponseEntity<Map<String, String>> handleConflitQuestionnaire(
+            ept.edu.sn.alumni_backend.enquete.exception.ConflitQuestionnaireException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
+    }
 
     @ExceptionHandler(LimiteCreationPublicationAtteinteException.class)
     public ResponseEntity<Map<String, String>> handleLimiteCreationPublication(
@@ -155,6 +181,33 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body(Map.of("message",
                     "Compte non activé. Vérifiez votre email, ou contactez l'administration si votre compte a été suspendu."));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.auth.google.JetonGoogleInvalideException.class)
+    public ResponseEntity<Map<String, String>> handleJetonGoogleInvalide(RuntimeException e) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.auth.google.CompteGoogleInconnuException.class)
+    public ResponseEntity<Map<String, String>> handleCompteGoogleInconnu(
+            ept.edu.sn.alumni_backend.auth.google.CompteGoogleInconnuException e) {
+        // Ce que Google sait de la personne, pour pré-remplir l'inscription (prénom ou nom peuvent manquer).
+        ept.edu.sn.alumni_backend.auth.google.IdentiteGoogle identite = e.identite();
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(
+            "code", "COMPTE_INCONNU", "message", e.getMessage(), "email", identite.email(),
+            "prenom", identite.prenom() == null ? "" : identite.prenom(),
+            "nom", identite.nom() == null ? "" : identite.nom()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.auth.google.ConflitLiaisonGoogleException.class)
+    public ResponseEntity<Map<String, String>> handleConflitLiaisonGoogle(
+            ept.edu.sn.alumni_backend.auth.google.ConflitLiaisonGoogleException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("code", e.code(), "message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ept.edu.sn.alumni_backend.auth.google.ConnexionGoogleIndisponibleException.class)
+    public ResponseEntity<Map<String, String>> handleConnexionGoogleIndisponible(RuntimeException e) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("message", e.getMessage()));
     }
 
     @ExceptionHandler(LockedException.class)
@@ -262,6 +315,17 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ConflitStageException.class)
     public ResponseEntity<Map<String, String>> gererConflitStage(ConflitStageException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(OffreEmploiIntrouvableException.class)
+    public ResponseEntity<Map<String, String>> gererOffreEmploiIntrouvable(
+            OffreEmploiIntrouvableException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ConflitOffreEmploiException.class)
+    public ResponseEntity<Map<String, String>> gererConflitOffreEmploi(ConflitOffreEmploiException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
     }
 

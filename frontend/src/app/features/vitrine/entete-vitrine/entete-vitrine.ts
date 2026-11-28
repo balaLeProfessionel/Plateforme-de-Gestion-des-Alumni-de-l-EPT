@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, ElementRef, inject, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { IsActiveMatchOptions, Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -6,7 +7,7 @@ import { LiensEcole } from '../liens-ecole/liens-ecole';
 
 @Component({
   selector: 'app-entete-vitrine',
-  imports: [FormField, RouterLink, RouterLinkActive, LiensEcole],
+  imports: [FormField, NgOptimizedImage, RouterLink, RouterLinkActive, LiensEcole],
   templateUrl: './entete-vitrine.html',
   styleUrls: ['./entete-vitrine.scss', './entete-vitrine-menus.scss'],
   host: {

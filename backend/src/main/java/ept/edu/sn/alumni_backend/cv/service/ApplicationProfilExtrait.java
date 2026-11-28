@@ -43,8 +43,8 @@ import lombok.RequiredArgsConstructor;
 @Component
 @RequiredArgsConstructor
 class ApplicationProfilExtrait {
-    private static final int COMPETENCES_MAX = 30;
-    private static final int LANGUES_MAX = 15;
+    static final int COMPETENCES_MAX = 30;
+    static final int LANGUES_MAX = 15;
 
     private final UtilisateurRepository utilisateurs;
     private final UtilisateurProfilService profils;
@@ -98,16 +98,31 @@ class ApplicationProfilExtrait {
             }
             existantes.add(cle(f.libelle(), f.etablissement()));
             existantes.add(periode(debut, finLue, true));
-            formations.creer(membre, new FormationRequest(
-                f.libelle(),
-                f.description(),
-                f.typeFormation() == null ? TypeFormation.AUTRE : TypeFormation.valueOf(f.typeFormation()),
-                debut,
-                finLue,
-                false,
-                null,
-                f.etablissement()));
+            creerFormation(membre, f);
         }
+    }
+
+    /** Formation lue ajoutée telle quelle ; le type absent du CV vaut « Autre ». */
+    void creerFormation(Utilisateur membre, FormationExtraite f) {
+        LocalDate debut = debut(f.dateDebut(), f.dateFin());
+        formations.creer(membre, new FormationRequest(
+            f.libelle(),
+            f.description(),
+            f.typeFormation() == null ? TypeFormation.AUTRE : TypeFormation.valueOf(f.typeFormation()),
+            debut,
+            Boolean.TRUE.equals(f.enCours()) ? null : fin(f.dateFin(), debut),
+            false,
+            null,
+            f.etablissement()));
+    }
+
+    /** Une formation lue ne s'enregistre qu'avec son établissement et une date. */
+    static boolean enregistrable(FormationExtraite f) {
+        return f.etablissement() != null && debut(f.dateDebut(), f.dateFin()) != null;
+    }
+
+    static boolean enregistrable(ExperienceExtraite e) {
+        return e.organisme() != null && debut(e.dateDebut(), e.dateFin()) != null;
     }
 
     private void experiences(Utilisateur membre, List<ExperienceExtraite> extraites) {
@@ -126,17 +141,22 @@ class ApplicationProfilExtrait {
             }
             existantes.add(cle(e.poste(), e.organisme()));
             existantes.add(periode(debut, finLue, false));
-            boolean stage = Boolean.TRUE.equals(e.estStage());
-            experiences.creer(membre, new ExperienceRequest(
-                e.poste(),
-                e.description(),
-                typeContrat(e.typeContrat(), stage),
-                debut,
-                finLue,
-                stage,
-                null,
-                e.organisme()));
+            creerExperience(membre, e);
         }
+    }
+
+    void creerExperience(Utilisateur membre, ExperienceExtraite e) {
+        LocalDate debut = debut(e.dateDebut(), e.dateFin());
+        boolean stage = Boolean.TRUE.equals(e.estStage());
+        experiences.creer(membre, new ExperienceRequest(
+            e.poste(),
+            e.description(),
+            typeContrat(e.typeContrat(), stage),
+            debut,
+            Boolean.TRUE.equals(e.enCours()) ? null : fin(e.dateFin(), debut),
+            stage,
+            null,
+            e.organisme()));
     }
 
     private void competencesEtLangues(Utilisateur membre, List<String> competences, List<LangueExtraite> langues) {
@@ -171,12 +191,12 @@ class ApplicationProfilExtrait {
         return date != null ? date : date(fin);
     }
 
-    private static LocalDate fin(String fin, LocalDate debut) {
+    static LocalDate fin(String fin, LocalDate debut) {
         LocalDate date = date(fin);
         return date == null || date.isBefore(debut) ? null : date;
     }
 
-    private static LocalDate date(String texte) {
+    static LocalDate date(String texte) {
         if (texte == null) return null;
         String[] parties = texte.split("-");
         int annee = Integer.parseInt(parties[0]);
@@ -184,7 +204,7 @@ class ApplicationProfilExtrait {
         return LocalDate.of(annee, mois, 1);
     }
 
-    private static String posteEnCours(List<ExperienceExtraite> experiences) {
+    static String posteEnCours(List<ExperienceExtraite> experiences) {
         return liste(experiences).stream()
             .filter(e -> Boolean.TRUE.equals(e.enCours()))
             .map(ExperienceExtraite::poste)
@@ -202,12 +222,12 @@ class ApplicationProfilExtrait {
             + (fin == null ? "en-cours" : alAnnee ? String.valueOf(fin.getYear()) : fin.toString().substring(0, 7));
     }
 
-    private static String cle(String intitule, String organisme) {
+    static String cle(String intitule, String organisme) {
         return (CompetencesLanguesService.cle(intitule == null ? "" : intitule) + "|"
             + CompetencesLanguesService.cle(organisme == null ? "" : organisme)).toLowerCase(Locale.ROOT);
     }
 
-    private static <T> List<T> liste(List<T> liste) {
+    static <T> List<T> liste(List<T> liste) {
         return liste == null ? List.of() : liste;
     }
 }

@@ -1,0 +1,128 @@
+<app-page-admin [titre]="titrePage()" [parents]="parents"
+  introduction="Chaque section s’affiche sur une page pour le répondant. Les questions sont présentées dans l’ordre choisi ici.">
+  @if (questionnaire() && identifiant()) {
+    <button actionsPage type="button" class="bouton" [disabled]="enCours()" (click)="dupliquer()">
+      <i class="pi pi-copy" aria-hidden="true"></i>Dupliquer
+    </button>
+  }
+
+  @if (chargement() && !questionnaire()) {
+    <div class="squelette" aria-busy="true" aria-label="Chargement du questionnaire"></div>
+  } @else if (erreurChargement(); as erreur) {
+    <div class="etat" role="alert">
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <h2>{{ erreur }}</h2>
+    </div>
+  } @else {
+    @if (lectureSeule()) {
+      <p class="bandeau">
+        <i class="pi pi-info-circle" aria-hidden="true"></i>
+        Ce modèle est fourni par la plateforme et ne se modifie pas. Dupliquez-le pour l’adapter à votre campagne.
+      </p>
+    } @else if (verrouille()) {
+      <p class="bandeau">
+        <i class="pi pi-lock" aria-hidden="true"></i>
+        Ce questionnaire est utilisé par une campagne : vous pouvez corriger les textes, mais plus ajouter, retirer ni
+        réordonner les questions. Dupliquez-le pour en faire une nouvelle version.
+      </p>
+    }
+
+    @if (confirmation(); as texte) { <p #zoneConfirmation class="message" role="status" tabindex="-1">{{ texte }}</p> }
+    @if (messageErreur(); as texte) { <p class="message erreur" role="alert">{{ texte }}</p> }
+
+    <form (submit)="enregistrer($event)" novalidate aria-label="Questionnaire">
+      <fieldset class="tout" [disabled]="lectureSeule()">
+        <div class="carte">
+          <div class="champ">
+            <label for="questionnaire-titre">Titre</label>
+            <input id="questionnaire-titre" type="text" autocomplete="off" [formField]="formulaire.titre"
+              [attr.aria-invalid]="formulaire.titre().touched() && formulaire.titre().invalid()" aria-describedby="erreur-titre" />
+            @if (formulaire.titre().touched() && formulaire.titre().errors()[0]; as erreur) {
+              <small id="erreur-titre" class="erreur-champ">{{ erreur.message }}</small>
+            }
+          </div>
+          <div class="champ">
+            <label for="questionnaire-description">Description <span class="facultatif">(facultatif)</span></label>
+            <textarea id="questionnaire-description" rows="3" [formField]="formulaire.description"
+              [attr.aria-invalid]="formulaire.description().touched() && formulaire.description().invalid()"
+              aria-describedby="erreur-description"></textarea>
+            @if (formulaire.description().touched() && formulaire.description().errors()[0]; as erreur) {
+              <small id="erreur-description" class="erreur-champ">{{ erreur.message }}</small>
+            }
+          </div>
+        </div>
+
+        <p class="resume">{{ modele().sections.length }} / {{ limites.sections }} sections · {{ nombreQuestions() }} / {{ limites.questions }} questions</p>
+
+        @for (section of modele().sections; track $index; let s = $index, premiere = $first, derniere = $last) {
+          <section class="carte section" [attr.aria-labelledby]="'titre-section-' + s">
+            <div class="entete-section">
+              <h2 [id]="'titre-section-' + s">Section {{ s + 1 }}</h2>
+              @if (!structureFigee()) {
+                <div class="actions" role="group" [attr.aria-label]="'Ordre de la section ' + (s + 1)">
+                  <button type="button" class="lien-action" [disabled]="premiere" (click)="deplacerSection(s, -1)">
+                    <i class="pi pi-arrow-up" aria-hidden="true"></i>Monter
+                  </button>
+                  <button type="button" class="lien-action" [disabled]="derniere" (click)="deplacerSection(s, 1)">
+                    <i class="pi pi-arrow-down" aria-hidden="true"></i>Descendre
+                  </button>
+                  <button type="button" class="lien-action retirer" (click)="retirerSection(s)">
+                    <i class="pi pi-trash" aria-hidden="true"></i>Retirer la section
+                  </button>
+                </div>
+              }
+            </div>
+            <div class="grille-champs">
+              <div class="champ">
+                <label [for]="'section-titre-' + s">Titre de la section</label>
+                <input [id]="'section-titre-' + s" type="text" autocomplete="off" [formField]="formulaire.sections[s].titre"
+                  [attr.aria-invalid]="formulaire.sections[s].titre().touched() && formulaire.sections[s].titre().invalid()"
+                  [attr.aria-describedby]="'erreur-section-titre-' + s" />
+                @if (formulaire.sections[s].titre().touched() && formulaire.sections[s].titre().errors()[0]; as erreur) {
+                  <small [id]="'erreur-section-titre-' + s" class="erreur-champ">{{ erreur.message }}</small>
+                }
+              </div>
+              <div class="champ">
+                <label [for]="'section-description-' + s">Introduction <span class="facultatif">(facultatif)</span></label>
+                <input [id]="'section-description-' + s" type="text" autocomplete="off" [formField]="formulaire.sections[s].description"
+                  [attr.aria-invalid]="formulaire.sections[s].description().touched() && formulaire.sections[s].description().invalid()" />
+              </div>
+            </div>
+
+            @if (section.questions.length === 0) {
+              <p class="aide vide">Cette section n’a pas encore de question.</p>
+            }
+            <ol class="questions">
+              @for (question of section.questions; track $index; let q = $index, premiereQ = $first, derniereQ = $last) {
+                <li>
+                  <app-edition-question [champ]="formulaire.sections[s].questions[q]" [cle]="'q-' + s + '-' + q" [numero]="q + 1"
+                    [verrouille]="structureFigee()" [premiere]="premiereQ" [derniere]="derniereQ"
+                    (deplacee)="deplacerQuestion(s, q, $event)" (retiree)="retirerQuestion(s, q)" />
+                </li>
+              }
+            </ol>
+            @if (!structureFigee() && section.questions.length < limites.questionsParSection && nombreQuestions() < limites.questions) {
+              <button type="button" class="bouton" (click)="ajouterQuestion(s)">
+                <i class="pi pi-plus" aria-hidden="true"></i>Ajouter une question
+              </button>
+            }
+          </section>
+        }
+
+        @if (!structureFigee() && modele().sections.length < limites.sections) {
+          <button type="button" class="bouton ajout-section" (click)="ajouterSection()">
+            <i class="pi pi-plus" aria-hidden="true"></i>Ajouter une section
+          </button>
+        }
+      </fieldset>
+
+      @if (!lectureSeule()) {
+        <div class="barre-enregistrement">
+          <button type="submit" class="bouton principal" [disabled]="enCours() || formulaire().submitting()">
+            <i class="pi pi-check" aria-hidden="true"></i>{{ identifiant() ? 'Enregistrer' : 'Créer le questionnaire' }}
+          </button>
+        </div>
+      }
+    </form>
+  }
+</app-page-admin>
