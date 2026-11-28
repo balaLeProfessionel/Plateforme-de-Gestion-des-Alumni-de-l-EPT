@@ -24,9 +24,9 @@
 .menu {
   position: absolute;
   z-index: 5;
-  /* À droite de l'avatar, calé sur son bas : la carte du profil coupe ce qui dépasse en dessous. */
-  bottom: 0;
-  left: calc(100% + 0.5rem);
+  /* Téléphone : sous l'avatar, au-dessus du nom (à droite, la carte étroite le couperait). */
+  top: calc(100% + 0.5rem);
+  left: 0;
   display: grid;
   min-width: 13rem;
   padding: 0.35rem;
@@ -97,6 +97,8 @@
 
 @include a-partir-de(tablette) {
   :host > app-avatar-membre { --taille: 7.5rem !important; }
+  /* À droite de l'avatar, calé sur son bas : en dessous, la carte du profil couperait le menu. */
+  .menu { top: auto; bottom: 0; left: calc(100% + 0.5rem); }
   .fenetre { padding: 1.5rem; }
   .actions { display: flex; flex-wrap: wrap; }
 }
