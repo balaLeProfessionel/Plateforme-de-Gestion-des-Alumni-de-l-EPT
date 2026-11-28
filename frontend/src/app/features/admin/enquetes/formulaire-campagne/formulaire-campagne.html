@@ -130,8 +130,14 @@
         }
 
         <p class="population" role="status">
-          @if (population() === null) { Nombre de personnes indisponible. }
-          @else { <strong>{{ population() }}</strong> membre{{ population()! > 1 ? 's' : '' }} actif{{ population()! > 1 ? 's' : '' }} correspond{{ population()! > 1 ? 'ent' : '' }} aujourd’hui. }
+          @switch (population()) {
+            @case ('calcul') { Calcul du nombre de personnes invitées… }
+            @case (null) { Le nombre de personnes invitées n’a pas pu être calculé. }
+            @default {
+              @let n = +population()!;
+              <strong>{{ n }}</strong> membre{{ n > 1 ? 's' : '' }} actif{{ n > 1 ? 's' : '' }} correspond{{ n > 1 ? 'ent' : '' }} aujourd’hui.
+            }
+          }
         </p>
       </div>
 

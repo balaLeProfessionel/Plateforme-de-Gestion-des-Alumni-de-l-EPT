@@ -45,6 +45,7 @@ describe('FormulaireCampagne', () => {
 
   it('compte la population ciblée puis crée la campagne', async () => {
     const racine = await afficher(null);
+    expect(racine.textContent).toContain('Calcul du nombre de personnes invitées');
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     await vi.waitFor(() => http.expectOne({ method: 'POST', url: `${BASE}/population` }).flush({ nombre: 12 }), { timeout: 2000 });
     await rafraichir();

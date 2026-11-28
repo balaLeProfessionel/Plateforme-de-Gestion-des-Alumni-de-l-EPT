@@ -41,7 +41,8 @@ export class FormulaireCampagne {
   protected readonly campagne = signal<Campagne | null>(null);
   protected readonly erreurChargement = signal<string | null>(null);
   protected readonly messageErreur = signal<string | null>(null);
-  protected readonly population = signal<number | null>(null);
+  /** Nombre de membres ciblés ; « calcul » pendant la requête, null si elle échoue. */
+  protected readonly population = signal<number | null | 'calcul'>('calcul');
 
   private readonly statut = computed(() => this.campagne()?.statut ?? 'BROUILLON');
   protected readonly questionnaireFige = computed(() => this.statut() !== 'BROUILLON');
@@ -106,6 +107,7 @@ export class FormulaireCampagne {
         this.population.set(0);
         return;
       }
+      this.population.set('calcul');
       const minuteur = setTimeout(() => this.service.compterPopulation(ciblage).subscribe({
         next: (resultat) => this.population.set(resultat.nombre),
         error: () => this.population.set(null),
