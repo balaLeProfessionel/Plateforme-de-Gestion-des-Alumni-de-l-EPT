@@ -14,6 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import ept.edu.sn.alumni_backend.common.stockage.ApresTransaction;
 import ept.edu.sn.alumni_backend.cv.StatutImportCv;
+import ept.edu.sn.alumni_backend.cv.dto.DifferencesCvResponse;
 import ept.edu.sn.alumni_backend.cv.dto.DisponibiliteImportCvResponse;
 import ept.edu.sn.alumni_backend.cv.dto.ImportCvResponse;
 import ept.edu.sn.alumni_backend.cv.entity.ImportCv;
@@ -43,19 +44,21 @@ public class ImportCvService {
     private final LecteurCv lecteur;
     private final AnalyseImportCv analyse;
     private final ApplicationProfilExtrait application;
+    private final DifferencesProfilCv differences;
     private final ImportCvRepository imports;
     private final UtilisateurRepository utilisateurs;
     private final JsonMapper json;
     private final int limiteParJour;
 
     public ImportCvService(ExtracteurCv extracteur, LecteurCv lecteur, AnalyseImportCv analyse,
-            ApplicationProfilExtrait application,
+            ApplicationProfilExtrait application, DifferencesProfilCv differences,
             ImportCvRepository imports, UtilisateurRepository utilisateurs, JsonMapper json,
             @Value("${app.cv.limite-imports-24h:5}") int limiteParJour) {
         this.extracteur = extracteur;
         this.lecteur = lecteur;
         this.analyse = analyse;
         this.application = application;
+        this.differences = differences;
         this.imports = imports;
         this.utilisateurs = utilisateurs;
         this.json = json;
@@ -151,6 +154,29 @@ public class ImportCvService {
         return versResponse(clos);
     }
 
+    /** Ce que le CV apporterait au profil actuel, à faire accepter ou écarter élément par élément. */
+    @Transactional(readOnly = true)
+    public DifferencesCvResponse differences(Utilisateur utilisateur, UUID id) {
+        ImportCv imp = chargerPret(utilisateur, id);
+        return differences.calculer(utilisateur, imp.getId(), json.readValue(imp.getResultat(), ProfilExtrait.class));
+    }
+
+    /**
+     * N'écrit que les propositions acceptées, puis clôt l'import (les données lues sont effacées).
+     * Le membre est verrouillé : deux envois simultanés de la même sélection n'écrivent qu'une fois.
+     */
+    @Transactional
+    public ImportCvResponse appliquerSelection(Utilisateur utilisateur, UUID id, Set<String> selection) {
+        utilisateurs.findByIdForUpdate(utilisateur.getId())
+            .orElseThrow(() -> new IllegalStateException("Utilisateur introuvable"));
+        ImportCv imp = chargerPret(utilisateur, id);
+        differences.appliquer(utilisateur, id, json.readValue(imp.getResultat(), ProfilExtrait.class), selection);
+        // Rechargé : le remplacement des compétences vide le contexte de persistance
+        ImportCv clos = charger(utilisateur, id);
+        clos.cloturer(StatutImportCv.VALIDE);
+        return versResponse(clos);
+    }
+
     @Transactional
     public ImportCvResponse abandonner(Utilisateur utilisateur, UUID id) {
         ImportCv imp = charger(utilisateur, id);
@@ -173,6 +199,14 @@ public class ImportCvService {
             imp.setTermineLe(maintenant);
         });
         return expires.size() + bloques.size();
+    }
+
+    private ImportCv chargerPret(Utilisateur utilisateur, UUID id) {
+        ImportCv imp = charger(utilisateur, id);
+        if (imp.getStatut() != StatutImportCv.PRET || imp.getResultat() == null) {
+            throw new ConflitImportCvException("Cet import n'est plus disponible.");
+        }
+        return imp;
     }
 
     private ImportCv charger(Utilisateur utilisateur, UUID id) {

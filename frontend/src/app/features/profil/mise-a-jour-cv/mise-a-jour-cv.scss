@@ -1,0 +1,96 @@
+@use 'responsive' as *;
+@use '../../../../styles/champ-fichier' as *;
+
+.page-mise-a-jour { display: grid; gap: 1rem; width: min(100% - 2rem, 760px); margin: 0 auto; padding: 1.25rem 0 6rem; }
+h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.15; }
+.intro, .aide { margin: 0; color: var(--ept-text-secondary); font-size: 0.95rem; line-height: 1.5; }
+
+.carte {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--ept-border);
+  border-radius: var(--ept-radius);
+  background: var(--ept-surface);
+  box-shadow: var(--ept-shadow);
+  h2 { margin: 0; font-size: 1.15rem; }
+}
+
+.champ {
+  display: grid;
+  gap: 0.4rem;
+  label { font-weight: 600; font-size: 0.92rem; }
+  input[type='file'] { @include champ-fichier; }
+}
+.limites, .taille { color: var(--ept-text-secondary); font-size: 0.82rem; }
+
+.fichiers {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-sm); }
+}
+.nom-fichier { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
+
+.consentement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  input { flex-shrink: 0; width: 20px; height: 20px; margin-top: 0.15rem; accent-color: var(--ept-primary); }
+  label { font-size: 0.88rem; line-height: 1.5; }
+}
+
+.alerte { padding: 0.75rem 1rem; border-radius: var(--ept-radius-sm); background: var(--ept-error-light); color: var(--ept-error-dark); }
+.actions { display: grid; gap: 0.5rem; justify-items: center; }
+.lien-bouton { display: block; box-sizing: border-box; text-align: center; text-decoration: none; }
+
+.btn-retirer, .btn-discret {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--ept-radius-sm);
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  &:hover:not(:disabled) { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+}
+.btn-retirer { color: var(--ept-error-dark); }
+.btn-discret { display: inline-flex; align-items: center; color: var(--ept-text-secondary); }
+
+.analyse, .succes { display: grid; justify-items: center; gap: 0.4rem; padding: 1rem 0; text-align: center; }
+.titre-analyse { margin: 0.6rem 0 0; font-family: var(--ept-font-heading); font-weight: 600; }
+.indicateur {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--ept-primary-light);
+  border-top-color: var(--ept-primary);
+  border-radius: 50%;
+  animation: tourner 0.9s linear infinite;
+}
+@keyframes tourner { to { transform: rotate(360deg); } }
+.icone-succes {
+  display: inline-grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ept-success-light);
+  color: var(--ept-success-dark);
+  font-size: 1.2rem;
+}
+.succes .lien-bouton { margin-top: 0.6rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .indicateur { animation-duration: 3s; } }
+
+@include a-partir-de(tablette) {
+  .carte { padding: 1.75rem; }
+  .actions { display: flex; justify-content: flex-start; .btn-ept { width: auto; } }
+  .lien-bouton { display: inline-block; width: auto; }
+}

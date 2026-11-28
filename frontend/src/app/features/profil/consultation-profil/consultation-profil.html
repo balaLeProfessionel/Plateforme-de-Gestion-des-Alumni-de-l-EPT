@@ -21,8 +21,8 @@
     <header class="carte" [attr.data-role]="membre.role">
       <div class="bandeau" aria-hidden="true"></div>
       <div class="corps">
-        <app-avatar-membre class="avatar" [urlPhoto]="membre.urlPhoto" [prenom]="membre.prenom" [nom]="membre.nom"
-          [roleMembre]="membre.role" [taille]="7.5" [libelle]="membre.urlPhoto ? 'Photo de ' + membre.prenom + ' ' + membre.nom : null" />
+        <app-photo-profil class="avatar" [urlPhoto]="membre.urlPhoto" [prenom]="membre.prenom" [nom]="membre.nom"
+          [roleMembre]="membre.role" [modifiable]="estMonProfil()" (modifiee)="photoModifiee($event)" />
 
         <div class="identite">
           <div class="ligne-nom">
@@ -44,6 +44,11 @@
             <a class="action principale modifier" routerLink="/profil/parametres">
               <i class="pi pi-pencil" aria-hidden="true"></i>Modifier mon profil
             </a>
+            @if (membre.role !== 'VISITEUR') {
+              <a class="action" routerLink="/profil/mise-a-jour-cv">
+                <i class="pi pi-file-import" aria-hidden="true"></i>Mettre à jour avec un CV
+              </a>
+            }
           } @else {
             <button type="button" class="action principale" [disabled]="ouvertureMessagerie()" (click)="ecrire(membre.id)">
               <i class="pi pi-comments" aria-hidden="true"></i>Envoyer un message

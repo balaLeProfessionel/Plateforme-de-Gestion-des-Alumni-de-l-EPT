@@ -138,7 +138,7 @@ describe('PageVitrine', () => {
     });
 
     it('annonce ce qui n est pas encore disponible et ce qui demande une connexion', () => {
-      expect(page.querySelector('#menu-offres a[href="/offres-emploi"]')?.textContent).toContain('À venir');
+      expect(page.querySelector('#menu-offres a[href="/offres-emploi"]')?.textContent).toContain('Après connexion');
       expect(page.querySelector('#menu-actualite a[href="/evenements"]')?.textContent).toContain('Après connexion');
       expect(page.querySelector('#menu-carriere a[href="/stages"]')?.textContent).toContain('Après connexion');
       expect(page.querySelector('#menu-carriere a[href="/insertion"]')?.textContent).toContain('À venir');
@@ -182,11 +182,12 @@ describe('PageVitrine', () => {
       expect(boutons()[1].getAttribute('aria-expanded')).toBe('true');
     });
 
-    it('mène chaque volet à sa page et signale ce qui n est pas disponible', () => {
+    it('mène chaque volet à sa page et signale ce qui demande une connexion', () => {
       const liens = Array.from(page.querySelectorAll<HTMLAnchorElement>('#plateforme .detail a'));
       expect(liens.map((lien) => lien.getAttribute('href'))).toEqual(['/annuaire-diplomes', '/mentorat', '/#actualites', '/stages']);
       expect(liens[1].textContent).toContain('(après connexion)');
-      expect(page.querySelectorAll('#plateforme .bientot').length).toBe(1);
+      expect(liens[3].textContent).toContain('(après connexion)');
+      expect(page.querySelectorAll('#plateforme .bientot').length).toBe(0);
     });
   });
 
@@ -260,7 +261,9 @@ describe('PageVitrine', () => {
 
   it('liste les rubriques à venir dans le pied de page', () => {
     const bientot = Array.from(page.querySelectorAll<HTMLAnchorElement>('app-pied-vitrine nav[aria-label="Bientôt"] a'));
-    expect(bientot.map((lien) => lien.getAttribute('href'))).toEqual(['/stages', '/mobilites', '/conventions', '/partenariats', '/offres-emploi']);
+    expect(bientot.map((lien) => lien.getAttribute('href'))).toEqual(['/conventions', '/partenariats']);
     expect(bientot.every((lien) => lien.textContent?.includes('(à venir)'))).toBe(true);
+    const carriere = Array.from(page.querySelectorAll<HTMLAnchorElement>('app-pied-vitrine nav[aria-label="Carrière"] a'));
+    expect(carriere.map((lien) => lien.getAttribute('href'))).toEqual(['/offres-emploi', '/stages', '/mobilites']);
   });
 });

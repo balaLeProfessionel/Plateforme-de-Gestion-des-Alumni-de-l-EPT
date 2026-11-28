@@ -97,6 +97,11 @@ ul {
 }
 
 @include a-partir-de(bureau) {
-  .grille { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 3rem; padding-block: 5.5rem 2.5rem; }
+  .grille { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem; padding-block: 5.5rem 2.5rem; }
+}
+
+// Quatre colonnes de liens : la présentation ne passe à côté qu'à partir des grands écrans.
+@include a-partir-de(large) {
+  .grille { grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); }
   .presentation { grid-column: auto; }
 }
