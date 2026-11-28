@@ -1,7 +1,7 @@
 .section-profil {
   background: var(--ept-surface);
   border: 1px solid var(--ept-border);
-  border-radius: 2px;
+  border-radius: var(--ept-radius);
   box-shadow: var(--ept-shadow);
   padding: 1.75rem;
 }
@@ -48,7 +48,7 @@
   font-weight: 600;
   font-size: 0.9rem;
   padding: 0.7rem 1.2rem;
-  border-radius: 2px;
+  border-radius: var(--ept-radius-sm);
   cursor: pointer;
 
   &:hover {
@@ -81,5 +81,25 @@
 
   .btn-enregistrer-tout {
     min-height: 48px;
+  }
+}
+
+.btn-fermer {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: -0.5rem;
+  padding: 0 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--ept-text-secondary);
+  font: inherit;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+  border-radius: var(--ept-radius-sm);
+
+  &:focus-visible {
+    outline: 2px solid var(--ept-focus-clair);
+    outline-offset: 2px;
   }
 }

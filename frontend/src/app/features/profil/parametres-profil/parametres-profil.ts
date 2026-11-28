@@ -1,9 +1,12 @@
-import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, Injector, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
 import { form, FormField, minLength, required } from '@angular/forms/signals';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { InputText } from 'primeng/inputtext';
 
 import { AuthService } from '../../../core/services/auth/auth-service';
+import { libelleClasse } from '../../../core/services/models/classe.model';
 import { Profil, ProfilRequest } from '../../../core/services/models/profil.model';
 import { ProfilService } from '../../../core/services/profil/profil-service';
 import { BoutonRetour } from '../../../shared/bouton-retour/bouton-retour';
@@ -14,6 +17,19 @@ import { RecadreurImage } from '../../../shared/images/recadreur-image';
 import { InfosPersonnelles } from '../composants/infos-personnelles/infos-personnelles';
 import { MessageSection } from '../composants/message-section.model';
 import { SectionParcours } from './section-parcours/section-parcours';
+import { SectionCompetences } from './section-competences/section-competences';
+import { SectionGoogle } from '../../auth/section-google/section-google';
+import { ImportCvService } from '../../../core/services/import-cv/import-cv-service';
+
+type Onglet = 'profil' | 'parcours' | 'competences' | 'compte';
+
+/** Ancres des anciens liens (« #formations », « #securite »…) ramenées à leur onglet. */
+const ONGLET_PAR_ANCRE: Readonly<Record<string, Onglet>> = {
+  profil: 'profil', photo: 'profil', informations: 'profil',
+  parcours: 'parcours', experiences: 'parcours', formations: 'parcours',
+  competences: 'competences',
+  compte: 'compte', confidentialite: 'compte', securite: 'compte'
+};
 
 interface ModeleMotDePasse {
   actuel: string;
@@ -23,14 +39,31 @@ interface ModeleMotDePasse {
 
 @Component({
   selector: 'app-parametres-profil',
-  imports: [FormField, InfosPersonnelles, InputText, RouterLink, BoutonRetour, AvatarMembre, RecadreurImage, SectionParcours],
+  imports: [FormField, InfosPersonnelles, InputText, RouterLink, BoutonRetour, AvatarMembre, RecadreurImage, SectionParcours,
+    SectionCompetences, SectionGoogle],
   templateUrl: './parametres-profil.html',
   styleUrl: './parametres-profil.scss'
 })
 export class ParametresProfil implements OnDestroy {
   private readonly profilService = inject(ProfilService);
   private readonly authService = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
+  private readonly importCv = inject(ImportCvService);
 
+  protected readonly onglets: ReadonlyArray<{ cle: Onglet; libelle: string }> = [
+    { cle: 'profil', libelle: 'Profil' },
+    { cle: 'parcours', libelle: 'Parcours' },
+    { cle: 'competences', libelle: 'Compétences' },
+    { cle: 'compte', libelle: 'Compte' }
+  ];
+  private readonly ancre = toSignal(this.route.fragment, { initialValue: this.route.snapshot.fragment });
+  protected readonly onglet = computed<Onglet>(() => ONGLET_PAR_ANCRE[this.ancre() ?? ''] ?? 'profil');
+
+  protected readonly libelleClasse = libelleClasse;
+  /** Lien « Importer un CV », seulement si un service d’analyse est configuré. */
+  protected readonly importCvDisponible = signal(false);
   protected readonly profil = signal<Profil | null>(null);
   protected readonly enChargement = signal(true);
   protected readonly erreurChargement = signal<string | null>(null);
@@ -44,6 +77,8 @@ export class ParametresProfil implements OnDestroy {
   /** Photo en cours de recadrage, avant d'être retenue. */
   protected readonly photoARecadrer = signal<HTMLImageElement | null>(null);
   protected readonly formatPhoto = FORMAT_PHOTO_PROFIL;
+  protected readonly envoiRecherchePublique = signal(false);
+  protected readonly messageRecherchePublique = signal<MessageSection | null>(null);
   protected readonly envoiMotDePasse = signal(false);
   protected readonly messageMotDePasse = signal<MessageSection | null>(null);
   protected readonly afficherActuel = signal(false);
@@ -70,6 +105,21 @@ export class ParametresProfil implements OnDestroy {
 
   constructor() {
     this.charger();
+    this.importCv.disponibilite().subscribe({
+      next: (disponibilite) => this.importCvDisponible.set(disponibilite.disponible),
+      error: () => this.importCvDisponible.set(false)
+    });
+  }
+
+  /**
+   * Lien vers une section (#parcours, #formations…) : les sections n’existent qu’une fois le profil chargé,
+   * après le défilement automatique du routeur ; on y va donc une fois la page affichée.
+   */
+  private allerALaSection(): void {
+    const fragment = this.route.snapshot.fragment;
+    if (!fragment) return;
+    afterNextRender({ read: () => this.document.getElementById(fragment)?.scrollIntoView({ block: 'start' }) },
+      { injector: this.injector });
   }
 
   ngOnDestroy(): void {
@@ -84,10 +134,33 @@ export class ParametresProfil implements OnDestroy {
       next: (profil) => {
         this.profil.set(profil);
         this.enChargement.set(false);
+        this.allerALaSection();
       },
       error: () => {
         this.erreurChargement.set('Impossible de charger les paramètres du profil.');
         this.enChargement.set(false);
+      }
+    });
+  }
+
+  protected changerRecherchePublique(evenement: Event): void {
+    const caseACocher = evenement.target as HTMLInputElement;
+    const visible = caseACocher.checked;
+    this.envoiRecherchePublique.set(true);
+    this.messageRecherchePublique.set(null);
+    this.profilService.majRecherchePublique(visible).subscribe({
+      next: (profil) => {
+        this.profil.set(profil);
+        this.envoiRecherchePublique.set(false);
+        this.messageRecherchePublique.set({
+          type: 'succes',
+          texte: visible ? 'Vous apparaissez dans la recherche publique.' : 'Vous n’apparaissez plus dans la recherche publique.'
+        });
+      },
+      error: () => {
+        caseACocher.checked = !visible;
+        this.envoiRecherchePublique.set(false);
+        this.messageRecherchePublique.set({ type: 'erreur', texte: 'Le réglage n’a pas été enregistré. Réessayez.' });
       }
     });
   }

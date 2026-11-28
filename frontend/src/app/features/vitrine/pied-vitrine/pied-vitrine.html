@@ -1,0 +1,36 @@
+<footer class="pied">
+  <div class="grille">
+    <div class="presentation">
+      <p class="marque">
+        <img ngSrc="/images/logo-ept-104.png" alt="" width="46" height="46" />
+        <span>EPT Alumni</span>
+      </p>
+      <p class="description">
+        La plateforme officielle des diplômés, des étudiants et des partenaires de l’École Polytechnique de Thiès.
+      </p>
+      <app-liens-ecole />
+      <a class="site-ecole" [href]="siteEcole" target="_blank" rel="noopener noreferrer">
+        École Polytechnique de Thiès<span class="sr-only"> (nouvel onglet)</span>
+      </a>
+    </div>
+
+    @for (colonne of colonnes; track colonne.titre) {
+      <nav class="colonne" [attr.aria-label]="colonne.titre">
+        <h2>{{ colonne.titre }}</h2>
+        <ul>
+          @for (lien of colonne.liens; track lien.libelle) {
+            <li>
+              <a [routerLink]="lien.lien" [fragment]="lien.fragment">
+                {{ lien.libelle }}@if (lien.precision; as precision) {<span class="sr-only"> ({{ precision | lowercase }})</span>}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+  </div>
+
+  <p class="copyright">© {{ annee }} École Polytechnique de Thiès</p>
+  <!-- Décor : le texte de la devise est en CSS (::before). -->
+  <div class="devise" aria-hidden="true"></div>
+</footer>

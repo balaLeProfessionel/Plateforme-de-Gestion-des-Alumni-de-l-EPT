@@ -20,6 +20,7 @@ describe('ConsultationProfil', () => {
     obtenirProfil: ReturnType<typeof vi.fn>;
     listerExperiences: ReturnType<typeof vi.fn>;
     listerFormations: ReturnType<typeof vi.fn>;
+    lireCompetencesLangues: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -31,7 +32,8 @@ describe('ConsultationProfil', () => {
         ...profilPublic(), email: 'awa@example.com', telephone: null, dateNaissance: null
       })),
       listerExperiences: vi.fn().mockReturnValue(of([])),
-      listerFormations: vi.fn().mockReturnValue(of([]))
+      listerFormations: vi.fn().mockReturnValue(of([])),
+      lireCompetencesLangues: vi.fn().mockReturnValue(of({ competences: [], langues: [] }))
     };
 
     await TestBed.configureTestingModule({
@@ -60,6 +62,21 @@ describe('ConsultationProfil', () => {
     expect(fixture.nativeElement.querySelector('app-bouton-retour')?.textContent).toContain('Retour');
   });
 
+  it('élargit la tuile dont un mot ne tiendrait pas dans une tuile étroite', async () => {
+    service.obtenirProfilPublic.mockReturnValue(of({
+      ...profilPublic(), filiere: 'Génie Informatique', anneeSortie: 2024, villeResidence: 'Dakar Plateau'
+    }));
+    creerComposant();
+    await fixture.whenStable();
+
+    const tuiles = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.tuiles > div')];
+    const tuile = (libelle: string) => tuiles.find((t) => t.querySelector('dt')?.textContent?.includes(libelle));
+    expect(tuile('Filière')?.classList).toContain('large');
+    expect(tuile('Promotion')?.classList).not.toContain('large');
+    // Mots courts séparés par une espace : la tuile reste étroite.
+    expect(tuile('Lieu')?.classList).not.toContain('large');
+  });
+
   it('affiche les coordonnées privées et les états vides sur son propre profil', async () => {
     parametres.next(convertToParamMap({}));
     creerComposant();
@@ -69,8 +86,13 @@ describe('ConsultationProfil', () => {
     expect(service.obtenirProfil).toHaveBeenCalled();
     expect(contenu).toContain('Informations privées');
     expect(contenu).toContain('awa@example.com');
-    expect(contenu).toContain('Votre parcours est vide');
-    expect(fixture.nativeElement.querySelector('a[href="/profil/parametres#parcours"]')).not.toBeNull();
+    expect(contenu).toContain('Racontez votre parcours');
+    const etatVide = fixture.nativeElement.querySelector('app-parcours-vide') as HTMLElement;
+    expect(etatVide.querySelector('a[href="/profil/parametres#parcours"]')?.textContent).toContain('Ajouter une expérience');
+    expect(etatVide.querySelector('a[href="/profil/parametres#formations"]')?.textContent).toContain('Ajouter une formation');
+    const jauge = fixture.nativeElement.querySelector('app-completude-profil [role="progressbar"]') as HTMLElement;
+    expect(Number(jauge.getAttribute('aria-valuenow'))).toBeLessThan(100);
+    expect(fixture.nativeElement.querySelector('app-completude-profil')?.textContent).toContain('Ajouter une expérience');
     expect(fixture.nativeElement.querySelector('.modifier')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('app-bouton-retour')?.textContent).toContain('Retour');
   });
@@ -180,8 +202,9 @@ function profilPublic(): ProfilPublic {
     return {
       id: 'membre-1', nom: 'Diop', prenom: 'Awa', role: 'ALUMNI', statutCompte: 'ACTIF',
       bio: null, villeResidence: 'Thiès', posteActuel: null, lienLinkedin: null,
-      lienPortfolio: null, urlPhoto: null, filiere: null, anneeSortie: null,
-      experiences: [], formations: []
+      lienPortfolio: null, urlPhoto: null, filiere: null, classe: null, anneeSortie: null,
+      experiences: [], formations: [], situationActuelle: null, paysResidence: null,
+      competences: [], langues: []
     };
   }
 });

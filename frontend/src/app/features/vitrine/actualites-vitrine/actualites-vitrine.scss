@@ -1,0 +1,86 @@
+@use 'responsive' as *;
+@use '../vitrine' as *;
+
+:host { display: block; }
+
+// Prolonge le fond foncé des promotions, puis s'arrondit vers le bas.
+.actualites {
+  @include conteneur;
+  max-width: none;
+  // Remonte sous l'arrondi bas des promotions : le fond foncé continue sans couture.
+  margin-top: -2rem;
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+  border-radius: 0 0 2rem 2rem;
+  background: var(--ept-primary-dark);
+}
+
+.fond {
+  max-width: 73.5rem;
+  margin-inline: auto;
+  padding: 3.5rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--ept-bg);
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2rem;
+
+  > div { display: flex; flex-direction: column; gap: 1.125rem; min-width: 0; }
+  a { @include lien; }
+}
+
+h2 { @include titre-section; }
+.chapo { @include chapo; }
+
+.cartes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.375rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: var(--ept-surface);
+
+  &.une { background: var(--ept-sky-pale); }
+}
+
+time {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  color: var(--ept-primary-dark);
+  font: 800 4rem / 1 var(--ept-font-vitrine);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+
+  span { color: var(--ept-text-secondary); font: 600 1rem var(--ept-font-body); letter-spacing: 0; }
+}
+
+h3 {
+  margin: 1.5rem 0 0;
+  color: var(--ept-primary-dark);
+  font: 700 1.55rem / 1.12 var(--ept-font-vitrine);
+  text-wrap: balance;
+}
+
+p { margin: 0; color: var(--ept-text-secondary); font-size: 0.95rem; }
+
+@include a-partir-de(bureau) {
+  .actualites { margin-top: -3rem; padding-top: 3rem; padding-bottom: 8rem; border-radius: 0 0 3rem 3rem; }
+  .fond { padding: 5.5rem 4.5rem; border-radius: 3rem; }
+  .cartes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

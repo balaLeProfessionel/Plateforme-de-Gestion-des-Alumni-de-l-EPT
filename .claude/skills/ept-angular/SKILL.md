@@ -79,12 +79,19 @@ Le fichier contient le code de référence de chaque patron :
 
 ## Styles
 
+- **Responsive, mobile first** (nouvelles pages ; les anciennes seront migrées plus tard) : le style de base
+  vise le téléphone, puis `@use 'responsive' as *;` et `@include a-partir-de(tablette) { … }` (561 px) ou
+  `a-partir-de(bureau)` (861 px), `a-partir-de(large)` (1200 px). Paliers dans `src/styles/responsive/_points-rupture.scss` : jamais de
+  `@media (max-width: …)` ni de largeur en dur dans un composant ; un nouveau palier s'ajoute là, pas ailleurs.
+  Les règles restent dans la feuille du composant (pas de surcharge globale comme `styles/pages-mobile.scss`).
 - Jetons dans `src/styles.scss` : `--ept-primary` #014365, `--ept-primary-dark`, `--ept-primary-light`,
   `--ept-sky` (#73DBF2, focus et alumni), `--ept-gold` / `-light` / `-dark` (étudiants, « en attente »),
   `--ept-success` / `-light` / `-dark` (texte vert sur fond vert clair : toujours `-dark`), `--ept-error*`, `--ept-border`, `--ept-bg`, `--ept-text-secondary`.
 - Couleurs de rôle (bandeau des cartes) : étudiant or, alumni bleu ciel, visiteur gris,
   personnel bleu marine, organisme bleu foncé + liseré ciel.
-- Focus visible partout : `outline: 2px solid var(--ept-sky)`.
+- Focus visible partout : `outline: 2px solid var(--ept-focus-clair)` sur fond clair (le ciel n'y atteint que 1,6:1,
+  sous le 3:1 de WCAG 1.4.11) ; `var(--ept-sky)` seulement sur fond foncé (barre latérale).
+- Bord d'un champ de saisie : `var(--ept-border-champ)` (3,9:1) ; `--ept-border` (1,3:1) reste pour les cartes et séparateurs.
 - Budget : 6 kB d'avertissement, **8 kB d'erreur** par feuille de composant → rester compact,
   découper le composant plutôt que dépasser.
 - Anti-débordement : `minmax(0, 1fr)` au lieu de `1fr`, `min-width: 0` sur les enfants flex/grid,

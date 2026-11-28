@@ -1,0 +1,52 @@
+@if (affichee) {
+  <section id="promotions" class="promotions" aria-labelledby="titre-promotions">
+    <div class="entete">
+      <div>
+        <h2 id="titre-promotions">Plus de cinquante ans de promotions.</h2>
+        <p class="chapo">Depuis 1973, chaque promotion laisse sa photo. Faites défiler pour remonter le temps.</p>
+      </div>
+      <div class="actions">
+        <button class="fleche" type="button" aria-label="Photos précédentes" aria-controls="pellicule-promotions"
+          [attr.aria-disabled]="auDebut()" (click)="defiler(-1)">
+          <i class="pi pi-arrow-left" aria-hidden="true"></i>
+        </button>
+        <button class="fleche" type="button" aria-label="Photos suivantes" aria-controls="pellicule-promotions"
+          [attr.aria-disabled]="aLaFin()" (click)="defiler(1)">
+          <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </button>
+        <a class="bouton" routerLink="/annuaire-diplomes">Retrouver ma promotion</a>
+      </div>
+    </div>
+
+    <ul #pellicule id="pellicule-promotions" class="pellicule" tabindex="0" aria-label="Photos des promotions, à faire défiler horizontalement"
+      (scroll)="mesurer()">
+      @for (photo of photos; track photo.src) {
+        <li>
+          <figure>
+            <span class="cadre" [class]="photo.forme">
+              <img [ngSrc]="photo.src" [alt]="photo.alt" fill sizes="(min-width: 861px) 35vw, 80vw"
+                [style.object-position]="photo.cadrage" />
+            </span>
+            @if (photo.legende; as legende) { <figcaption>{{ legende }}</figcaption> }
+          </figure>
+        </li>
+      }
+    </ul>
+
+    <div class="chiffres">
+      <dl>
+        @for (chiffre of chiffres; track chiffre.libelle) {
+          <div>
+            <dt>{{ chiffre.libelle }}</dt>
+            <dd>
+              @if (chiffre.annee) { {{ chiffre.valeur }} } @else { {{ chiffre.valeur | number }} }
+            </dd>
+          </div>
+        }
+      </dl>
+      @if (provisoires.length) {
+        <p class="note">Nombres de {{ provisoires.join(' et de ') }} provisoires, à confirmer par l’école avant la mise en ligne.</p>
+      }
+    </div>
+  </section>
+}

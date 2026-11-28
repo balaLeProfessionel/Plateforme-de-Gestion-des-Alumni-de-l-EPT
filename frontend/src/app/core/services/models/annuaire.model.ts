@@ -1,6 +1,6 @@
 export type RoleAnnuaire = 'ETUDIANT' | 'ALUMNI' | 'PERSONNEL' | 'VISITEUR' | 'ORGANISME';
 export type TypeMembreAnnuaire = RoleAnnuaire | 'TOUS';
-export type TriAnnuaire = 'ALPHABETIQUE' | 'PROMOTION_DESC';
+export type TriAnnuaire = 'PROFILS_COMPLETS' | 'ALPHABETIQUE' | 'PROMOTION_DESC';
 
 export interface AnnuaireMembre {
   id: string;
@@ -17,6 +17,14 @@ export interface AnnuaireMembre {
   typeOrganisme: string | null;
   /** Absent quand le membre ne propose pas de mentorat. */
   mentor?: 'DISPONIBLE' | 'INDISPONIBLE' | null;
+}
+
+/** Ce que la recherche publique renvoie : ni identifiant, ni photo, ni coordonnées. */
+export interface DiplomePublic {
+  prenom: string | null;
+  nom: string;
+  promotion: number | null;
+  filiere: string | null;
 }
 
 export interface PageAnnuaire {

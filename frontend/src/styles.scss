@@ -1,4 +1,5 @@
 @use './styles/pages-mobile';
+@use './styles/champ-fichier' as *;
 
 @import 'primeicons/primeicons.css';
 
@@ -6,10 +7,13 @@
   // ===== Typographie =====
   --ept-font-heading: 'Space Grotesk', system-ui, sans-serif;
   --ept-font-body: 'Inter', system-ui, sans-serif;
+  // Titres des pages publiques seulement (page d'accueil, en-tête et pied publics).
+  --ept-font-vitrine: 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
 
   // Fond et surfaces
   --ept-bg: #F8F9FA;
   --ept-surface: #FFFFFF;
+  --ept-squelette: #EDF1F3; // fond des squelettes de chargement
 
   // Bleu foncé — couleur principale (texte, boutons, en-têtes)
   --ept-primary: #014365;
@@ -22,6 +26,8 @@
   --ept-sky: #73DBF2;
   --ept-sky-text-on: var(--ept-primary);   // texte à utiliser SUR un fond ciel
   --ept-sky-on-dark: var(--ept-sky);       // couleur à utiliser comme texte SUR fond foncé
+  --ept-focus-clair: var(--ept-primary);   // anneau de focus sur fond clair : le ciel n'y atteint que 1,6:1
+  --ept-sky-pale: #DCF2F9;                 // grandes surfaces claires de la page d'accueil
 
   // Doré premium — badges, éléments valorisants
   --ept-gold: #A9782F;
@@ -43,15 +49,36 @@
   --ept-text-secondary: #536C7D;   // ≥ 4.5:1 sur blanc, --ept-bg, --ept-primary-light et --ept-gold-light
   --ept-text-on-dark: #FFFFFF;
   --ept-border: #E0E5E9;
+  --ept-border-champ: #748391;   // bord des champs de saisie : 3,9:1 sur blanc (WCAG 1.4.11), --ept-border n’atteint que 1,3:1
 
-  // Rayons et ombres
-  --ept-radius: 12px;
+  // Rayons : une seule échelle, arrondie, pour toute la plateforme.
+  // sm : champs, boutons, messages · base : cartes, panneaux, menus · lg : fenêtres de dialogue.
+  // Les pastilles gardent 999px et les avatars 50%.
   --ept-radius-sm: 10px;
+  --ept-radius: 14px;
+  --ept-radius-lg: 18px;
+  // Ombres
   --ept-shadow: 0 2px 8px rgba(1, 67, 101, 0.08);
+  --ept-ombre-vitrine: 0 18px 50px -18px rgba(1, 67, 101, 0.28);
 }
 
 * {
   box-sizing: border-box;
+}
+
+/*
+ * Barres de défilement de tout le site : un fin trait arrondi, sans flèches ni rail (même style que la messagerie).
+ * Chrome, Edge et Safari passent par ::-webkit-scrollbar ; Firefox par la barre fine native. On ne donne pas
+ * `scrollbar-width` à Chrome : il ignorerait alors ::-webkit-scrollbar et garderait ses flèches.
+ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--ept-border); }
+::-webkit-scrollbar-thumb:hover { background: var(--ept-text-secondary); }
+
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--ept-border) transparent; }
 }
 
 .marque-obligatoire {
@@ -144,7 +171,7 @@ app-consultation-profil .lien-parcours {
 }
 
 app-consultation-profil .lien-parcours:focus-visible {
-  outline: 3px solid var(--ept-sky);
+  outline: 3px solid var(--ept-focus-clair);
   outline-offset: 3px;
 }
 
@@ -169,5 +196,26 @@ app-consultation-profil .indicateur-detail {
 .carte-cliquable { position: relative; }
 .carte-cliquable .lien-etire::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .carte-cliquable .lien-etire:focus-visible { outline: none; }
-.carte-cliquable:has(.lien-etire:focus-visible) { outline: 3px solid var(--ept-sky); outline-offset: 3px; }
+.carte-cliquable:has(.lien-etire:focus-visible) { outline: 3px solid var(--ept-focus-clair); outline-offset: 3px; }
 .carte-cliquable :is(button, a:not(.lien-etire), input, select, textarea, label, summary) { position: relative; z-index: 2; }
+
+/* Tout nouveau champ fichier prend l'habillage commun ; un champ caché derrière un bouton (.fichier-cache) n'est pas concerné. */
+input[type='file']:not(.fichier-cache) { @include champ-fichier; }
+
+/*
+ * Espace membre sous 761 px : l’en-tête mobile (collant, 4 rem) et la barre du bas (fixe, 3,6 rem + marge)
+ * couvrent le haut et le bas de la page. Un élément qui reçoit le focus défile hors de ces zones (WCAG 2.4.11).
+ * Même palier que espace-membre.scss et navigation-mobile.scss.
+ */
+@media (max-width: 760px) {
+  html:has(.espace-membre) {
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+// Edge ajoute son propre bouton « afficher le mot de passe » : on garde seulement le nôtre.
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}

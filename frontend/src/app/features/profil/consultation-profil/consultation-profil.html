@@ -14,12 +14,15 @@
       <p>{{ messageErreur() }}</p>
     </section>
   } @else if (profil(); as membre) {
+    @if (depuisCv && estMonProfil()) {
+      <app-bandeau-profil-cv />
+    }
     <!-- Carte de visite : qui c’est, ce qu’on peut faire, l’essentiel en chiffres. -->
     <header class="carte" [attr.data-role]="membre.role">
       <div class="bandeau" aria-hidden="true"></div>
       <div class="corps">
-        <app-avatar-membre class="avatar" [urlPhoto]="membre.urlPhoto" [prenom]="membre.prenom" [nom]="membre.nom"
-          [roleMembre]="membre.role" [taille]="7.5" [libelle]="membre.urlPhoto ? 'Photo de ' + membre.prenom + ' ' + membre.nom : null" />
+        <app-photo-profil class="avatar" [urlPhoto]="membre.urlPhoto" [prenom]="membre.prenom" [nom]="membre.nom"
+          [roleMembre]="membre.role" [modifiable]="estMonProfil()" (modifiee)="photoModifiee($event)" />
 
         <div class="identite">
           <div class="ligne-nom">
@@ -41,6 +44,15 @@
             <a class="action principale modifier" routerLink="/profil/parametres">
               <i class="pi pi-pencil" aria-hidden="true"></i>Modifier mon profil
             </a>
+            @if (membre.role !== 'VISITEUR') {
+              <a class="action" routerLink="/profil/mise-a-jour-cv">
+                <i class="pi pi-file-import" aria-hidden="true"></i>Mettre à jour avec un CV
+              </a>
+            }
+          } @else {
+            <button type="button" class="action principale" [disabled]="ouvertureMessagerie()" (click)="ecrire(membre.id)">
+              <i class="pi pi-comments" aria-hidden="true"></i>Envoyer un message
+            </button>
           }
           @if (membre.lienLinkedin) {
             <a class="action" [href]="membre.lienLinkedin" target="_blank" rel="noopener noreferrer">
@@ -57,13 +69,14 @@
             {{ lienCopie() ? 'Lien copié' : 'Copier le lien' }}
           </button>
           <span class="sr-only" role="status">{{ lienCopie() ? 'Le lien du profil a été copié.' : '' }}</span>
+          @if (erreurMessagerie()) { <p class="erreur-messagerie" role="alert">{{ erreurMessagerie() }}</p> }
         </div>
       </div>
 
       @if (tuiles().length) {
         <dl class="tuiles">
           @for (tuile of tuiles(); track tuile.libelle) {
-            <div [class.large]="tuile.valeur.length > 18"><dt><i [class]="'pi ' + tuile.icone" aria-hidden="true"></i>{{ tuile.libelle }}</dt><dd>{{ tuile.valeur }}</dd></div>
+            <div [class.large]="tuile.large"><dt><i [class]="'pi ' + tuile.icone" aria-hidden="true"></i>{{ tuile.libelle }}</dt><dd>{{ tuile.valeur }}</dd></div>
           }
         </dl>
       }
@@ -72,6 +85,9 @@
     <div class="grille-profil">
       <!-- Avant le parcours dans l’ordre de lecture (et sur mobile) ; à droite sur grand écran. -->
       <aside class="colonne-laterale" aria-label="Mentorat et informations complémentaires">
+        @if (estMonProfil() && etapesCompletude(); as etapes) {
+          @if (etapes.some(nonFaite)) { <app-completude-profil [etapes]="etapes" /> }
+        }
         @if (participeAuMentorat(membre.role)) {
           <app-offre-mentorat-profil [utilisateurId]="membre.id" [estMonProfil]="estMonProfil()" />
         }
@@ -99,6 +115,36 @@
           </section>
         }
 
+        @if (membre.competences.length || membre.langues.length) {
+          <section class="section-profil" aria-labelledby="titre-competences">
+            <div class="titre-section">
+              <h2 id="titre-competences">Compétences et langues</h2>
+              @if (estMonProfil()) {
+                <span class="liens-gestion">
+                  <a routerLink="/profil/parametres" fragment="competences">Modifier</a>
+                </span>
+              }
+            </div>
+            @if (membre.competences.length) {
+              <ul class="etiquettes" aria-label="Compétences">
+                @for (competence of membre.competences; track competence) {
+                  <li>{{ competence }}</li>
+                }
+              </ul>
+            }
+            @if (membre.langues.length) {
+              <ul class="langues" aria-label="Langues">
+                @for (langue of membre.langues; track langue.code) {
+                  <li>
+                    <span class="nom-langue">{{ nomLangue(langue.code) }}</span>
+                    @if (langue.niveau) { <span class="niveau-langue">{{ libelleNiveau(langue.niveau) }}</span> }
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        }
+
         @if (parcours().length || estMonProfil()) {
           <section class="section-profil parcours" aria-labelledby="titre-parcours">
             <div class="titre-section">
@@ -114,7 +160,7 @@
             @if (parcours().length) {
               <app-frise-parcours [elements]="parcours()" (ouverture)="ouvrirDepuisFrise()" />
             } @else {
-              <p class="etat-vide">Votre parcours est vide : ajoutez vos expériences et vos formations pour le faire apparaître ici.</p>
+              <app-parcours-vide />
             }
           </section>
         }

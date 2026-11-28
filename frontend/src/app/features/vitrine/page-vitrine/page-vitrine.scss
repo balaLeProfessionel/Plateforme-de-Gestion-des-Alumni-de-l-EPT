@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--ept-bg);
+  color: var(--ept-primary-dark);
+}
+
+main:focus { outline: none; }

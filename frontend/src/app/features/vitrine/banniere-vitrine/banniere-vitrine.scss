@@ -1,0 +1,162 @@
+@use 'responsive' as *;
+@use '../vitrine' as *;
+
+:host { display: block; }
+
+.sr-only { @include sr-only; }
+
+.banniere {
+  @include conteneur;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding-block: 2.75rem 4.5rem;
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ept-primary-dark);
+  // Plafond à 4.95rem : au-delà, « Les diplômés de » ne tient plus sur une ligne de la colonne.
+  font: 800 clamp(2.375rem, 5.5vw, 4.95rem) / 0.95 var(--ept-font-vitrine);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  // Coupure des mots seulement là où « Polytechnique » ne tiendrait pas sur une ligne.
+  hyphens: auto;
+
+  @include a-partir-de(tablette) { hyphens: manual; }
+}
+
+.chapo { @include chapo; font-size: 1.2rem; max-width: 48ch; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.principal { @include bouton-bleu; }
+.secondaire { @include bouton-contour; }
+
+.principal,
+.secondaire { min-height: 3.25rem; padding-inline: 1.5rem; }
+
+// Trois photos en arches, posées sur un disque bleu pâle.
+.arches {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 8%;
+    top: 10%;
+    width: 84%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ept-sky-pale);
+  }
+}
+
+.arche {
+  @include arche;
+  @include cadre-photo;
+  width: 100%;
+  box-shadow: var(--ept-ombre-vitrine);
+}
+
+.arche-1 { aspect-ratio: 3 / 5; margin-bottom: 3.5rem; }
+.arche-2 { aspect-ratio: 3 / 5.5; }
+.arche-3 { aspect-ratio: 3 / 4.4; margin-bottom: 7rem; }
+
+.devise {
+  position: absolute;
+  right: 0;
+  top: -9%;
+  z-index: 2;
+  width: 6.5rem;
+  height: 6.5rem;
+
+  circle { fill: var(--ept-primary-dark); }
+  .centre { fill: var(--ept-sky); }
+  text { fill: var(--ept-text-on-dark); font: 600 11.5px var(--ept-font-body); }
+}
+
+.pastille {
+  position: absolute;
+  left: 0;
+  bottom: 0.625rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0.875rem 1.25rem 0.875rem 0.875rem;
+  border-radius: 1.375rem;
+  background: var(--ept-surface);
+  box-shadow: var(--ept-ombre-vitrine);
+
+  strong { display: block; color: var(--ept-primary-dark); font: 800 1.5rem / 1.1 var(--ept-font-vitrine); font-variant-numeric: tabular-nums; }
+  small { display: block; color: var(--ept-text-secondary); font-size: 0.8125rem; }
+}
+
+.tetes {
+  display: flex;
+
+  span {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: -0.875rem;
+    overflow: hidden;
+    border: 3px solid var(--ept-surface);
+    border-radius: 50%;
+
+    &:first-child { margin-left: 0; }
+  }
+
+  img { object-fit: cover; }
+}
+
+// Une seule entrée orchestrée : les arches montent, puis les pastilles se posent.
+@media (prefers-reduced-motion: no-preference) {
+  .arche { animation: monte 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .arche-2 { animation-delay: 0.12s; }
+  .arche-3 { animation-delay: 0.24s; }
+  .pastille { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards; }
+  // Un seul tour : un mouvement de plus de 5 s sans fin demanderait un bouton pause (WCAG 2.2.2).
+  .devise { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards, tourne 4.5s cubic-bezier(0.4, 0, 0.2, 1) 1.3s; }
+}
+
+@keyframes monte { from { transform: translateY(4.5rem); } }
+@keyframes pose { from { transform: scale(0.6); } }
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+@include a-partir-de(tablette) {
+  .devise { width: 7.25rem; height: 7.25rem; right: -2%; }
+  .pastille { left: -1.75rem; }
+}
+
+@include a-partir-de(bureau) {
+  .banniere {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: 4rem;
+    padding-block: 4.5rem 7rem;
+  }
+
+  .arches { gap: 1rem; }
+}
+
+@include a-partir-de(large) {
+  .devise { width: 8.625rem; height: 8.625rem; }
+}

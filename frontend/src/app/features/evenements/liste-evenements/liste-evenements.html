@@ -1,6 +1,4 @@
 <div class="evenements-page">
-  <app-fil-ariane [etapes]="[{ libelle: 'Accueil', lien: '/accueil' }, { libelle: 'Événements' }]" />
-
   <header class="entete-evenements">
     <div>
       <h1>Événements</h1>
@@ -11,17 +9,9 @@
     </a>
   </header>
 
+  <app-onglets libelle="Afficher les événements" [onglets]="vues()" [fusionner]="true" />
+
   <div class="barre-evenements">
-    <div class="filtre-proprietaire" role="group" aria-label="Afficher les événements">
-      <button type="button" [attr.aria-pressed]="!mesEvenements()" (click)="changerVue(false)">
-        <i class="pi pi-globe" aria-hidden="true"></i>Tous les événements
-      </button>
-      <button type="button" [attr.aria-pressed]="mesEvenements()" (click)="changerVue(true)">
-        <i class="pi pi-user" aria-hidden="true"></i>Mes événements
-      </button>
-    </div>
-
-
     <app-filtres-evenements [filtres]="filtres()" [periode]="periode()"
       (modifies)="appliquerFiltres($event)" (periodeChoisie)="changerPeriode($event)" (effaces)="effacerFiltres()" />
   </div>
@@ -148,26 +138,7 @@
       </ul>
 
       @if (resultat.totalPages > 1) {
-        <nav class="pagination-evenements" aria-label="Pagination des événements">
-          <button type="button" (click)="changerPage(resultat.page - 1)"
-            [disabled]="resultat.page === 0" aria-label="Page précédente">
-            <i class="pi pi-chevron-left" aria-hidden="true"></i>
-          </button>
-          @for (numero of pagesVisibles(); track $index) {
-            @if (numero === 'ellipsis') {
-              <span class="ellipse" aria-hidden="true">…</span>
-            } @else {
-              <button type="button" (click)="changerPage(numero)"
-                [class.page-active]="numero === resultat.page"
-                [attr.aria-current]="numero === resultat.page ? 'page' : null"
-                [attr.aria-label]="'Page ' + (numero + 1)">{{ numero + 1 }}</button>
-            }
-          }
-          <button type="button" (click)="changerPage(resultat.page + 1)"
-            [disabled]="resultat.page + 1 >= resultat.totalPages" aria-label="Page suivante">
-            <i class="pi pi-chevron-right" aria-hidden="true"></i>
-          </button>
-        </nav>
+        <app-pagination-evenements [page]="resultat.page" [totalPages]="resultat.totalPages" (changer)="changerPage($event)" />
       }
     }
   </section>

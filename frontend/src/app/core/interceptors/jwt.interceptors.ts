@@ -12,9 +12,11 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  // On n'ajoute pas de token aux appels d'authentification eux-mêmes
+  // On n'ajoute pas de token aux appels d'authentification eux-mêmes.
+  // La liaison Google (/api/auth/google/liaison) agit sur le compte connecté : elle garde le sien.
   const estAppelAuth =
     req.url.includes('/api/auth/login') ||
+    (req.url.includes('/api/auth/google') && !req.url.includes('/api/auth/google/liaison')) ||
     req.url.includes('/api/auth/mot-de-passe-oublie') ||
     req.url.includes('/api/auth/reinitialiser-mot-de-passe') ||
     req.url.includes('/api/auth/register') ||
@@ -60,6 +62,11 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
             // Le rafraîchissement a échoué : session vraiment expirée, on déconnecte
             rafraichissementEnCours = false;
             authService.logout();
+            // Route publique (inscription, vitrine) : la page reste utilisable sans compte,
+            // on rejoue la requête sans jeton au lieu d'envoyer vers la connexion
+            if (req.url.includes('/api/public/')) {
+              return next(req);
+            }
             router.navigate(['/connexion']);
             return throwError(() => erreurRefresh);
           })

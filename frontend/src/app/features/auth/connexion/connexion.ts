@@ -1,20 +1,22 @@
-import { DOCUMENT, NgOptimizedImage } from '@angular/common';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { DecimalPipe, DOCUMENT, NgOptimizedImage } from '@angular/common';
+import { Component, DestroyRef, ElementRef, Injector, inject, signal } from '@angular/core';
 import { AuthService } from '../../../core/services/auth/auth-service';
+import { CHIFFRES_CLES } from '../../vitrine/contenu-vitrine';
 import { Router, RouterLink } from '@angular/router';
 import { email, form, required, FormField } from '@angular/forms/signals';
-
-import { InputTextModule } from 'primeng/inputtext';
-import { PasswordModule } from 'primeng/password';
-import { MessageModule } from 'primeng/message';
+import { AuthResponse } from '../../../core/services/models/auth-response.model';
+import { ChampFormulaire } from '../../../shared/formulaires/champ-formulaire/champ-formulaire';
+import { focaliserPremiereErreur } from '../../../shared/formulaires/focus-premiere-erreur';
+import { BoutonGoogle } from '../bouton-google/bouton-google';
 
 @Component({
   selector: 'app-connexion',
-  imports: [NgOptimizedImage, FormField, InputTextModule, PasswordModule, MessageModule, RouterLink],
+  imports: [DecimalPipe, NgOptimizedImage, FormField, ChampFormulaire, RouterLink, BoutonGoogle],
   templateUrl: './connexion.html',
   styleUrl: './connexion.scss',
 })
 export class Connexion {
+  protected readonly chiffres = CHIFFRES_CLES;
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   /** Complément du `@media (max-width: 900px)` qui masque le panneau de marque dans connexion.scss. */
@@ -45,10 +47,24 @@ export class Connexion {
   protected readonly messageErreur = signal<string | null>(history.state?.erreur ?? null);
   protected readonly messageSucces = signal<string | null>(history.state?.message ?? null);
   protected readonly afficherMdp = signal(false);
+  private readonly injector = inject(Injector);
+  private readonly hote = inject<ElementRef<HTMLElement>>(ElementRef);
+  // L'utilisateur a déjà essayé de se connecter : toutes les erreurs s'affichent
+  private readonly tentee = signal(false);
 
-  seConnecter() {
+  /** Erreur affichée après une saisie quittée ou un essai de connexion, pas à l'arrivée. */
+  protected erreur(nom: 'email' | 'password'): string | null {
+    const champ = this.formulaire[nom]();
+    const montrer = (champ.touched() && champ.dirty()) || this.tentee();
+    return montrer && champ.invalid() ? (champ.errors()[0]?.message ?? null) : null;
+  }
+
+  /** Soumission du formulaire : le bouton comme la touche Entrée dans un champ. */
+  seConnecter(evenement?: Event) {
+    evenement?.preventDefault();
+    this.tentee.set(true);
     if (this.formulaire().invalid()) {
-      this.formulaire().markAsTouched();
+      focaliserPremiereErreur(this.hote.nativeElement, this.injector);
       return;
     }
 
@@ -60,9 +76,7 @@ export class Connexion {
     this.authService.login(email, password).subscribe({
       next: (utilisateur) => {
         this.enChargement.set(false);
-        this.router.navigate([
-          utilisateur.doitChangerMotDePasse ? '/premiere-connexion' : '/accueil'
-        ]);
+        this.ouvrirEspace(utilisateur);
       },
       error: (err) => {
         this.enChargement.set(false);
@@ -70,5 +84,21 @@ export class Connexion {
         this.messageErreur.set(msg);
       }
     })
+  }
+
+  /** Après une connexion par mot de passe ou avec Google. */
+  protected ouvrirEspace(utilisateur: AuthResponse) {
+    this.messageErreur.set(null);
+    this.router.navigate([utilisateur.doitChangerMotDePasse ? '/premiere-connexion' : '/accueil']);
+  }
+
+  /** Adresse Google sans compte : on poursuit par l’inscription, pré-remplie avec ce que Google sait. */
+  protected inscrireAvecGoogle() {
+    void this.router.navigate(['/inscription']);
+  }
+
+  protected erreurGoogle(message: string) {
+    this.messageSucces.set(null);
+    this.messageErreur.set(message);
   }
 }

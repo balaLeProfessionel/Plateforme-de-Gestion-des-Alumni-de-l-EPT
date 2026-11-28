@@ -19,5 +19,9 @@ public record ProfilResponse(
     String telephone,
     LocalDate dateNaissance,
     String filiere,
-    Integer anneeSortie
+    String classe,
+    Integer anneeSortie,
+    boolean recherchePublique,
+    String situationActuelle,
+    String paysResidence
 ) {}

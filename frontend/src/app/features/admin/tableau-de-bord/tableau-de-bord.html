@@ -22,7 +22,7 @@
               }
             } @else {
               <strong>Aucune inscription à examiner</strong>
-              <small>Toutes les inscriptions ont été traitées.</small>
+              <small>Les inscriptions à vérifier apparaîtront ici.</small>
             }
           </span>
           @if (t.aTraiter.inscriptionsEnAttente > 0) {
@@ -30,11 +30,34 @@
           }
           <i class="pi pi-arrow-right" aria-hidden="true"></i>
         </a>
-        <div class="file a-venir">
-          <i class="pi pi-flag" aria-hidden="true"></i>
-          <span><strong>Signalements et offres à modérer</strong>
-            <small>Arriveront avec les modules Actualités et Offres d’emploi.</small></span>
-        </div>
+        @if (superAdministrateur() && t.aTraiter.superAdministrateursActifs <= 1) {
+          <a class="file urgente seul-admin" routerLink="/admin/comptes/nouveau" [queryParams]="{ role: 'ADMIN' }">
+            <i class="pi pi-key" aria-hidden="true"></i>
+            <span>
+              <strong>Un seul super administrateur</strong>
+              <small>Si ce compte perd son accès, personne ne pourra plus gérer les administrateurs. Nommez un second super administrateur.</small>
+            </span>
+            <i class="pi pi-arrow-right" aria-hidden="true"></i>
+          </a>
+        }
+        @if (moderateurOffres()) {
+          <a class="file" routerLink="/admin/offres-emploi" [class.urgente]="t.aTraiter.offresEmploiAModerer > 0">
+            <i class="pi pi-megaphone" aria-hidden="true"></i>
+            <span>
+              @if (t.aTraiter.offresEmploiAModerer > 0) {
+                <strong>{{ t.aTraiter.offresEmploiAModerer > 1 ? 'Offres d’emploi' : 'Offre d’emploi' }} à modérer</strong>
+                <small>À vérifier avant publication, ou signalées par les membres.</small>
+              } @else {
+                <strong>Aucune offre d’emploi à modérer</strong>
+                <small>Les offres à vérifier et les offres signalées apparaîtront ici.</small>
+              }
+            </span>
+            @if (t.aTraiter.offresEmploiAModerer > 0) {
+              <span class="nombre">{{ t.aTraiter.offresEmploiAModerer }}<span class="sr-only"> à modérer</span></span>
+            }
+            <i class="pi pi-arrow-right" aria-hidden="true"></i>
+          </a>
+        }
         <div class="file a-venir">
           <i class="pi pi-linkedin" aria-hidden="true"></i>
           <span><strong>Propositions LinkedIn</strong>

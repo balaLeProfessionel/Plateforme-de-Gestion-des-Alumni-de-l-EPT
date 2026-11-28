@@ -3,8 +3,9 @@ import { computed, inject, Service, signal } from '@angular/core';
 import { AuthResponse } from '../models/auth-response.model';
 import { tap } from 'rxjs';
 import { InscriptionResponse } from '../models/InscriptionResponse';
+import { LiaisonGoogle } from '../models/liaison-google.model';
 import { Profil } from '../models/profil.model';
-import { PermissionAdmin, TOUTES_LES_PERMISSIONS } from '../models/admin.model';
+import { PERMISSIONS_ANCIENNE_SESSION, PermissionAdmin } from '../models/admin.model';
 
 @Service()
 export class AuthService {
@@ -21,9 +22,9 @@ export class AuthService {
   /** Vrai si le compte a cette permission d’administration (voir PermissionAdmin côté serveur). */
   aPermission(permission: PermissionAdmin): boolean {
     const utilisateur = this.utilisateurSignal();
-    // Une session ouverte avant l’ajout des permissions ne les porte pas : on les déduit du rôle
-    // le temps que resynchroniser() les relise.
-    const permissions = utilisateur?.permissions ?? (utilisateur?.role === 'ADMIN' ? TOUTES_LES_PERMISSIONS : []);
+    // Une session ouverte avant l’ajout des permissions ne les porte pas : on lui prête celles qu’avait alors tout
+    // administrateur, le temps que resynchroniser() relise les vraies.
+    const permissions = utilisateur?.permissions ?? (utilisateur?.role === 'ADMIN' ? PERMISSIONS_ANCIENNE_SESSION : []);
     return permissions.includes(permission);
   }
 
@@ -53,6 +54,40 @@ export class AuthService {
     return this.http
       .post<AuthResponse>('/api/auth/login', { email, password })
       .pipe(tap((response) => this.stocker(response)));
+  }
+
+  /** Inscription avec Google : l'adresse vient du jeton, le serveur ouvre directement la session. */
+  inscriptionGoogle(donnees: Record<string, unknown>) {
+    return this.http
+      .post<AuthResponse>('/api/auth/google/inscription', donnees)
+      .pipe(tap((response) => this.stocker(response)));
+  }
+
+  /** Connexion avec le jeton d'identité renvoyé par le bouton Google (404 « COMPTE_INCONNU » sans compte). */
+  connexionGoogle(credential: string) {
+    return this.http
+      .post<AuthResponse>('/api/auth/google', { credential })
+      .pipe(tap((response) => this.stocker(response)));
+  }
+
+  /** Compte Google lié au compte connecté (paramètres). */
+  liaisonGoogle() {
+    return this.http.get<LiaisonGoogle>('/api/auth/google/liaison');
+  }
+
+  /** Lie le compte Google choisi ; 409 « ADRESSE_DEJA_LIEE » s'il est déjà lié à un autre compte. */
+  lierGoogle(credential: string) {
+    return this.http.post<LiaisonGoogle>('/api/auth/google/liaison', { credential });
+  }
+
+  /** Délie Google ; 409 « MOT_DE_PASSE_REQUIS » sans mot de passe connu. */
+  delierGoogle() {
+    return this.http.delete<LiaisonGoogle>('/api/auth/google/liaison');
+  }
+
+  /** Identifiant client du bouton Google ; `null` quand la connexion Google n'est pas configurée. */
+  configurationGoogle() {
+    return this.http.get<{ clientId: string | null }>('/api/auth/google/configuration');
   }
 
   demanderReinitialisation(email: string) {
@@ -109,10 +144,12 @@ export class AuthService {
     return this.http.post<AuthResponse>('/api/auth/refresh', { refreshToken: refresh });
   }
 
-  changerMotDePasseInitial(nouveauMotDePasse: string) {
+  /** Prénom et nom ne sont pris en compte que pour un compte d’administration, qui n’a pas de profil de membre. */
+  changerMotDePasseInitial(nouveauMotDePasse: string, identite?: { prenom: string; nom: string }) {
     return this.http.post<AuthResponse>('/api/auth/changer-mot-de-passe-initial', {
       nouveauMotDePasse,
-      refreshToken: this.getRefreshToken() ?? ''
+      refreshToken: this.getRefreshToken() ?? '',
+      ...identite
     }).pipe(tap((response) => this.stocker(response)));
   }
 
