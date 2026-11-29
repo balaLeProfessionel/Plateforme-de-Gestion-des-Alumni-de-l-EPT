@@ -14,8 +14,8 @@
   @if (liens().length) {
     <p class="titre-panneau">Rubriques</p>
     @for (lien of liens(); track lien.route) {
-      <a [routerLink]="lien.route" routerLinkActive="actif" ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="{ exact: lien.exact ?? false }" (click)="fermer()">
+      <a [routerLink]="lien.route" [queryParams]="lien.queryParams" routerLinkActive="actif" ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="lien.exact ? { exact: true } : { paths: 'subset', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }" (click)="fermer()">
         <i class="pi" [class]="'pi ' + lien.icone" aria-hidden="true"></i>{{ lien.libelle }}
         @if (lien.compteur) {
           <span class="compteur" aria-hidden="true">{{ lien.compteur }}</span>

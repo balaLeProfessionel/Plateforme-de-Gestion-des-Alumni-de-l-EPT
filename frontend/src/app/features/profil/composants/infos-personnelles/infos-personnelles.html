@@ -78,15 +78,30 @@
 
   <div class="ligne-double">
     <div class="champ">
-      <label for="genre">Genre</label>
+      <label for="genre">Genre <span class="marque-obligatoire" aria-hidden="true">*</span></label>
       <select id="genre" class="select-ept" [formField]="formulaire.genre" aria-describedby="aide-genre">
-        <option value="">Non renseigné</option>
+        <option value="" disabled hidden selected>Choisir</option>
         @for (g of genres; track g.valeur) {
           <option [value]="g.valeur">{{ g.libelle }}</option>
         }
       </select>
-      <small id="aide-genre" class="aide-genre">Facultatif et privé : il n’apparaît pas sur votre profil et sert
-        seulement aux statistiques de parité de l’école.</small>
+      @if (formulaire.genre().touched() && formulaire.genre().invalid()) {
+        <small class="erreur-champ">{{ formulaire.genre().errors()[0]?.message }}</small>
+      }
+      <small id="aide-genre" class="aide-genre">N’apparaît pas sur votre profil.</small>
+    </div>
+    <div class="champ">
+      <label for="nationalite">Nationalité <span class="marque-obligatoire" aria-hidden="true">*</span></label>
+      <select id="nationalite" class="select-ept" [formField]="formulaire.nationalite" aria-describedby="aide-nationalite">
+        <option value="" disabled hidden selected>Choisir</option>
+        @for (p of pays; track p.code) {
+          <option [value]="p.code">{{ p.nom }}</option>
+        }
+      </select>
+      @if (formulaire.nationalite().touched() && formulaire.nationalite().invalid()) {
+        <small class="erreur-champ">{{ formulaire.nationalite().errors()[0]?.message }}</small>
+      }
+      <small id="aide-nationalite" class="aide-genre">N’apparaît pas sur votre profil.</small>
     </div>
   </div>
 

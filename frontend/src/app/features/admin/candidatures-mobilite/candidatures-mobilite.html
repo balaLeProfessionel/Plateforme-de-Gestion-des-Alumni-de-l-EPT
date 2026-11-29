@@ -62,7 +62,7 @@
                 <div class="champ">
                   <label [for]="'decision-' + dossier.id">Décision</label>
                   <select [id]="'decision-' + dossier.id" [disabled]="enCours()" (change)="decider(dossier, $event)">
-                    <option value="" [selected]="dossier.statut === 'SOUMISE'" disabled>Sans décision</option>
+                    <option value="" disabled hidden [selected]="dossier.statut === 'SOUMISE'">Sans décision</option>
                     @for (option of decisions; track option.valeur) {
                       <option [value]="option.valeur" [selected]="dossier.statut === option.valeur">{{ option.libelle }}</option>
                     }

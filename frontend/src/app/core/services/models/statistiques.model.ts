@@ -18,6 +18,20 @@ export interface StatistiquesInsertion {
   contrats: CompteStatistique[];
   typesOrganisme: CompteStatistique[];
   contratsParSecteur: ContratsDuSecteur[];
+  /** Diplômés retenus par les filtres. */
+  nationalitesDiplomes: NationalitesStatistiques;
+  /** Étudiants actuels, filtrés par génie seulement. */
+  nationalitesEtudiants: NationalitesStatistiques;
+}
+
+/** repartition : les dix nationalités les plus fréquentes, puis « Autres nationalités ». */
+export interface NationalitesStatistiques {
+  total: number;
+  renseignees: number;
+  nombre: number;
+  senegal: number;
+  partEtrangers: number | null;
+  repartition: CompteStatistique[];
 }
 
 /** Contrats des diplômés en poste dans un secteur ; total = diplômés en poste dans ce secteur. */

@@ -69,7 +69,7 @@
           <label [attr.for]="'langue-' + ligne.cle">Langue {{ i + 1 }}</label>
           <select [id]="'langue-' + ligne.cle" class="select-ept"
                   [value]="ligne.code" (change)="majLangue(ligne.cle, 'code', $any($event.target).value)">
-            <option value="" disabled [selected]="!ligne.code">Choisissez</option>
+            <option value="" disabled hidden [selected]="!ligne.code">Choisissez</option>
             @for (langue of languesProposees(); track langue.code) {
               <option [value]="langue.code" [selected]="langue.code === ligne.code">{{ langue.nom }}</option>
             }
@@ -79,7 +79,7 @@
           <label [attr.for]="'niveau-' + ligne.cle">Niveau</label>
           <select [id]="'niveau-' + ligne.cle" class="select-ept"
                   [value]="ligne.niveau" (change)="majLangue(ligne.cle, 'niveau', $any($event.target).value)">
-            <option value="" disabled [selected]="!ligne.niveau">Choisissez</option>
+            <option value="" disabled hidden [selected]="!ligne.niveau">Choisissez</option>
             @for (niveau of niveaux; track niveau.valeur) {
               <option [value]="niveau.valeur" [selected]="niveau.valeur === ligne.niveau">{{ niveau.libelle }}</option>
             }

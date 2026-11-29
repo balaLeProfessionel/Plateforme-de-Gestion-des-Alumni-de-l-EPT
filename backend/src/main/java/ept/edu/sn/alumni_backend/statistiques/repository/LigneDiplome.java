@@ -8,5 +8,5 @@ import ept.edu.sn.alumni_backend.utilisateur.SituationActuelle;
 
 /** Un diplômé tel que le lisent les statistiques. */
 public record LigneDiplome(UUID id, UUID filiereId, String nomFiliere, TypeDiplome diplome, Integer anneeSortie,
-    SituationActuelle situation, String paysResidence, Genre genre) {
+    SituationActuelle situation, String paysResidence, Genre genre, String nationalite) {
 }

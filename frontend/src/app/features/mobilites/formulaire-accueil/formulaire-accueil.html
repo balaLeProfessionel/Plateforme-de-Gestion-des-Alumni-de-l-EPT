@@ -43,7 +43,7 @@
       <label for="accueil-filiere">Filière d’accueil à l’EPT</label>
       <select id="accueil-filiere" [formField]="formulaire.filiereAccueilId"
         [attr.aria-invalid]="formulaire.filiereAccueilId().touched() && formulaire.filiereAccueilId().invalid()" aria-describedby="erreur-accueil-filiere">
-        <option value="">Choisir…</option>
+        <option value="" disabled hidden selected>Choisir…</option>
         @for (f of filieres(); track f.id) { <option [value]="f.id">{{ f.nom }}</option> }
       </select>
       @if (formulaire.filiereAccueilId().touched() && formulaire.filiereAccueilId().errors()[0]; as e) { <small id="erreur-accueil-filiere" class="erreur-champ">{{ e.message }}</small> }

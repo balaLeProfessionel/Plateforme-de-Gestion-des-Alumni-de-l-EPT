@@ -37,6 +37,8 @@ export interface Profil {
   paysResidence: string | null;
   /** Privé : renvoyé au seul titulaire, pour les statistiques de parité. */
   genre?: Genre | null;
+  /** Code pays ISO 3166-1 alpha-2 ; privé comme le genre, pour les statistiques. */
+  nationalite?: string | null;
 }
 
 export interface ProfilPublic {
@@ -79,6 +81,8 @@ export interface ProfilRequest {
   paysResidence?: string;
   // Chaine vide : efface la valeur
   genre?: Genre | '';
+  // Obligatoire : une chaine vide ne l'efface pas
+  nationalite?: string;
 }
 
 /** Genre déclaré, facultatif et privé : seulement pour les statistiques de parité. */

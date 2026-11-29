@@ -33,7 +33,7 @@ describe('ImportComptes', () => {
   it('montre un aperçu, envoie toutes les lignes et rend le rapport ligne par ligne', async () => {
     const racine = fixture.nativeElement as HTMLElement;
     const zone = racine.querySelector('#import-texte') as HTMLTextAreaElement;
-    zone.value = 'prenom;nom;email;filiere;annee_entree\nAwa;Diop;awa@ept.sn;GIT;2026\nBinta;Sow;pas-une-adresse;GIT;2026';
+    zone.value = 'prenom;nom;email;filiere;annee_entree;genre;nationalite\nAwa;Diop;awa@ept.sn;GIT;2026;F;SN\nBinta;Sow;pas-une-adresse;GIT;2026;F;ML';
     zone.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
@@ -47,8 +47,8 @@ describe('ImportComptes', () => {
     const requete = http.expectOne({ method: 'POST', url: '/api/admin/comptes/import' });
     expect(requete.request.body.role).toBe('ETUDIANT');
     expect(requete.request.body.lignes).toEqual([
-      { prenom: 'Awa', nom: 'Diop', email: 'awa@ept.sn', filiere: 'GIT', anneeEntree: 2026, anneeSortie: null, classe: null, genre: null },
-      { prenom: 'Binta', nom: 'Sow', email: 'pas-une-adresse', filiere: 'GIT', anneeEntree: 2026, anneeSortie: null, classe: null, genre: null },
+      { prenom: 'Awa', nom: 'Diop', email: 'awa@ept.sn', filiere: 'GIT', anneeEntree: 2026, anneeSortie: null, classe: null, genre: 'F', nationalite: 'SN' },
+      { prenom: 'Binta', nom: 'Sow', email: 'pas-une-adresse', filiere: 'GIT', anneeEntree: 2026, anneeSortie: null, classe: null, genre: 'F', nationalite: 'ML' },
     ]);
     requete.flush({ crees: 1, lignes: [
       { numero: 1, email: 'awa@ept.sn', creee: true, message: null, id: 'c1', motDePasseTemporaire: 'Mdp1' },

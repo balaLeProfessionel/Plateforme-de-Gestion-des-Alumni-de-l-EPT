@@ -46,7 +46,7 @@
               <select id="campagne-questionnaire" [formField]="formulaire.questionnaireId"
                 [attr.aria-invalid]="formulaire.questionnaireId().touched() && formulaire.questionnaireId().invalid()"
                 aria-describedby="erreur-questionnaire">
-                <option value="">Choisir…</option>
+                <option value="" disabled hidden selected>Choisir…</option>
                 @if (questionnaireHorsListe(); as q) { <option [value]="q.id">{{ q.titre }}</option> }
                 @for (q of questionnaires(); track q.id) {
                   <option [value]="q.id">{{ q.titre }} ({{ q.nombreQuestions }} questions)</option>

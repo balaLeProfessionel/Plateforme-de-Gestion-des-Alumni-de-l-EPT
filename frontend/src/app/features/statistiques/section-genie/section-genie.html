@@ -54,6 +54,39 @@
     <app-tableau-donnees titre="Situation par diplôme" [colonnes]="colonnesRepartition" [lignes]="tableNiveaux()" />
   </section>
 
+  <div class="grille-2">
+    <section class="carte" aria-labelledby="titre-nationalites-diplomes-genie">
+      <h3 id="titre-nationalites-diplomes-genie">Nationalités des diplômés</h3>
+      <ul class="zones">
+        <li><strong>{{ effectif(stats().nationalitesDiplomes.nombre) }}</strong><span>nationalités représentées</span></li>
+        <li><strong>{{ pourcentage(stats().nationalitesDiplomes.partEtrangers) }}</strong><span>d’autres nationalités que sénégalaise</span></li>
+        <li><strong>{{ effectif(stats().nationalitesDiplomes.total - stats().nationalitesDiplomes.renseignees) }}</strong><span>non renseignée</span></li>
+      </ul>
+      @if (stats().nationalitesDiplomes.renseignees === 0) {
+        <p class="vide">Aucune nationalité renseignée pour ces diplômés.</p>
+      } @else {
+        <app-graphique [options]="optionsNationalitesDiplomes()" [hauteur]="hauteurNationalites(stats().nationalitesDiplomes)"
+          [description]="'Barres du nombre de diplômés par nationalité' + ' en ' + nom() + '.'" />
+        <app-tableau-donnees titre="Diplômés par nationalité" [colonnes]="['Nationalité', 'Diplômés']" [lignes]="tableNationalitesDiplomes()" />
+      }
+    </section>
+    <section class="carte" aria-labelledby="titre-nationalites-etudiants-genie">
+      <h3 id="titre-nationalites-etudiants-genie">Nationalités des étudiants</h3>
+      <ul class="zones">
+        <li><strong>{{ effectif(stats().nationalitesEtudiants.nombre) }}</strong><span>nationalités représentées</span></li>
+        <li><strong>{{ pourcentage(stats().nationalitesEtudiants.partEtrangers) }}</strong><span>d’autres nationalités que sénégalaise</span></li>
+        <li><strong>{{ effectif(stats().nationalitesEtudiants.total - stats().nationalitesEtudiants.renseignees) }}</strong><span>non renseignée</span></li>
+      </ul>
+      @if (stats().nationalitesEtudiants.renseignees === 0) {
+        <p class="vide">Aucune nationalité renseignée pour ces étudiants.</p>
+      } @else {
+        <app-graphique [options]="optionsNationalitesEtudiants()" [hauteur]="hauteurNationalites(stats().nationalitesEtudiants)"
+          [description]="'Barres du nombre de étudiants par nationalité' + ' en ' + nom() + '.'" />
+        <app-tableau-donnees titre="Étudiants par nationalité" [colonnes]="['Nationalité', 'Étudiants']" [lignes]="tableNationalitesEtudiants()" />
+      }
+    </section>
+  </div>
+
   @if (stats().perimetre.employeursVisibles) {
     <section class="carte" aria-labelledby="titre-employeurs-genie">
       <h3 id="titre-employeurs-genie">Premiers employeurs</h3>

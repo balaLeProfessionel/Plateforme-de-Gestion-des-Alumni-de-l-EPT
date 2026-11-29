@@ -75,8 +75,9 @@ export interface CreationCompte {
   anneeSortie: number | null;
   /** Pour un étudiant seulement. */
   classe: Classe | null;
-  /** Facultatif ; seulement pour les statistiques de parité. */
   genre: Genre | null;
+  /** Code pays ISO 3166-1 alpha-2. */
+  nationalite: string | null;
 }
 
 export interface CompteCree {
@@ -97,8 +98,10 @@ export interface LigneImport {
   anneeSortie: number | null;
   /** Texte du fichier (« DIC1 », « Master 2 »…), interprété par le serveur. */
   classe: string | null;
-  /** Texte du fichier (F, H, Femme, Homme…), interprété par le serveur ; facultatif. */
+  /** Texte du fichier (F, H, Femme, Homme…), interprété par le serveur. */
   genre: string | null;
+  /** Texte du fichier (SN, Sénégal…), interprété par le serveur. */
+  nationalite: string | null;
 }
 
 export interface ResultatImport {

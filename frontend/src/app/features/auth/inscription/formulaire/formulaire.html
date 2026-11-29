@@ -78,7 +78,7 @@
       @if (montreFiliere()) {
         <app-champ-formulaire pour="filiere" [libelle]="montreAnnee() ? 'Filière suivie' : 'Filière'" icone="pi-sitemap">
           <select id="filiere" [formField]="formulaire.filiere" [attr.aria-invalid]="erreur('filiere') ? 'true' : null">
-            <option value="">Choisissez une filière</option>
+            <option value="" disabled hidden selected>Choisissez une filière</option>
             @for (f of filieres(); track f.id) {
               <option [value]="f.nom">{{ f.nom }}</option>
             }
@@ -96,25 +96,24 @@
       }
 
       @if (!estOrganisme()) {
-        <app-champ-formulaire #cGenre="champ" pour="genre" libelle="Genre · facultatif" icone="pi-user"
-                              aide="Privé : sert seulement aux statistiques de parité de l’école.">
-          <select id="genre" [formField]="formulaire.genre" [attr.aria-describedby]="cGenre.idMessage">
-            <option value="">Ne pas renseigner</option>
+        <app-champ-formulaire #cGenre="champ" pour="genre" libelle="Genre" icone="pi-user" [erreur]="erreur('genre')">
+          <select id="genre" [formField]="formulaire.genre" [attr.aria-invalid]="erreur('genre') ? 'true' : null"
+                  [attr.aria-describedby]="cGenre.idMessage">
+            <option value="" disabled hidden selected>Choisir</option>
             @for (g of genres; track g.valeur) {
               <option [value]="g.valeur">{{ g.libelle }}</option>
             }
           </select>
           <i suffixe class="pi pi-chevron-down chevron" aria-hidden="true"></i>
         </app-champ-formulaire>
-      }
 
-      @if (!estOrganisme()) {
-        <app-champ-formulaire #cGenre="champ" pour="genre" libelle="Genre · facultatif" icone="pi-user"
-                              aide="Privé : sert seulement aux statistiques de parité de l’école.">
-          <select id="genre" [formField]="formulaire.genre" [attr.aria-describedby]="cGenre.idMessage">
-            <option value="">Ne pas renseigner</option>
-            @for (g of genres; track g.valeur) {
-              <option [value]="g.valeur">{{ g.libelle }}</option>
+        <app-champ-formulaire #cNationalite="champ" pour="nationalite" libelle="Nationalité" icone="pi-flag"
+                              [erreur]="erreur('nationalite')">
+          <select id="nationalite" [formField]="formulaire.nationalite" [attr.aria-invalid]="erreur('nationalite') ? 'true' : null"
+                  [attr.aria-describedby]="cNationalite.idMessage">
+            <option value="" disabled hidden selected>Choisir</option>
+            @for (p of pays; track p.code) {
+              <option [value]="p.code">{{ p.nom }}</option>
             }
           </select>
           <i suffixe class="pi pi-chevron-down chevron" aria-hidden="true"></i>

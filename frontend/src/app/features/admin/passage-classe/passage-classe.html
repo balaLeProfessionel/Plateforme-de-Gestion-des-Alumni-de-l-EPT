@@ -17,7 +17,7 @@
           <label for="passage-groupe">Classe et filière</label>
           <!-- [selected] sur chaque option : la liste arrive après le choix lu dans l’URL. -->
           <select #choixGroupe id="passage-groupe" (change)="choisirGroupe(choixGroupe.value)">
-            <option value="" [selected]="!choix().choisi">Choisir…</option>
+            <option value="" disabled hidden [selected]="!choix().choisi">Choisir…</option>
             @for (groupe of liste; track cleDe(groupe)) {
               <option [value]="cleDe(groupe)" [selected]="choix().choisi && cleDe(groupe) === cleChoisie()">{{ libelleGroupe(groupe) }}</option>
             }
@@ -63,7 +63,7 @@
         <div class="champ arrivee">
           <label for="passage-arrivee">Classe d’arrivée</label>
           <select #choixArrivee id="passage-arrivee" (change)="choisirArrivee(choixArrivee.value)">
-            <option value="" [selected]="!arrivee()">Choisir…</option>
+            <option value="" disabled hidden [selected]="!arrivee()">Choisir…</option>
             @for (cycle of classesParCycle; track cycle.cycle) {
               <optgroup [label]="cycle.cycle">
                 @for (classe of cycle.classes; track classe) {

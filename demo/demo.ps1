@@ -81,7 +81,7 @@ switch ($Action) {
     Invoke-Compose @('--profile', 'chargeur', 'run', '--rm', '--no-deps', 'chargeur')
     # L'API range chaque membre dans ses communautés automatiques (promo, filière) au démarrage : on la redémarre
     # maintenant que les membres sont là, puis on pose la photo des communautés qu'elle vient de créer.
-    Write-Host 'Redémarrage de l’API (communautés de promo et de filière)…' -ForegroundColor Cyan
+    Write-Host "Redémarrage de l'API (communautés de promo et de filière)…" -ForegroundColor Cyan
     Invoke-Compose @('restart', 'api')
     Invoke-Compose @('--profile', 'chargeur', 'run', '--rm', '--no-deps', 'chargeur', 'bash', '/demo/chargeur/apres-redemarrage.sh')
     Show-Comptes

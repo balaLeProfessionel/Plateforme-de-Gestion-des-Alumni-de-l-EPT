@@ -21,7 +21,7 @@
         <select id="demande-domaine" [formField]="formulaire.domaineId"
           [attr.aria-invalid]="formulaire.domaineId().touched() && formulaire.domaineId().invalid()"
           aria-describedby="erreur-domaine">
-          <option value="" disabled>Choisir un domaine</option>
+          <option value="" disabled hidden selected>Choisir un domaine</option>
           @for (domaine of mentor.domaines; track domaine.id) {
             <option [value]="domaine.id">{{ domaine.libelle }}</option>
           }

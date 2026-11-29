@@ -53,7 +53,7 @@
     <div class="champ">
       <label [attr.for]="cle() + '-contrat'">Type de contrat <span class="marque-obligatoire" aria-hidden="true">*</span></label>
       <select [id]="cle() + '-contrat'" class="select-ept" [formField]="formulaire.typeContrat">
-        <option value="" disabled>Choisissez un type</option>
+        <option value="" disabled hidden selected>Choisissez un type</option>
         @for (t of typesContrat; track t.value) {
           <option [value]="t.value">{{ t.label }}</option>
         }

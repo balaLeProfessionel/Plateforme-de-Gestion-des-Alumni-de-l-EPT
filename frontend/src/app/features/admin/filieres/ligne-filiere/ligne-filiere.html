@@ -37,7 +37,7 @@
         <div class="champ">
           <label [for]="'fusion-' + f.id">Fusionner dans</label>
           <select #premierChamp [id]="'fusion-' + f.id" (change)="saisir($event)" [attr.aria-describedby]="'aide-fusion-' + f.id">
-            <option value="" [selected]="!saisie()">Choisir la filière qui reçoit les comptes…</option>
+            <option value="" disabled hidden [selected]="!saisie()">Choisir la filière qui reçoit les comptes…</option>
             @for (cible of cibles(); track cible.id) { <option [value]="cible.id">{{ cible.nom }}</option> }
           </select>
         </div>
@@ -62,7 +62,7 @@
           <div class="champ">
             <label [for]="'chef-' + f.id">Chef du département</label>
             <select #premierChamp [id]="'chef-' + f.id" (change)="saisir($event)">
-              <option value="" [selected]="!saisie()">Choisir un membre du personnel…</option>
+              <option value="" disabled hidden [selected]="!saisie()">Choisir un membre du personnel…</option>
               @for (personne of chefsPossibles(); track personne.id) {
                 <option [value]="personne.id" [selected]="personne.id === saisie()">{{ personne.prenom }} {{ personne.nom }} ({{ personne.email }})</option>
               }

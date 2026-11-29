@@ -31,7 +31,7 @@ describe('Formulaire', () => {
     component['role'].set('ORGANISME');
     component['modele'].set({
       nom: 'Contact', prenom: 'Test', nomOrganisme: '', email: 'test@example.invalid',
-      password: 'MotDePasse123', filiere: '', anneeSortie: '', telephone: '', genre: ''
+      password: 'MotDePasse123', filiere: '', anneeSortie: '', telephone: '', genre: '', nationalite: ''
     });
     component['continuer']();
     fixture.detectChanges();
@@ -206,6 +206,9 @@ describe('Formulaire avec Google', () => {
     (racine.querySelector('.btn-ept') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(racine.querySelector('#password')).toBeNull();
+    const formulaire = fixture.componentInstance as unknown as { modele: { update(f: (m: object) => object): void } };
+    formulaire.modele.update((m) => ({ ...m, genre: 'FEMME', nationalite: 'SN' }));
+    fixture.detectChanges();
     (racine.querySelector('.btn-ept') as HTMLButtonElement).click();
   }
 
@@ -213,7 +216,9 @@ describe('Formulaire avec Google', () => {
     creerLeCompte();
 
     const requete = http.expectOne('/api/auth/google/inscription');
-    expect(requete.request.body).toEqual({ credential: 'jeton-google', nom: 'Diop', prenom: 'Awa', role: 'ALUMNI', filiere: '' });
+    expect(requete.request.body).toEqual({
+      credential: 'jeton-google', nom: 'Diop', prenom: 'Awa', role: 'ALUMNI', filiere: '', genre: 'FEMME', nationalite: 'SN',
+    });
     requete.flush({ accessToken: 'a', refreshToken: 'r', id: 'id', email: 'awa.diop@gmail.com', role: 'ALUMNI', doitChangerMotDePasse: false });
 
     expect(router.navigate).toHaveBeenCalledWith(['/completer-profil']);

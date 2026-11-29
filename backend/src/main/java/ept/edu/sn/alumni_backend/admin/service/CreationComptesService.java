@@ -89,7 +89,8 @@ public class CreationComptesService {
                 erreur = e.getMessage();
             }
             CreerCompteRequest demande = new CreerCompteRequest(
-                vide(ligne.nom()), vide(ligne.prenom()), email, request.role(), ligne.anneeEntree(), ligne.filiere(), ligne.anneeSortie(), classe, genre);
+                vide(ligne.nom()), vide(ligne.prenom()), email, request.role(), ligne.anneeEntree(), ligne.filiere(), ligne.anneeSortie(), classe, genre,
+                ligne.nationalite());
             if (erreur == null) erreur = premiereErreur(demande);
             if (erreur == null && !emailsVus.add(email)) {
                 erreur = "Cette adresse apparaît plusieurs fois dans le fichier.";

@@ -63,7 +63,7 @@
           <label for="offre-type">Type de stage</label>
           <select id="offre-type" [formField]="formulaire.typeStage"
             [attr.aria-invalid]="formulaire.typeStage().touched() && formulaire.typeStage().invalid()" aria-describedby="erreur-type">
-            <option value="">Choisir…</option>
+            <option value="" disabled hidden selected>Choisir…</option>
             @for (type of types; track type) { <option [value]="type">{{ libellesType[type] }}</option> }
           </select>
           @if (formulaire.typeStage().touched() && formulaire.typeStage().errors()[0]; as erreur) {

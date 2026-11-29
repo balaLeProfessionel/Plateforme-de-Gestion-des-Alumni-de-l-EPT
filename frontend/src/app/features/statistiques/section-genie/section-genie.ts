@@ -1,4 +1,5 @@
 import { Component, computed, input, viewChildren } from '@angular/core';
+import { NationalitesStatistiques } from '../../../core/services/models/statistiques.model';
 import {
   CATEGORIES_SITUATION, CompteStatistique, DiplomeStatistiques, LIBELLES_CATEGORIE, LIBELLES_CYCLE, RepartitionInsertion,
   StatistiquesInsertion,
@@ -72,6 +73,18 @@ export class SectionGenie {
     [s.libelle, this.effectif(s.total), s.contrats.map((c) => `${c.libelle} ${this.effectif(c.nombre)}`).join(' · ')]));
   protected readonly tablePays = computed(() => this.stats().pays.map((p) => [nomPays(p.cle), this.effectif(p.nombre)]));
   protected readonly tableEmployeurs = computed(() => this.comptes(this.stats().employeurs));
+  protected readonly optionsNationalitesDiplomes = computed(() =>
+    optionsClassement(this.stats().nationalitesDiplomes.repartition, undefined, 'diplômés'));
+  protected readonly optionsNationalitesEtudiants = computed(() =>
+    optionsClassement(this.stats().nationalitesEtudiants.repartition, undefined, 'étudiants'));
+  protected readonly tableNationalitesDiplomes = computed(() => this.comptes(this.stats().nationalitesDiplomes.repartition));
+  protected readonly tableNationalitesEtudiants = computed(() => this.comptes(this.stats().nationalitesEtudiants.repartition));
+  protected readonly pourcentage = pourcentage;
+
+  /** Une barre de 14 px et sa marge par nationalité. */
+  protected hauteurNationalites(n: NationalitesStatistiques): string {
+    return `${Math.max(6, n.repartition.length * 2 + 1)}rem`;
+  }
 
   private repartition(lignes: readonly RepartitionInsertion[]): string[][] {
     return lignes.map((l) => [l.libelle, ...CATEGORIES_SITUATION.map((c) => this.effectif(l[c])), this.effectif(l.total), pourcentage(l.tauxInsertion)]);

@@ -200,7 +200,7 @@ class DifferencesProfilCv {
         Map<String, String> v = new LinkedHashMap<>();
         champs.forEach(c -> v.put(c.champ(), c.propose()));
         return new ProfilRequest(null, null, v.get("bio"), v.get("villeResidence"), v.get("posteActuel"),
-            v.get("lienLinkedin"), v.get("lienPortfolio"), v.get("telephone"), null, null, null, v.get("paysResidence"), null);
+            v.get("lienLinkedin"), v.get("lienPortfolio"), v.get("telephone"), null, null, null, v.get("paysResidence"), null, null);
     }
 
     // --- formations et expériences ---

@@ -128,8 +128,8 @@ class FilieresIntegrationTests {
     void f04_lImportRefuseUneFiliereInconnueSansLaCreer() throws Exception {
         envoyer(post("/api/admin/comptes/import"), gestionnaire, """
             {"role":"ETUDIANT","lignes":[
-              {"prenom":"Awa","nom":"Diop","email":"import.%1$s.1@example.invalid","filiere":"génie civil","anneeEntree":2026},
-              {"prenom":"Binta","nom":"Sow","email":"import.%1$s.2@example.invalid","filiere":"Genie Cvil","anneeEntree":2026}
+              {"genre":"F","nationalite":"SN","prenom":"Awa","nom":"Diop","email":"import.%1$s.1@example.invalid","filiere":"génie civil","anneeEntree":2026},
+              {"genre":"F","nationalite":"SN","prenom":"Binta","nom":"Sow","email":"import.%1$s.2@example.invalid","filiere":"Genie Cvil","anneeEntree":2026}
             ]}
             """.formatted(lot))
             .andExpect(status().isOk())
@@ -251,7 +251,7 @@ class FilieresIntegrationTests {
 
     private ResultActions creerCompte(String suffixe, String filiere) throws Exception {
         return envoyer(post("/api/admin/comptes"), gestionnaire, """
-            {"prenom":"Awa","nom":"Diop","email":"%s.%s@example.invalid","role":"ETUDIANT","filiere":"%s"}
+            {"genre":"FEMME","nationalite":"SN","prenom":"Awa","nom":"Diop","email":"%s.%s@example.invalid","role":"ETUDIANT","filiere":"%s"}
             """.formatted(suffixe, lot, filiere));
     }
 

@@ -13,8 +13,8 @@ public record ImportComptesRequest(
     @NotEmpty(message = "Le fichier ne contient aucune ligne") @Size(max = 300, message = "300 lignes au plus par import") List<@NotNull Ligne> lignes
 ) {
     /** classe : texte libre du fichier (« DIC1 », « Master 2 »…), facultatif, pour les étudiants seulement. */
-    /** genre : F ou H (Femme, Homme…), facultatif. */
+    /** genre : F ou H (Femme, Homme…), obligatoire. nationalite : code (SN) ou nom du pays (Sénégal), obligatoire. */
     public record Ligne(String prenom, String nom, String email, String filiere, Integer anneeEntree, Integer anneeSortie, String classe,
-            String genre) {
+            String genre, String nationalite) {
     }
 }

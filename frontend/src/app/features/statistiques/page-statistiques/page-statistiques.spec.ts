@@ -39,6 +39,9 @@ function statistiques(modif: Partial<StatistiquesInsertion> = {}): StatistiquesI
     contrats: [{ cle: 'CDI', libelle: 'CDI', nombre: 6 }],
     typesOrganisme: [{ cle: 'ENTREPRISE', libelle: 'Entreprise', nombre: 7 }],
     contratsParSecteur: [{ cle: 'BTP', libelle: 'BTP et construction', total: 7, contrats: [{ cle: 'CDI', libelle: 'CDI', nombre: 6 }] }],
+    nationalitesDiplomes: { total: 14, renseignees: 13, nombre: 3, senegal: 10, partEtrangers: 0.231, repartition: [
+      { cle: 'SN', libelle: 'Sénégal', nombre: 10 }, { cle: 'ML', libelle: 'Mali', nombre: 2 }, { cle: 'GN', libelle: 'Guinée', nombre: 1 }] },
+    nationalitesEtudiants: { total: 0, renseignees: 0, nombre: 0, senegal: 0, partEtrangers: null, repartition: [] },
     ...modif,
   };
 }

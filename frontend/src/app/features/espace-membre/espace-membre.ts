@@ -125,12 +125,16 @@ export class EspaceMembre implements OnDestroy {
         { libelle: 'Diplômés', icone: 'pi-graduation-cap', route: '/admin/diplomes', exact: false },
         { libelle: 'Filières', icone: 'pi-sitemap', route: '/admin/filieres', exact: false },
       ] : [] },
+      { titre: 'Mobilités', liens: peut('GERER_MOBILITES')
+        ? [{ libelle: 'Offres de mobilité', icone: 'pi-globe', route: '/admin/mobilites/offres', exact: false },
+          { libelle: 'Suivi des mobilités', icone: 'pi-eye', route: '/admin/mobilites/suivi', exact: false },
+          { libelle: 'Flux', icone: 'pi-arrow-right-arrow-left', route: '/admin/mobilites/flux', exact: false }] : [] },
       { titre: 'Stages', liens: peut('GERER_STAGES')
         ? [{
           libelle: 'Offres de stage', icone: 'pi-briefcase', route: '/admin/stages/offres', exact: false,
           compteur: this.compteurOffres.nombre(), libelleCompteur: 'offres à vérifier',
         }, {
-          libelle: 'Stages déclarés', icone: 'pi-inbox', route: '/admin/stages/declarations', exact: false,
+          libelle: 'Stages déclarés', icone: 'pi-inbox', route: '/admin/stages/declarations', exact: false, queryParams: { statut: 'DECLARE' },
           compteur: this.compteurDeclarations.nombre(), libelleCompteur: 'stages déclarés à traiter',
         }, { libelle: 'Suivi des stages', icone: 'pi-eye', route: '/admin/stages/suivi', exact: false },
         { libelle: 'Solliciter les organismes', icone: 'pi-envelope', route: '/admin/stages/sollicitations', exact: false }] : [] },
@@ -144,10 +148,6 @@ export class EspaceMembre implements OnDestroy {
         { libelle: 'Campagnes', icone: 'pi-send', route: '/admin/enquetes/campagnes', exact: false },
         { libelle: 'Questionnaires', icone: 'pi-clipboard', route: '/admin/enquetes/questionnaires', exact: false },
       ] : [] },
-      { titre: 'Mobilités', liens: peut('GERER_MOBILITES')
-        ? [{ libelle: 'Offres de mobilité', icone: 'pi-globe', route: '/admin/mobilites/offres', exact: false },
-          { libelle: 'Suivi des mobilités', icone: 'pi-eye', route: '/admin/mobilites/suivi', exact: false },
-          { libelle: 'Flux', icone: 'pi-arrow-right-arrow-left', route: '/admin/mobilites/flux', exact: false }] : [] },
       { titre: 'Partenariats', liens: peut('GERER_PARTENARIATS')
         ? [{ libelle: 'Vue d’ensemble', icone: 'pi-chart-bar', route: '/admin/partenariats', exact: true },
           { libelle: 'Conventions', icone: 'pi-building', route: '/admin/partenariats/conventions', exact: false },
@@ -222,9 +222,6 @@ export class EspaceMembre implements OnDestroy {
   });
 
   /** Modification du profil : membres seulement (l’organisme et l’administrateur modifient sur leur page de compte). */
-  protected readonly lienParametres = computed(() =>
-    ['ETUDIANT', 'ALUMNI', 'PERSONNEL', 'VISITEUR'].includes(this.authService.utilisateur()?.role ?? '') ? '/profil/parametres' : null);
-
   /** Un administrateur n’a pas de profil de membre : son nom et son mot de passe sont dans « Mon compte ». */
   protected readonly libelleProfil = computed(() => ({ ORGANISME: 'Mon organisme', ADMIN: 'Mon compte' } as Record<string, string>)
     [this.authService.utilisateur()?.role ?? ''] ?? 'Mon profil');

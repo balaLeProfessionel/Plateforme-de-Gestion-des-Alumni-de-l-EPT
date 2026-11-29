@@ -1,5 +1,6 @@
 package ept.edu.sn.alumni_backend.utilisateur.mapper;
 
+import ept.edu.sn.alumni_backend.statistiques.service.CodesPays;
 import java.util.List;
 
 import org.springframework.stereotype.Component;
@@ -39,7 +40,8 @@ public class ProfilMapper {
             u.isRecherchePublique(),
             u.getSituationActuelle() == null ? null : u.getSituationActuelle().name(),
             u.getPaysResidence(),
-            u.getGenre() == null ? null : u.getGenre().name()
+            u.getGenre() == null ? null : u.getGenre().name(),
+            u.getNationalite()
         );
     }
 
@@ -93,6 +95,13 @@ public class ProfilMapper {
         }
         if (request.genre() != null) {
             u.setGenre(request.genre().isEmpty() ? null : Genre.valueOf(request.genre()));
+        }
+        if (request.nationalite() != null && !request.nationalite().isEmpty()) {
+            String code = CodesPays.normaliser(request.nationalite());
+            if (code == null) {
+                throw new IllegalArgumentException("Nationalité inconnue : choisissez un pays de la liste.");
+            }
+            u.setNationalite(code);
         }
         if (request.paysResidence() != null) {
             u.setPaysResidence(request.paysResidence().isEmpty() ? null : request.paysResidence());

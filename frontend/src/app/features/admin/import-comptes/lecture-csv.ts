@@ -15,13 +15,14 @@ const COLONNES: Record<string, keyof LigneImport> = {
   prenom: 'prenom', prenoms: 'prenom', nom: 'nom', email: 'email', mail: 'email', courriel: 'email', adresse: 'email',
   filiere: 'filiere', anneeentree: 'anneeEntree', entree: 'anneeEntree', anneesortie: 'anneeSortie', sortie: 'anneeSortie',
   promotion: 'anneeSortie', classe: 'classe', niveau: 'classe', genre: 'genre', sexe: 'genre',
+  nationalite: 'nationalite', pays: 'nationalite',
 };
-const GENRE = /^(f|h|m|femme|homme|feminin|masculin)?$/;
+const GENRE = /^(f|h|m|femme|homme|feminin|masculin)$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const LIGNES_MAX = 300;
 
 /** Modèle proposé au téléchargement, lisible par un tableur français (séparateur point-virgule). */
-export const MODELE_CSV = 'prenom;nom;email;filiere;classe;annee_entree;genre\nAwa;Diop;awa.diop@ept.sn;Génie informatique et télécommunications;TC1;2026;F\n';
+export const MODELE_CSV = 'prenom;nom;email;filiere;classe;annee_entree;genre;nationalite\nAwa;Diop;awa.diop@ept.sn;Génie informatique et télécommunications;TC1;2026;F;SN\n';
 
 /**
  * Lit un fichier de promotion exporté d’un tableur : première ligne d’en-têtes (ordre libre, accents et
@@ -50,12 +51,14 @@ export function lireCsvComptes(texte: string): LectureCsv {
       filiere: brut['filiere'] || null, anneeEntree: annee(brut['anneeEntree']), anneeSortie: annee(brut['anneeSortie']),
       classe: brut['classe'] || null,
       genre: brut['genre'] || null,
+      nationalite: brut['nationalite'] || null,
       probleme: null,
     };
     ligne.probleme = !ligne.prenom || !ligne.nom ? 'Prénom ou nom manquant.'
       : !EMAIL.test(ligne.email) ? 'Adresse e-mail invalide.'
       : (brut['anneeEntree'] && ligne.anneeEntree === null) || (brut['anneeSortie'] && ligne.anneeSortie === null) ? 'Année invalide.'
       : !GENRE.test(normaliser(brut['genre'] ?? '')) ? 'Genre : indiquez F ou H.'
+      : !ligne.nationalite ? 'Nationalité manquante : indiquez un pays (SN, Sénégal…).'
       : null;
     return ligne;
   });

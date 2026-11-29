@@ -78,7 +78,7 @@
           <label for="offre-public">Public visé</label>
           <select id="offre-public" [formField]="formulaire.publicVise"
             [attr.aria-invalid]="formulaire.publicVise().touched() && formulaire.publicVise().invalid()" aria-describedby="erreur-public">
-            <option value="">Choisir…</option>
+            <option value="" disabled hidden selected>Choisir…</option>
             @for (p of publics; track p) { <option [value]="p">{{ libellesPublic[p] }}</option> }
           </select>
           @if (formulaire.publicVise().touched() && formulaire.publicVise().errors()[0]; as erreur) {
@@ -107,7 +107,7 @@
           <label for="offre-periode">Période</label>
           <select id="offre-periode" [formField]="formulaire.periode"
             [attr.aria-invalid]="formulaire.periode().touched() && formulaire.periode().invalid()" aria-describedby="erreur-periode">
-            <option value="">Choisir…</option>
+            <option value="" disabled hidden selected>Choisir…</option>
             @for (p of periodes; track p) { <option [value]="p">{{ libellesPeriode[p] }}</option> }
           </select>
           @if (formulaire.periode().touched() && formulaire.periode().errors()[0]; as erreur) {

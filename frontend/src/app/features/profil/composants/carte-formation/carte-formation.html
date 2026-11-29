@@ -38,7 +38,7 @@
     <div class="champ">
       <label [attr.for]="cle() + '-type'">Type de formation <span class="marque-obligatoire" aria-hidden="true">*</span></label>
       <select [id]="cle() + '-type'" class="select-ept" [formField]="formulaire.typeFormation">
-        <option value="" disabled>Choisissez un type</option>
+        <option value="" disabled hidden selected>Choisissez un type</option>
         @for (t of typesFormation; track t.value) {
           <option [value]="t.value">{{ t.label }}</option>
         }

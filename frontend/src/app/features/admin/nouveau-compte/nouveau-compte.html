@@ -95,11 +95,26 @@
           </div>
         }
         <div class="champ">
-          <label for="compte-genre">Genre (facultatif)</label>
-          <select id="compte-genre" [formField]="formulaire.genre">
-            <option value="">Non renseigné</option>
+          <label for="compte-genre">Genre</label>
+          <select id="compte-genre" [formField]="formulaire.genre"
+            [attr.aria-invalid]="formulaire.genre().touched() && formulaire.genre().invalid()" aria-describedby="erreur-genre">
+            <option value="" disabled hidden selected>Choisir</option>
             @for (g of genres; track g.valeur) { <option [value]="g.valeur">{{ g.libelle }}</option> }
           </select>
+          @if (formulaire.genre().touched() && formulaire.genre().errors()[0]; as erreur) {
+            <small id="erreur-genre" class="erreur-champ">{{ erreur.message }}</small>
+          }
+        </div>
+        <div class="champ">
+          <label for="compte-nationalite">Nationalité</label>
+          <select id="compte-nationalite" [formField]="formulaire.nationalite"
+            [attr.aria-invalid]="formulaire.nationalite().touched() && formulaire.nationalite().invalid()" aria-describedby="erreur-nationalite">
+            <option value="" disabled hidden selected>Choisir</option>
+            @for (p of pays; track p.code) { <option [value]="p.code">{{ p.nom }}</option> }
+          </select>
+          @if (formulaire.nationalite().touched() && formulaire.nationalite().errors()[0]; as erreur) {
+            <small id="erreur-nationalite" class="erreur-champ">{{ erreur.message }}</small>
+          }
         </div>
         <div class="champ">
           <label for="compte-entree">Année d’entrée (facultative)</label>

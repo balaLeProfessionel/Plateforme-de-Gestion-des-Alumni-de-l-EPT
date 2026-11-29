@@ -1,5 +1,6 @@
 package ept.edu.sn.alumni_backend;
 
+import ept.edu.sn.alumni_backend.utilisateur.Genre;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -180,7 +181,7 @@ class ParcoursAuthentificationTests {
     private RegisterRequest inscription(TypeRole role, String email) {
         return new RegisterRequest(
             "Diop", "Awa", email, "MotDePasse2026!", role,
-            null, null, null, null, null
+            null, null, null, null, role == TypeRole.ORGANISME ? null : Genre.FEMME, role == TypeRole.ORGANISME ? null : "SN"
         );
     }
 

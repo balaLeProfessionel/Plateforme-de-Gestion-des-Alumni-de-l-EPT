@@ -29,6 +29,8 @@ public record RegisterRequest(
     Integer anneeSortie,
     String filiere,
     String nomOrganisme,
-    /** Facultatif ; seulement pour les statistiques de parité. */
-    Genre genre
+    /** Obligatoire, sauf pour un organisme (contrôlé par AuthService). */
+    Genre genre,
+    /** Code ISO à deux lettres (SN, ML…), obligatoire sauf pour un organisme (contrôlé par AuthService). */
+    String nationalite
 ) { }

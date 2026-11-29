@@ -81,7 +81,7 @@ class AdministrateursIntegrationTests {
         Utilisateur alumni = creerMembre(TypeRole.ALUMNI);
 
         envoyer(post("/api/admin/comptes"), gestionnaire, """
-            {"prenom":"Nouvel","nom":"Admin","email":"nouvel.%s@example.invalid","role":"ADMIN"}
+            {"genre":"FEMME","nationalite":"SN","prenom":"Nouvel","nom":"Admin","email":"nouvel.%s@example.invalid","role":"ADMIN"}
             """.formatted(UUID.randomUUID()))
             .andExpect(status().isForbidden())
             .andExpect(jsonPath("$.message").value("Seul un super administrateur peut gérer les comptes d'administration."));
@@ -180,7 +180,7 @@ class AdministrateursIntegrationTests {
     @Test
     void t06_unSuperAdministrateurCreeUnAdministrateurSansResponsabiliteEtSuspendUnAutreSuper() throws Exception {
         String reponse = envoyer(post("/api/admin/comptes"), superAdmin, """
-            {"prenom":"Awa","nom":"Ndiaye","email":"awa.%s@example.invalid","role":"ADMIN"}
+            {"genre":"FEMME","nationalite":"SN","prenom":"Awa","nom":"Ndiaye","email":"awa.%s@example.invalid","role":"ADMIN"}
             """.formatted(UUID.randomUUID()))
             .andExpect(status().isCreated())
             .andReturn().getResponse().getContentAsString();

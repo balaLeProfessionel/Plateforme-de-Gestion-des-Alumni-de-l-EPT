@@ -10,7 +10,7 @@ import java.util.Set;
  * Ramène un pays au code ISO 3166-1 alpha-2 : le pays de résidence est déjà un code (SN), celui d'un organisme est
  * souvent un nom saisi (« Sénégal », « France »). Les noms français et anglais sont reconnus, accents et casse ignorés.
  */
-final class CodesPays {
+public final class CodesPays {
     static final String SENEGAL = "SN";
 
     private static final Set<String> AFRIQUE = Set.of(
@@ -37,7 +37,7 @@ final class CodesPays {
     }
 
     /** Code ISO, ou null si le pays est vide ou inconnu. */
-    static String normaliser(String pays) {
+    public static String normaliser(String pays) {
         if (pays == null || pays.isBlank()) {
             return null;
         }

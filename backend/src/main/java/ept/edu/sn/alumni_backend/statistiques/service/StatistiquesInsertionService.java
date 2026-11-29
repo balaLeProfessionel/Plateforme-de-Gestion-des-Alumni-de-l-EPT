@@ -1,5 +1,7 @@
 package ept.edu.sn.alumni_backend.statistiques.service;
 
+import ept.edu.sn.alumni_backend.statistiques.repository.LigneNationalite;
+import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Nationalites;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -56,6 +58,7 @@ public class StatistiquesInsertionService {
     private static final int MOIS_DIPLOMATION = 7;
     private static final int JOUR_DIPLOMATION = 31;
     private static final int NOMBRE_EMPLOYEURS = 10;
+    private static final int NATIONALITES_AFFICHEES = 10;
     private static final ZoneId THIES = ZoneId.of("Africa/Dakar");
 
     private static final Map<TypeDiplome, String> LIBELLES_DIPLOME = Map.of(
@@ -165,7 +168,33 @@ public class StatistiquesInsertionService {
             pariteParPromotion(retenus),
             contrats(enPoste),
             typesOrganisme(enPoste),
-            contratsParSecteur(enPoste));
+            contratsParSecteur(enPoste),
+            nationalites(retenus.stream().map(d -> d.ligne().nationalite()).toList()),
+            nationalites(repository.etudiants().stream()
+                .filter(e -> filiere == null || filiere.equals(e.filiereId())).map(LigneNationalite::nationalite).toList()));
+    }
+
+    /** Répartition des nationalités : les codes inconnus ou absents comptent comme « non renseignée ». */
+    static Nationalites nationalites(List<String> codes) {
+        Map<String, Long> n = codes.stream().map(CodesPays::normaliser).filter(Objects::nonNull)
+            .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+        int renseignees = n.values().stream().mapToInt(Long::intValue).sum();
+        List<Compte> tri = n.entrySet().stream()
+            .sorted(Map.Entry.<String, Long>comparingByValue().reversed().thenComparing(e -> libellePays(e.getKey())))
+            .map(e -> new Compte(e.getKey(), libellePays(e.getKey()), e.getValue().intValue())).toList();
+        List<Compte> repartition = tri;
+        if (tri.size() > NATIONALITES_AFFICHEES) {
+            int autres = tri.subList(NATIONALITES_AFFICHEES, tri.size()).stream().mapToInt(Compte::nombre).sum();
+            repartition = new ArrayList<>(tri.subList(0, NATIONALITES_AFFICHEES));
+            repartition.add(new Compte("AUTRES", "Autres nationalités", autres));
+        }
+        int senegal = n.getOrDefault(CodesPays.SENEGAL, 0L).intValue();
+        return new Nationalites(codes.size(), renseignees, n.size(), senegal, taux(renseignees - senegal, renseignees),
+            List.copyOf(repartition));
+    }
+
+    private static String libellePays(String code) {
+        return Locale.of("", code).getDisplayCountry(Locale.FRENCH);
     }
 
     static Diplome evaluer(LigneDiplome ligne, List<LigneEmploi> emplois, LocalDate aujourdHui) {

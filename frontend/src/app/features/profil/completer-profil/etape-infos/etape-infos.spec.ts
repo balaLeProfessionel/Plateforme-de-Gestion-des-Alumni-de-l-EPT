@@ -13,7 +13,7 @@ const PROFIL: Profil = {
   id: 'u1', nom: 'Manuelle', prenom: 'Awa', email: 'awa@example.test', role: 'ALUMNI', statutCompte: 'ACTIF',
   bio: null, villeResidence: null, posteActuel: null, lienLinkedin: null, lienPortfolio: null, urlPhoto: null,
   telephone: null, dateNaissance: null, filiere: null, classe: null, anneeSortie: 2021, recherchePublique: true,
-  situationActuelle: null, paysResidence: null
+  situationActuelle: null, paysResidence: null, genre: 'FEMME', nationalite: 'SN'
 };
 
 describe('EtapeInfos', () => {

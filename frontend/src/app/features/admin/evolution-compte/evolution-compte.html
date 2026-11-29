@@ -27,7 +27,7 @@
                 <label for="evolution-role">Nouveau rôle</label>
                 <select #premierChamp id="evolution-role" [formField]="formulaire.role"
                   [attr.aria-invalid]="formulaire.role().touched() && formulaire.role().invalid()" [attr.aria-describedby]="descriptionRole()">
-                  <option value="">Choisir…</option>
+                  <option value="" disabled hidden selected>Choisir…</option>
                   @for (role of rolesPossibles(); track role) { <option [value]="role">{{ libellesRole[role] }}</option> }
                 </select>
                 @if (formulaire.role().touched() && formulaire.role().errors()[0]; as e) {

@@ -50,7 +50,7 @@
               [class.est-invalide]="enErreur(formulaire.typeOrganisme)"
               [attr.aria-invalid]="enErreur(formulaire.typeOrganisme) ? 'true' : null"
               [attr.aria-describedby]="enErreur(formulaire.typeOrganisme) ? 'erreur-type' : null">
-        <option value="" disabled>Choisissez un type</option>
+        <option value="" disabled hidden selected>Choisissez un type</option>
         @for (t of types; track t.value) {
           <option [value]="t.value">{{ t.label }}</option>
         }

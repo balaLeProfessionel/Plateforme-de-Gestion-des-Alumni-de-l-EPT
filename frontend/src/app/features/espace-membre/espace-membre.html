@@ -26,8 +26,9 @@
                   <p-sidebar-menu>
                     @for (lien of groupe.liens; track lien.route) {
                       <p-sidebar-menu-item>
-                        <a pSidebarMenuButton [routerLink]="lien.route" routerLinkActive
-                          ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: lien.exact }"
+                        <a pSidebarMenuButton [routerLink]="lien.route" [queryParams]="lien.queryParams" routerLinkActive
+                          ariaCurrentWhenActive="page"
+                          [routerLinkActiveOptions]="lien.exact ? { exact: true } : { paths: 'subset', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }"
                           #actif="routerLinkActive" [isActive]="actif.isActive"
                           [pTooltip]="lien.compteur ? lien.libelle + ' (' + lien.compteur + ')' : lien.libelle"
                           tooltipPosition="right" [tooltipDisabled]="sidebarOuverte()">
@@ -70,38 +71,6 @@
               }
             </nav>
           </p-sidebar-content>
-
-          <!-- Raccourcis du compte, en bas de la barre (le menu du compte reste sur l’avatar, en haut à droite). -->
-          <p-sidebar-footer class="pied-lateral">
-            <nav aria-label="Mon compte">
-              <p-sidebar-menu>
-                @if (lienProfil(); as profil) {
-                  <p-sidebar-menu-item>
-                    <a pSidebarMenuButton [routerLink]="profil" routerLinkActive ariaCurrentWhenActive="page"
-                      [routerLinkActiveOptions]="{ exact: true }" #actifProfil="routerLinkActive" [isActive]="actifProfil.isActive"
-                      [pTooltip]="libelleProfil()" tooltipPosition="right" [tooltipDisabled]="sidebarOuverte()">
-                      <i class="pi pi-user" aria-hidden="true"></i><span>{{ libelleProfil() }}</span>
-                    </a>
-                  </p-sidebar-menu-item>
-                }
-                @if (lienParametres(); as parametres) {
-                  <p-sidebar-menu-item>
-                    <a pSidebarMenuButton [routerLink]="parametres" routerLinkActive ariaCurrentWhenActive="page"
-                      #actifParametres="routerLinkActive" [isActive]="actifParametres.isActive"
-                      pTooltip="Modifier mon profil" tooltipPosition="right" [tooltipDisabled]="sidebarOuverte()">
-                      <i class="pi pi-cog" aria-hidden="true"></i><span>Modifier mon profil</span>
-                    </a>
-                  </p-sidebar-menu-item>
-                }
-                <p-sidebar-menu-item>
-                  <button type="button" pSidebarMenuButton (click)="seDeconnecter()"
-                    pTooltip="Déconnexion" tooltipPosition="right" [tooltipDisabled]="sidebarOuverte()">
-                    <i class="pi pi-sign-out" aria-hidden="true"></i><span>Déconnexion</span>
-                  </button>
-                </p-sidebar-menu-item>
-              </p-sidebar-menu>
-            </nav>
-          </p-sidebar-footer>
 
           <button type="button" pSidebarRail
             [attr.aria-label]="sidebarOuverte() ? 'Replier la navigation' : 'Déplier la navigation'"></button>

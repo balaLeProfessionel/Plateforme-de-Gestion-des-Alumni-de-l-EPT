@@ -94,26 +94,15 @@ describe('Navigation de l’espace membre', () => {
     expect(racine.querySelector('.entete-mobile a[href="/recherche"]')).not.toBeNull();
   });
 
-  it('garde des raccourcis du compte en bas de la barre, sans rubrique « à venir » vide', () => {
+  it('laisse le compte à l’avatar de la barre du haut, sans rubrique « à venir » vide', () => {
     const fixture = TestBed.createComponent(EspaceMembre);
     fixture.detectChanges();
     const racine = fixture.nativeElement as HTMLElement;
-    const pied = racine.querySelector('.barre-laterale nav[aria-label="Mon compte"]');
 
-    expect([...pied!.querySelectorAll('a')].map((lien) => lien.getAttribute('href'))).toEqual(['/profil', '/profil/parametres']);
-    expect([...pied!.querySelectorAll('a, button')].map((element) => element.textContent?.trim()))
-      .toEqual(['Mon profil', 'Modifier mon profil', 'Déconnexion']);
+    expect(racine.querySelector('.barre-laterale nav[aria-label="Mon compte"]')).toBeNull();
+    expect(racine.querySelector('.barre-laterale')?.textContent).not.toContain('Déconnexion');
     expect(racine.querySelector('.barre-laterale')?.textContent).not.toContain('À découvrir bientôt');
     expect(racine.querySelector('.menu-mobile')?.textContent).not.toContain('À découvrir bientôt');
-  });
-
-  it('ne propose à l’administration que « Mon compte » et la déconnexion en bas de la barre', () => {
-    utilisateur.set({ role: 'ADMIN', nom: 'EPT', prenom: 'Admin' });
-    const fixture = TestBed.createComponent(EspaceMembre);
-    fixture.detectChanges();
-    const pied = (fixture.nativeElement as HTMLElement).querySelector('.barre-laterale nav[aria-label="Mon compte"]');
-
-    expect([...pied!.querySelectorAll('a, button')].map((element) => element.textContent?.trim())).toEqual(['Mon compte', 'Déconnexion']);
   });
 
   it('synchronise la fermeture native du menu avec les boutons d’ouverture', () => {
@@ -289,10 +278,10 @@ describe('Navigation de l’espace membre', () => {
     expect(actualiserSignalements).toHaveBeenCalledOnce();
     expect(actualiserCompteur).not.toHaveBeenCalled();
     expect([...racine.querySelectorAll('.barre-laterale p-sidebar-group-label')].map((titre) => titre.textContent?.trim()))
-      .toEqual(['Pilotage', 'Membres', 'Stages', 'Emploi', 'Enquêtes', 'Mobilités', 'Partenariats', 'Contenus', 'Système', 'Plateforme']);
+      .toEqual(['Pilotage', 'Membres', 'Mobilités', 'Stages', 'Emploi', 'Enquêtes', 'Partenariats', 'Contenus', 'Système', 'Plateforme']);
     expect([...racine.querySelectorAll('.barre-laterale nav[aria-label="Navigation principale"] a')].map((lien) => lien.getAttribute('href'))).toEqual([
       '/admin', '/statistiques', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
-      '/admin/stages/offres', '/admin/stages/declarations', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/offres-emploi', '/admin/enquetes/campagnes', '/admin/enquetes/questionnaires', '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux',
+      '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux', '/admin/stages/offres', '/admin/stages/declarations?statut=DECLARE', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/offres-emploi', '/admin/enquetes/campagnes', '/admin/enquetes/questionnaires',
       '/admin/partenariats', '/admin/partenariats/conventions', '/admin/partenariats/accords',
       '/admin/publications', '/admin/signalements', '/admin/communautes', '/evenements', '/mentorat/gestion-programmes', '/admin/journal', '/annuaire', '/offres-emploi', '/partenaires',
     ]);
@@ -308,7 +297,7 @@ describe('Navigation de l’espace membre', () => {
     expect(racine.querySelector('.menu-mobile a[href="/admin/mon-compte"]')?.textContent?.trim()).toBe('Mon compte');
     expect([...racine.querySelectorAll('.menu-mobile a')].map((lien) => lien.getAttribute('href'))).toEqual([
       '/admin/mon-compte', '/admin', '/statistiques', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
-      '/admin/stages/offres', '/admin/stages/declarations', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/offres-emploi', '/admin/enquetes/campagnes', '/admin/enquetes/questionnaires', '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux',
+      '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux', '/admin/stages/offres', '/admin/stages/declarations?statut=DECLARE', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/offres-emploi', '/admin/enquetes/campagnes', '/admin/enquetes/questionnaires',
       '/admin/partenariats', '/admin/partenariats/conventions', '/admin/partenariats/accords',
       '/admin/publications', '/admin/signalements', '/admin/communautes', '/mentorat/gestion-programmes', '/admin/journal', '/offres-emploi', '/partenaires',
     ]);

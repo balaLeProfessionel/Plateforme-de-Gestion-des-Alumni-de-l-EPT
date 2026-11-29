@@ -1,5 +1,6 @@
 package ept.edu.sn.alumni_backend.statistiques.service;
 
+import ept.edu.sn.alumni_backend.statistiques.dto.StatistiquesInsertionResponse.Nationalites;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -99,6 +100,8 @@ public class ExportStatistiquesService {
             comptes(classeur, styles, "Pays", "Pays (code ISO)", s.pays());
             comptes(classeur, styles, "Contrats", "Contrat", s.contrats());
             comptes(classeur, styles, "Types d'employeur", "Type", s.typesOrganisme());
+            nationalites(classeur, styles, "Nationalités des diplômés", "Diplômés", s.nationalitesDiplomes());
+            nationalites(classeur, styles, "Nationalités des étudiants", "Étudiants", s.nationalitesEtudiants());
             Sheet cs = feuille(classeur, styles, "Contrats par secteur", "Secteur", "Contrat", "Diplômés en poste");
             int i = 1;
             for (var secteur : s.contratsParSecteur()) {
@@ -206,6 +209,16 @@ public class ExportStatistiquesService {
         ajuster(f, 5);
     }
 
+    private static void nationalites(XSSFWorkbook classeur, Styles styles, String nom, String colonne, Nationalites n) {
+        Sheet f = feuille(classeur, styles, nom, "Nationalité", colonne);
+        int i = 1;
+        for (Compte c : n.repartition()) ecrire(f.createRow(i++), styles, c.libelle(), c.nombre());
+        ecrire(f.createRow(i++), styles, "Non renseignée", n.total() - n.renseignees());
+        ecrire(f.createRow(i++), styles, "Nationalités représentées", n.nombre());
+        ecrire(f.createRow(i), styles, "Part d'autres nationalités que sénégalaise", new Taux(n.partEtrangers()));
+        ajuster(f, 2);
+    }
+
     private static void comptes(XSSFWorkbook classeur, Styles styles, String nom, String colonne, List<Compte> comptes) {
         Sheet f = feuille(classeur, styles, nom, colonne, "Diplômés");
         int i = 1;
@@ -298,6 +311,12 @@ public class ExportStatistiquesService {
             ligneValeur("Au Sénégal", nombre(s.zones().senegal()));
             ligneValeur("Ailleurs en Afrique", nombre(s.zones().afrique()));
             ligneValeur("Hors d'Afrique", nombre(s.zones().horsAfrique()));
+            y -= 10;
+            titreSection("Nationalités");
+            ligneValeur("Diplômés : nationalités représentées", nombre(s.nationalitesDiplomes().nombre()));
+            ligneValeur("Diplômés : autres nationalités que sénégalaise", pourcent(s.nationalitesDiplomes().partEtrangers()));
+            ligneValeur("Étudiants : nationalités représentées", nombre(s.nationalitesEtudiants().nombre()));
+            ligneValeur("Étudiants : autres nationalités que sénégalaise", pourcent(s.nationalitesEtudiants().partEtrangers()));
 
             int surLaPage = 0;
             for (ExportPdfRequest.Graphique g : graphiques) {

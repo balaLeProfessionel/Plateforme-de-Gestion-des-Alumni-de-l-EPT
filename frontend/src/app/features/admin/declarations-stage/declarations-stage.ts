@@ -15,7 +15,7 @@ type Onglet = 'DECLARE' | 'CONFIRME' | 'REFUSE';
 
 /** « ?statut=CONFIRME » ou « ?statut=REFUSE » ; sans paramètre, la file à traiter. */
 function ongletDepuis(statut: string | null): Onglet {
-  return statut === 'CONFIRME' || statut === 'REFUSE' ? statut : 'DECLARE';
+  return statut === 'DECLARE' || statut === 'REFUSE' ? statut : 'CONFIRME';
 }
 
 /** Stages trouvés par les étudiants hors offre (STA-10) : la file à valider ou refuser, puis l’historique. */
@@ -35,7 +35,7 @@ export class DeclarationsStage {
   protected readonly onglets: readonly { valeur: Onglet; libelle: string }[] = [
     { valeur: 'DECLARE', libelle: 'À traiter' }, { valeur: 'CONFIRME', libelle: 'Validés' }, { valeur: 'REFUSE', libelle: 'Refusés' },
   ];
-  protected readonly onglet = signal<Onglet>('DECLARE');
+  protected readonly onglet = signal<Onglet>('CONFIRME');
   protected readonly page = signal<Page<Declaration> | null>(null);
   protected readonly erreurChargement = signal<string | null>(null);
   protected readonly message = signal<string | null>(null);

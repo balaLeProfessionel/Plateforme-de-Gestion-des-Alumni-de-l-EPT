@@ -17,6 +17,8 @@ export interface RubriqueMenu extends RubriqueAVenir {
   libelleCompteur?: string;
   /** Rubrique active seulement sur son adresse exacte (le tableau de bord /admin, parent des autres). */
   exact?: boolean;
+  /** Paramètres d’adresse du lien (onglet ouvert par défaut), ignorés pour savoir si la rubrique est active. */
+  queryParams?: Record<string, string>;
 }
 
 /** Panneau « Mon espace » des petits écrans : dialog modal, focus piégé, défilement de la page bloqué. */

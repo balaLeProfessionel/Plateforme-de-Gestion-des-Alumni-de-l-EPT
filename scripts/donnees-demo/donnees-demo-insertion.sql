@@ -72,4 +72,16 @@ where email like '%@demo.ept-alumni.invalid' and role <> 'ORGANISME' and prenom 
 update utilisateur set genre = 'HOMME'
 where email like '%@demo.ept-alumni.invalid' and role <> 'ORGANISME' and prenom in ('Mamadou', 'Abdou', 'Ousseynou', 'Cheikh', 'Ibrahima', 'Malick', 'Thierno', 'Alassane', 'Elhadji', 'Souleymane', 'Djibril', 'Assane', 'Mor', 'Ismaïla', 'Moustapha', 'Omar', 'Boubacar', 'Idrissa', 'Aliou', 'Demba', 'Samba', 'Massamba', 'Mbaye', 'Khadim', 'Youssou', 'Fallou', 'Matar', 'Bamba', 'Ndiaga', 'Seydou');
 
+-- Nationalité FICTIVE des comptes de démonstration, tirée de façon stable à partir de l'identifiant : environ 80 % de
+-- Sénégalais, le reste réparti entre quinze pays d'Afrique, et environ 3 % laissés vides pour montrer la part
+-- « non renseignée ». Aucun compte réel n'est touché.
+update utilisateur u set nationalite = case
+    when t.tirage < 3 then null
+    when t.tirage < 81 then 'SN'
+    else (array['ML', 'GN', 'BF', 'NE', 'BJ', 'TG', 'CI', 'CM', 'MR', 'GA', 'TD', 'CG', 'KM', 'GM', 'DJ'])[1 + (t.tirage - 81) % 15]
+  end
+from (select id, abs(hashtext(id::text || ':nationalite')) % 100 as tirage from utilisateur
+      where email like '%@demo.ept-alumni.invalid' and role <> 'ORGANISME') t
+where t.id = u.id;
+
 commit;

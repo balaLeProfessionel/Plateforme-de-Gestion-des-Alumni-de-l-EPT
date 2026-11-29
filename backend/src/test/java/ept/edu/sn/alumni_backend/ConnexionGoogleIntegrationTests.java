@@ -278,7 +278,7 @@ class ConnexionGoogleIntegrationTests {
     private ResultActions inscription(String role, String complement) throws Exception {
         return mvc.perform(post("/api/auth/google/inscription").contentType(MediaType.APPLICATION_JSON)
             .content("{\"credential\":\"jeton-google\",\"prenom\":\"Awa\",\"nom\":\"Diop\",\"role\":\"" + role + "\""
-                + complement + "}"));
+                + ",\"genre\":\"FEMME\",\"nationalite\":\"SN\"" + complement + "}"));
     }
 
     private ResultActions connexion(String jeton) throws Exception {

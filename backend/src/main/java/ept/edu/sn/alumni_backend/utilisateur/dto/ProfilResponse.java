@@ -25,5 +25,7 @@ public record ProfilResponse(
     String situationActuelle,
     String paysResidence,
     /** Visible de son seul titulaire : absent du profil public. */
-    String genre
+    String genre,
+    /** Comme le genre : visible de son seul titulaire. */
+    String nationalite
 ) {}

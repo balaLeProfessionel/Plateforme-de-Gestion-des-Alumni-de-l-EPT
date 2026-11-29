@@ -72,7 +72,7 @@
               <div class="choix-statut champ">
                 <label [for]="'statut-' + m.id">Faire passer à</label>
                 <select [id]="'statut-' + m.id" [disabled]="enCours()" (change)="choisirStatut(m, $event)">
-                  <option value="">Choisir…</option>
+                  <option value="" disabled hidden selected>Choisir…</option>
                   @for (s of suites[m.statut]; track s) { <option [value]="s">{{ statuts[s] }}</option> }
                 </select>
               </div>

@@ -33,7 +33,11 @@ public record StatistiquesInsertionResponse(
     /** Type de l'organisme du poste en cours des diplômés en poste. */
     List<Compte> typesOrganisme,
     /** Contrats des diplômés en poste dans chacun des secteurs les plus fréquents. */
-    List<ContratsDuSecteur> contratsParSecteur) {
+    List<ContratsDuSecteur> contratsParSecteur,
+    /** Nationalités des diplômés retenus par les filtres. */
+    Nationalites nationalitesDiplomes,
+    /** Nationalités des étudiants actuels, filtrées par génie seulement. */
+    Nationalites nationalitesEtudiants) {
 
     /** filieresDirigees : génies dont le lecteur est chef de département (il voit alors les employeurs). */
     public record Perimetre(List<UUID> filieresDirigees, boolean employeursVisibles, boolean exportAutorise) {
@@ -66,6 +70,14 @@ public record StatistiquesInsertionResponse(
     }
 
     public record Zones(Integer senegal, Integer afrique, Integer horsAfrique, Integer inconnu) {
+    }
+
+    /**
+     * total : population ; renseignees : nationalité connue ; nombre : nationalités distinctes ;
+     * partEtrangers = (renseignees - senegal) / renseignees ; repartition : les dix premières, puis « Autres ».
+     */
+    public record Nationalites(Integer total, Integer renseignees, Integer nombre, Integer senegal, Double partEtrangers,
+        List<Compte> repartition) {
     }
 
     /** partFemmes = femmes / (femmes + hommes) ; les genres non renseignés n'y entrent pas. */

@@ -14,6 +14,7 @@ import { focaliserPremiereErreur } from '../../../shared/formulaires/focus-premi
 import { PageAdmin } from '../page-admin/page-admin';
 import { anneeOuNull, erreurAnnee } from '../saisie-annee';
 import { Genre, GENRES } from '../../../core/services/models/profil.model';
+import { PAYS } from '../../../core/data/pays';
 
 /** Valeur de la liste des filières qui ouvre la saisie libre. */
 const AUTRE_FILIERE = 'autre';
@@ -21,6 +22,7 @@ const VIERGE = {
   prenom: '', nom: '', email: '', role: 'ETUDIANT' as RoleAttribuable, filiere: '', filiereAutre: '', anneeEntree: '', anneeSortie: '',
   classe: '' as Classe | '',
   genre: '' as Genre | '',
+  nationalite: '',
 };
 
 /** Création d’un compte par l’administration : le mot de passe provisoire est montré une fois, et envoyé par e-mail. */
@@ -45,6 +47,7 @@ export class NouveauCompte {
   protected readonly autreFiliere = AUTRE_FILIERE;
   protected readonly classesParCycle = CLASSES_PAR_CYCLE;
   protected readonly genres = GENRES;
+  protected readonly pays = PAYS;
   protected readonly libellesClasse = LIBELLES_CLASSE;
   protected readonly parents = [{ libelle: 'Comptes', lien: '/admin/comptes' }];
   /** Le tableau de bord ouvre ce formulaire avec ?role=ADMIN quand la plateforme n’a qu’un super administrateur. */
@@ -60,6 +63,8 @@ export class NouveauCompte {
     required(champ.nom, { message: 'Le nom est obligatoire.' });
     maxLength(champ.nom, 100, { message: '100 caractères au maximum.' });
     required(champ.email, { message: 'L’adresse e-mail est obligatoire.' });
+    required(champ.genre, { message: 'Le genre est obligatoire.' });
+    required(champ.nationalite, { message: 'La nationalité est obligatoire.' });
     email(champ.email, { message: 'Cette adresse e-mail n’est pas valide.' });
     required(champ.filiereAutre, { message: 'Indiquez la filière.', when: ({ valueOf }) => valueOf(champ.filiere) === AUTRE_FILIERE });
     maxLength(champ.filiereAutre, 120, { message: '120 caractères au maximum.' });
@@ -92,6 +97,7 @@ export class NouveauCompte {
       anneeSortie: this.avecSortie() ? anneeOuNull(saisie.anneeSortie) : null,
       classe: this.avecClasse() ? saisie.classe || null : null,
       genre: saisie.genre || null,
+      nationalite: saisie.nationalite || null,
     }).subscribe({
       next: (cree) => {
         this.enCours.set(false);

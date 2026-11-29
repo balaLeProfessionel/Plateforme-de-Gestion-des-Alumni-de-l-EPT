@@ -41,5 +41,8 @@ public record ProfilRequest(
     String paysResidence,
     // Chaîne vide : efface la valeur
     @Pattern(regexp = "^(FEMME|HOMME)?$", message = "Genre inconnu")
-    String genre
+    String genre,
+    // Obligatoire : une chaîne vide ne l'efface pas
+    @Pattern(regexp = "^([A-Z]{2})?$", message = "La nationalité doit être un code ISO à deux lettres (SN, ML…)")
+    String nationalite
 ) {}

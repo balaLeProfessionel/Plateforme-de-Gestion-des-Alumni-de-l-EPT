@@ -125,6 +125,10 @@ public class Utilisateur {
     @Column(length = 2)
     private String paysResidence;
 
+    /** Nationalité, code ISO 3166-1 alpha-2 (SN, ML…) : obligatoire sauf pour un organisme, privée, pour les statistiques. */
+    @Column(length = 2)
+    private String nationalite;
+
     private LocalDateTime dateCreation;
 
     @OneToMany(mappedBy = "utilisateur")

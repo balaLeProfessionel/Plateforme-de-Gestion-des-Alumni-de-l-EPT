@@ -1,5 +1,6 @@
 package ept.edu.sn.alumni_backend.auth;
 
+import ept.edu.sn.alumni_backend.statistiques.service.CodesPays;
 import ept.edu.sn.alumni_backend.filiere.service.FiliereService;
 import ept.edu.sn.alumni_backend.admin.PermissionAdmin;
 import java.security.SecureRandom;
@@ -65,7 +66,7 @@ public class AuthService {
         String email = normaliser(request.email());
         Utilisateur utilisateur = creerCompte(email, passwordEncoder.encode(request.password()), new ProfilInscription(
             request.nom(), request.prenom(), request.role(), request.telephone(),
-            request.anneeSortie(), request.filiere(), request.nomOrganisme(), request.genre()));
+            request.anneeSortie(), request.filiere(), request.nomOrganisme(), request.genre(), request.nationalite()));
         genererEtEnvoyerCode(utilisateur);
 
         return new InscriptionResponse(email,
@@ -281,6 +282,7 @@ public class AuthService {
         utilisateur.setFiliere(filiereService.trouverOuCreer(request.filiere(), auteur));
         utilisateur.setClasse(request.role() == TypeRole.ETUDIANT ? request.classe() : null);
         utilisateur.setGenre(request.role() == TypeRole.ORGANISME ? null : request.genre());
+        utilisateur.setNationalite(CodesPays.normaliser(request.nationalite()));
 
         utilisateur = utilisateurRepository.save(utilisateur);
 
@@ -380,7 +382,8 @@ public class AuthService {
 
     /** Ce que la personne déclare à l'inscription, hors adresse et mot de passe. */
     public record ProfilInscription(String nom, String prenom, TypeRole role, String telephone,
-                                    Integer anneeSortie, String filiere, String nomOrganisme, Genre genre) {}
+                                    Integer anneeSortie, String filiere, String nomOrganisme, Genre genre,
+                                    String nationalite) {}
 
     /** Règles communes aux deux inscriptions : rôle ouvert, adresse libre, nom d'organisme. */
     private Utilisateur creerCompte(String email, String motDePasseChiffre, ProfilInscription profil) {
@@ -398,6 +401,13 @@ public class AuthService {
                 && (profil.nomOrganisme() == null || profil.nomOrganisme().isBlank())) {
             throw new NomOrganismeManquantException("Le nom de l'organisme est obligatoire");
         }
+        if (profil.role() != TypeRole.ORGANISME && profil.genre() == null) {
+            throw new IllegalArgumentException("Le genre est obligatoire");
+        }
+        String nationalite = profil.role() == TypeRole.ORGANISME ? null : CodesPays.normaliser(profil.nationalite());
+        if (profil.role() != TypeRole.ORGANISME && nationalite == null) {
+            throw new IllegalArgumentException("La nationalité est obligatoire : choisissez un pays de la liste.");
+        }
 
         Utilisateur utilisateur = new Utilisateur();
         utilisateur.setNom(profil.nom());
@@ -410,6 +420,7 @@ public class AuthService {
         utilisateur.setTelephone(profil.telephone());
         utilisateur.setAnneeSortie(profil.anneeSortie());
         utilisateur.setGenre(profil.role() == TypeRole.ORGANISME ? null : profil.genre());
+        utilisateur.setNationalite(nationalite);
         utilisateur.setFiliere(filiereService.exigerExistante(profil.filiere()));
 
         if (profil.role() == TypeRole.ORGANISME) {

@@ -14,18 +14,19 @@ import { focaliserPremiereErreur } from '../../../../shared/formulaires/focus-pr
 import { BoutonGoogle } from '../../bouton-google/bouton-google';
 import { CadreInscription, ETAPES_INSCRIPTION, ETAPES_INSCRIPTION_GOOGLE } from '../cadre-inscription/cadre-inscription';
 import { GENRES } from '../../../../core/services/models/profil.model';
+import { PAYS } from '../../../../core/data/pays';
 
 const LONGUEUR_MOT_DE_PASSE = 8;
 /** Profils ouverts à l'inscription libre (les étudiants sont créés par l'école). */
 const ROLES_OUVERTS = ['ALUMNI', 'PERSONNEL', 'ORGANISME', 'VISITEUR'];
 
 type Etape = 'identite' | 'compte';
-type Champ = 'nom' | 'prenom' | 'nomOrganisme' | 'email' | 'password' | 'filiere' | 'anneeSortie' | 'telephone';
+type Champ = 'nom' | 'prenom' | 'nomOrganisme' | 'email' | 'password' | 'filiere' | 'anneeSortie' | 'telephone' | 'genre' | 'nationalite';
 
 // Champs verifies avant de quitter chaque etape
 const CHAMPS_ETAPE: Record<Etape, Champ[]> = {
   identite: ['nomOrganisme', 'prenom', 'nom', 'email', 'telephone'],
-  compte: ['filiere', 'anneeSortie', 'password']
+  compte: ['filiere', 'anneeSortie', 'genre', 'nationalite', 'password']
 };
 
 // Inscription en deux etapes (apres le choix du profil) : qui vous etes, puis
@@ -54,6 +55,7 @@ export class Formulaire {
 
   protected readonly filieres = inject(FilieresService).proposees();
   protected readonly genres = GENRES;
+  protected readonly pays = PAYS;
 
   constructor() {
     // Profil inconnu dans l'adresse (ETUDIANT, faute de frappe…) : retour au choix,
@@ -107,7 +109,8 @@ export class Formulaire {
     filiere: '',
     anneeSortie: '',
     telephone: '',
-    genre: ''
+    genre: '',
+    nationalite: ''
   });
 
   protected readonly formulaire = form(this.modele, (champ) => {
@@ -121,6 +124,8 @@ export class Formulaire {
     minLength(champ.password, LONGUEUR_MOT_DE_PASSE, { message: 'Au moins 8 caractères' });
     pattern(champ.anneeSortie, /^((19[5-9]\d)|(20\d\d))?$/, { message: 'Une année entre 1950 et 2099, par exemple 2021' });
     pattern(champ.telephone, /^[+\d][\d\s.-]{6,}$|^$/, { message: 'Un numéro de téléphone, par exemple 77 123 45 67' });
+    required(champ.genre, { message: 'Le genre est obligatoire', when: () => !this.estOrganisme() });
+    required(champ.nationalite, { message: 'La nationalité est obligatoire', when: () => !this.estOrganisme() });
     required(champ.nomOrganisme, {
       message: "Le nom de l'organisme est obligatoire",
       when: () => this.estOrganisme()
@@ -205,6 +210,9 @@ export class Formulaire {
     }
     if (this.estOrganisme()) {
       corps['nomOrganisme'] = m.nomOrganisme.trim();
+    } else {
+      corps['genre'] = m.genre;
+      corps['nationalite'] = m.nationalite;
     }
 
     const google = this.google();

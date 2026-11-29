@@ -11,7 +11,7 @@
     <div class="champ">
       <label for="classe-compte">Nouvelle classe</label>
       <select id="classe-compte" (change)="choisir($event)">
-        <option value="" [selected]="!choix()">Choisissez…</option>
+        <option value="" disabled hidden [selected]="!choix()">Choisissez…</option>
         @for (groupe of classesParCycle; track groupe.cycle) {
           <optgroup [label]="groupe.cycle">
             @for (classe of groupe.classes; track classe) { <option [value]="classe" [selected]="classe === choix()">{{ libelles[classe] }}</option> }

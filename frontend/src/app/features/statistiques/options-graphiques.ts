@@ -118,13 +118,13 @@ export function optionsDelai(tranches: readonly CompteStatistique[]): OptionsGra
 }
 
 /** Barres horizontales triées : secteurs ou employeurs, une seule couleur, valeur au bout de la barre. */
-export function optionsClassement(comptes: readonly CompteStatistique[], couleur = COULEUR_UNIQUE): OptionsGraphique {
+export function optionsClassement(comptes: readonly CompteStatistique[], couleur = COULEUR_UNIQUE, unite = 'diplômés'): OptionsGraphique {
   return {
     ...base(),
     grid: { left: 8, right: 40, top: 8, bottom: 8, containLabel: true },
     tooltip: {
       ...infobulle(), trigger: 'item',
-      formatter: (p: unknown) => { const c = comptes[premier(p).dataIndex]; return `<strong>${c.libelle}</strong><br>${effectif(c.nombre)} diplômés`; },
+      formatter: (p: unknown) => { const c = comptes[premier(p).dataIndex]; return `<strong>${c.libelle}</strong><br>${effectif(c.nombre)} ${unite}`; },
     },
     xAxis: { type: 'value', minInterval: 1, show: false },
     yAxis: { type: 'category', inverse: true, data: comptes.map((c) => c.libelle), ...axe(),

@@ -24,6 +24,7 @@ interface ModeleInfos {
   paysResidence: string;
   situationActuelle: SituationActuelle | '';
   genre: Genre | '';
+  nationalite: string;
   posteActuel: string;
   lienLinkedin: string;
   lienPortfolio: string;
@@ -39,6 +40,7 @@ const MODELE_VIDE: ModeleInfos = {
   paysResidence: '',
   situationActuelle: '',
   genre: '',
+  nationalite: '',
   posteActuel: '',
   lienLinkedin: '',
   lienPortfolio: '',
@@ -71,6 +73,7 @@ function versModele(profil: Profil | null): ModeleInfos {
     paysResidence: profil.paysResidence ?? '',
     situationActuelle: profil.situationActuelle ?? '',
     genre: profil.genre ?? '',
+    nationalite: profil.nationalite ?? '',
     posteActuel: profil.posteActuel ?? '',
     lienLinkedin: profil.lienLinkedin ?? '',
     lienPortfolio: profil.lienPortfolio ?? '',
@@ -146,12 +149,14 @@ export class InfosPersonnelles {
     return CHAMPS_CV.some((champ) => avant[champ] !== apres[champ]);
   });
 
-  // L'identité est obligatoire. Les autres informations restent facultatives.
+  // L'identité, le genre et la nationalité sont obligatoires. Les autres informations restent facultatives.
   protected readonly formulaire = form(this.modele, (champ) => {
     required(champ.nom, { message: 'Le nom est obligatoire' });
     maxLength(champ.nom, 100, { message: '100 caractères maximum' });
     required(champ.prenom, { message: 'Le prénom est obligatoire' });
     maxLength(champ.prenom, 100, { message: '100 caractères maximum' });
+    required(champ.genre, { message: 'Le genre est obligatoire' });
+    required(champ.nationalite, { message: 'La nationalité est obligatoire' });
     maxLength(champ.bio, 1000, { message: '1000 caractères maximum' });
     maxLength(champ.villeResidence, 255, { message: '255 caractères maximum' });
     maxLength(champ.posteActuel, 255, { message: '255 caractères maximum' });
@@ -182,6 +187,7 @@ export class InfosPersonnelles {
       paysResidence: valeurs.paysResidence,
       ...(this.afficherSituation() ? { situationActuelle: valeurs.situationActuelle } : {}),
       genre: valeurs.genre,
+      nationalite: valeurs.nationalite,
       posteActuel: valeurs.posteActuel.trim(),
       lienLinkedin: valeurs.lienLinkedin.trim(),
       lienPortfolio: valeurs.lienPortfolio.trim(),

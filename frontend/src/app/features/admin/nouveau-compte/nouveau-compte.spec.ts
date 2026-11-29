@@ -51,7 +51,7 @@ describe('NouveauCompte', () => {
     await soumettre();
     http.expectNone('/api/admin/comptes');
     expect([...racine().querySelectorAll('.erreur-champ')].map((e) => e.textContent?.trim())).toEqual([
-      'Le prénom est obligatoire.', 'Le nom est obligatoire.', 'L’adresse e-mail est obligatoire.', 'Indiquez une année sur quatre chiffres.',
+      'Le prénom est obligatoire.', 'Le nom est obligatoire.', 'L’adresse e-mail est obligatoire.', 'Le genre est obligatoire.', 'La nationalité est obligatoire.', 'Indiquez une année sur quatre chiffres.',
     ]);
     expect(document.activeElement?.id).toBe('compte-prenom');
   });
@@ -60,6 +60,8 @@ describe('NouveauCompte', () => {
     saisir('compte-prenom', ' Awa ');
     saisir('compte-nom', 'Diop');
     saisir('compte-email', 'awa.diop@ept.sn');
+    saisir('compte-genre', 'FEMME', 'change');
+    saisir('compte-nationalite', 'SN', 'change');
     saisir('compte-role', 'ALUMNI', 'change');
     saisir('compte-entree', '2016');
     saisir('compte-sortie', '2019');
@@ -67,7 +69,7 @@ describe('NouveauCompte', () => {
 
     const requete = http.expectOne({ method: 'POST', url: '/api/admin/comptes' });
     expect(requete.request.body).toEqual({
-      prenom: 'Awa', nom: 'Diop', email: 'awa.diop@ept.sn', role: 'ALUMNI', filiere: null, anneeEntree: 2016, anneeSortie: 2019, classe: null, genre: null,
+      prenom: 'Awa', nom: 'Diop', email: 'awa.diop@ept.sn', role: 'ALUMNI', filiere: null, anneeEntree: 2016, anneeSortie: 2019, classe: null, genre: 'FEMME', nationalite: 'SN',
     });
     requete.flush({ id: 'c1', email: 'awa.diop@ept.sn', nom: 'Diop', prenom: 'Awa', role: 'ALUMNI', motDePasseTemporaire: 'Xy7kP2mQ9rTs' });
     await fixture.whenStable();
@@ -97,6 +99,8 @@ describe('NouveauCompte', () => {
     saisir('compte-prenom', 'Awa');
     saisir('compte-nom', 'Diop');
     saisir('compte-email', 'awa.diop@ept.sn');
+    saisir('compte-genre', 'FEMME', 'change');
+    saisir('compte-nationalite', 'SN', 'change');
     saisir('compte-filiere', 'autre', 'change');
     await soumettre();
     http.expectNone('/api/admin/comptes');
@@ -111,6 +115,8 @@ describe('NouveauCompte', () => {
     saisir('compte-prenom', 'Awa');
     saisir('compte-nom', 'Diop');
     saisir('compte-email', 'awa.diop@ept.sn');
+    saisir('compte-genre', 'FEMME', 'change');
+    saisir('compte-nationalite', 'SN', 'change');
     saisir('compte-filiere', 'Génie Civil', 'change');
     await soumettre();
     expect(http.expectOne('/api/admin/comptes').request.body.filiere).toBe('Génie Civil');
@@ -120,6 +126,8 @@ describe('NouveauCompte', () => {
     saisir('compte-prenom', 'Awa');
     saisir('compte-nom', 'Diop');
     saisir('compte-email', 'awa@ept.sn');
+    saisir('compte-genre', 'FEMME', 'change');
+    saisir('compte-nationalite', 'SN', 'change');
     await soumettre();
     http.expectOne('/api/admin/comptes').flush({ message: 'Cet email est déjà utilisé' }, { status: 409, statusText: 'Conflict' });
     await fixture.whenStable();
