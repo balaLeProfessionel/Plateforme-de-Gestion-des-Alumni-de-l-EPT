@@ -79,6 +79,15 @@
 
 .lien-connexion:hover { text-decoration: none; }
 
+.compte { display: flex; align-items: center; gap: 0.5rem; }
+
+/* Barre sombre : les variables héritées éclaircissent l'icône du bouton partagé. */
+.theme-barre {
+  --ept-primary: var(--ept-text-on-dark);
+  --ept-primary-light: rgb(255 255 255 / 0.15);
+  --ept-focus-clair: var(--ept-text-on-dark);
+}
+
 /* PrimeIcons n'a pas de silhouette dans un cercle : le cercle est tracé ici. */
 .lien-connexion .pi-user {
   display: inline-flex;
