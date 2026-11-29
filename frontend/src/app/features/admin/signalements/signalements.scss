@@ -5,7 +5,7 @@
     border: 1px solid var(--ept-border); border-radius: 999px; background: white;
     color: var(--ept-primary-dark); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
     &:hover { border-color: var(--ept-primary); }
-    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: white; .nombre { background: white; } }
+    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); .nombre { background: var(--ept-surface); } }
   }
   .nombre { padding: 0 .4rem; border-radius: 999px; background: var(--ept-gold-light); color: var(--ept-gold-dark); font-size: .72rem; }
 }

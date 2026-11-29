@@ -71,9 +71,9 @@
   @include bouton;
   @include focus;
   background: var(--ept-primary);
-  color: var(--ept-text-on-dark);
+  color: var(--ept-text-on-primary);
 
-  &:hover { background: var(--ept-primary-dark); }
+  &:hover { background: var(--ept-primary-hover); }
 }
 
 @mixin bouton-ciel {
@@ -91,7 +91,7 @@
   border-color: var(--ept-primary);
   color: var(--ept-primary);
 
-  &:hover { background: var(--ept-primary); color: var(--ept-text-on-dark); }
+  &:hover { background: var(--ept-primary); color: var(--ept-text-on-primary); }
 }
 
 @mixin bouton-trait-clair {

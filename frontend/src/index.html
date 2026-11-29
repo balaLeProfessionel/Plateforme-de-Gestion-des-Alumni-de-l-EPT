@@ -13,11 +13,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Thème posé avant le premier affichage (pas d’éclair blanc) ; mêmes règles que ThemeService. -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('ept-theme'); } catch (e) {}
+      var sombre = theme ? theme === 'sombre' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (sombre) { document.documentElement.classList.add('theme-sombre'); document.documentElement.style.colorScheme = 'dark'; }
+    })();
+  </script>
   <!-- Écran d’attente : affiché tant qu’Angular n’a pas démarré, puis remplacé par l’application. -->
   <style>
     .demarrage { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.25rem;
       background: #f8f9fa; color: #014365; font-family: Inter, system-ui, sans-serif; }
     .demarrage img { width: 4.5rem; height: 4.5rem; }
+    .theme-sombre .demarrage { background: #0b1b26; color: #e6eef3; }
     .demarrage p { margin: 0; font-size: .95rem; font-weight: 600; }
     .demarrage .barre { width: 9rem; height: .25rem; overflow: hidden; border-radius: 999px; background: #dbe7ee; }
     .demarrage .barre span { display: block; width: 40%; height: 100%; border-radius: inherit; background: #014365;

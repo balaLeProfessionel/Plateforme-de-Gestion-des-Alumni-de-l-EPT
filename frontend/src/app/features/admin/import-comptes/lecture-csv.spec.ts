@@ -6,7 +6,7 @@ describe('lireCsvComptes', () => {
     expect(lecture.erreur).toBeNull();
     expect(lecture.lignes).toEqual([{
       numero: 1, prenom: 'Awa', nom: 'Diop', email: 'awa.diop@ept.sn', filiere: 'Génie civil; option eau',
-      anneeEntree: 2026, anneeSortie: null, classe: null, probleme: null,
+      anneeEntree: 2026, anneeSortie: null, classe: null, genre: null, probleme: null,
     }]);
   });
 

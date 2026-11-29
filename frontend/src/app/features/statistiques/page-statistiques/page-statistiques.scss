@@ -1,0 +1,103 @@
+@use 'responsive' as *;
+
+.page-statistiques {
+  width: min(100% - 2rem, 1180px);
+  margin: 0 auto;
+  padding: 1.25rem 0 6rem;
+}
+
+.entete h1 {
+  margin: 0;
+  color: var(--ept-primary-dark);
+  font-family: var(--ept-font-heading);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  line-height: 1.15;
+}
+
+.introduction, .fraicheur, .aide {
+  max-width: 52rem;
+  margin: 0.35rem 0 0;
+  color: var(--ept-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.fraicheur { margin: 0 0 0.5rem; font-size: 0.8rem; }
+
+.choix-genie {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
+
+  button {
+    flex: none;
+    min-height: 2.4rem;
+    padding: 0 1rem;
+    border: 1px solid var(--ept-border-champ);
+    border-radius: 999px;
+    background: var(--ept-surface);
+    color: var(--ept-text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
+}
+
+.liste-genie { display: grid; gap: 0.3rem; min-width: 0; }
+
+label { color: var(--ept-text-secondary); font-size: 0.8rem; font-weight: 600; }
+
+select {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ept-border-champ);
+  border-radius: var(--ept-radius-sm);
+  background: var(--ept-surface);
+  color: var(--ept-text);
+  font: inherit;
+}
+
+button:focus-visible, select:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+
+.titre-zone {
+  margin: 2rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ept-border);
+  color: var(--ept-primary-dark);
+  font-family: var(--ept-font-heading);
+  font-size: 1.35rem;
+}
+
+/* Bureau : des onglets ; téléphone : une liste, les noms de génie sont trop longs pour une ligne. */
+.choix-genie { display: none; margin-bottom: 1rem; }
+.liste-genie { margin-bottom: 1rem; }
+
+.choix-genie button[aria-pressed='true'] {
+  border-color: var(--couleur-genie, var(--ept-primary));
+  box-shadow: inset 0 -3px 0 var(--couleur-genie, var(--ept-sky));
+}
+
+.etat {
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--ept-border);
+  border-radius: var(--ept-radius);
+  text-align: center;
+
+  h2, h3 { margin: 0 0 0.35rem; color: var(--ept-primary-dark); font-size: 1.1rem; }
+  p { margin: 0; color: var(--ept-text-secondary); }
+}
+
+.squelettes { display: grid; gap: 0.75rem; }
+.squelette { height: 7rem; border-radius: var(--ept-radius); background: var(--ept-squelette); }
+.actualisation { opacity: 0.55; transition: opacity 0.2s; }
+
+@include a-partir-de(bureau) {
+  .page-statistiques { width: min(100% - 3rem, 1180px); padding-top: 1.5rem; }
+  .choix-genie { display: flex; flex-wrap: wrap; }
+  .liste-genie { display: none; }
+}

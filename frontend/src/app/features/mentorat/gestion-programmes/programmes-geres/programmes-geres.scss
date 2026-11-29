@@ -22,7 +22,7 @@
   padding: 0.55rem 1rem;
   border-radius: var(--ept-radius-sm);
   background: var(--ept-primary);
-  color: white;
+  color: var(--ept-text-on-primary);
   font-weight: 700;
   text-decoration: none;
 
@@ -78,7 +78,7 @@
   p { max-width: 30rem; color: var(--ept-text-secondary); }
 }
 
-.squelette { min-height: 6rem; border-radius: var(--ept-radius); background: #edf1f3; }
+.squelette { min-height: 6rem; border-radius: var(--ept-radius); background: var(--ept-bg); }
 
 @media (max-width: 560px) {
   .programmes-page { width: min(100% - 2rem, 1100px); }

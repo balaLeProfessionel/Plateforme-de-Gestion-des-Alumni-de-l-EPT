@@ -33,7 +33,7 @@ h2 { @include titre-section; max-width: 16ch; }
   height: 5.75rem;
   overflow: hidden;
   border-radius: 1.5rem;
-  background: var(--ept-primary-dark);
+  background: var(--ept-fond-marque);
   color: var(--ept-text-on-dark);
   transition: height 0.4s, flex-grow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
 

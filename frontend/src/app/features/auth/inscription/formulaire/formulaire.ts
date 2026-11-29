@@ -13,6 +13,7 @@ import { ChampFormulaire } from '../../../../shared/formulaires/champ-formulaire
 import { focaliserPremiereErreur } from '../../../../shared/formulaires/focus-premiere-erreur';
 import { BoutonGoogle } from '../../bouton-google/bouton-google';
 import { CadreInscription, ETAPES_INSCRIPTION, ETAPES_INSCRIPTION_GOOGLE } from '../cadre-inscription/cadre-inscription';
+import { GENRES } from '../../../../core/services/models/profil.model';
 
 const LONGUEUR_MOT_DE_PASSE = 8;
 /** Profils ouverts à l'inscription libre (les étudiants sont créés par l'école). */
@@ -52,6 +53,7 @@ export class Formulaire {
   protected readonly role = linkedSignal(() => this.roleAdresse());
 
   protected readonly filieres = inject(FilieresService).proposees();
+  protected readonly genres = GENRES;
 
   constructor() {
     // Profil inconnu dans l'adresse (ETUDIANT, faute de frappe…) : retour au choix,
@@ -104,7 +106,8 @@ export class Formulaire {
     password: '',
     filiere: '',
     anneeSortie: '',
-    telephone: ''
+    telephone: '',
+    genre: ''
   });
 
   protected readonly formulaire = form(this.modele, (champ) => {

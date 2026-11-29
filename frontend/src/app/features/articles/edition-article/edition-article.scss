@@ -7,14 +7,14 @@
 .feuille { box-sizing: border-box; display: grid; flex: 1 1 auto; align-content: start; width: 100%; max-width: 44rem;
   margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
 
-textarea { box-sizing: border-box; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ept-text, #1d2a33);
+textarea { box-sizing: border-box; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ept-text, var(--ept-primary-dark));
   font: inherit; resize: none; field-sizing: content; overflow: hidden; }
 textarea::placeholder { color: #8ea3b0; }
 textarea:focus { outline: none; }
 textarea:focus-visible { outline: none; box-shadow: -1.25rem 0 0 -1.1rem var(--ept-sky); }
 .titre { margin-top: 1rem; color: var(--ept-primary-dark); font-family: var(--ept-font-heading); font-size: clamp(1.6rem, 4vw, 2.1rem);
   font-weight: 600; line-height: 1.2; }
-.resume { margin-top: 1rem; color: #3d5566; font-size: 1.1rem; line-height: 1.55; }
+.resume { margin-top: 1rem; color: var(--ept-primary-dark); font-size: 1.1rem; line-height: 1.55; }
 .contenu { min-height: 45vh; font-size: 1.05rem; line-height: 1.75; }
 hr { width: 100%; margin: 1.5rem 0; border: 0; border-top: 1px solid var(--ept-border); }
 .apercu { min-height: 45vh; }

@@ -88,8 +88,10 @@ describe('Navigation de l’espace membre', () => {
     expect([...racine.querySelectorAll('.barre-laterale nav button[aria-disabled="true"]')]
       .map((lien) => lien.getAttribute('aria-label')))
       .toEqual([]);
-    // En-tête mobile : la marque et la cloche seulement, le compte passe par « Menu » en bas.
-    expect(racine.querySelector('.entete-mobile button:not(.bouton-cloche)')).toBeNull();
+    // En-tête mobile : loupe (lien vers la recherche), thème et cloche ; le compte est dans le panneau « Menu ».
+    expect(racine.querySelector('.entete-mobile button:not(.bouton-cloche):not(.bouton-theme)')).toBeNull();
+    expect(racine.querySelector('.entete-mobile .bouton-theme')).not.toBeNull();
+    expect(racine.querySelector('.entete-mobile a[href="/recherche"]')).not.toBeNull();
   });
 
   it('synchronise la fermeture native du menu avec les boutons d’ouverture', () => {
@@ -142,15 +144,15 @@ describe('Navigation de l’espace membre', () => {
     fixture.detectChanges();
 
     expect(racine.querySelector('.barre-laterale app-avatar-membre img')).toBeNull();
-    expect(racine.querySelector('.barre-laterale app-avatar-membre')?.textContent?.trim()).toBe('AD');
-    expect(racine.querySelector('.barre-laterale app-avatar-membre')?.getAttribute('data-role')).toBe('ALUMNI');
+    expect(racine.querySelector('.barre-outils .bouton-compte app-avatar-membre')?.textContent?.trim()).toBe('AD');
+    expect(racine.querySelector('.barre-outils .bouton-compte app-avatar-membre')?.getAttribute('data-role')).toBe('ALUMNI');
   });
 
   it('regroupe profil, paramètres et déconnexion dans le menu du compte', () => {
     const fixture = TestBed.createComponent(EspaceMembre);
     fixture.detectChanges();
     const racine = fixture.nativeElement as HTMLElement;
-    const compte = racine.querySelector('.bouton-compte-lateral') as HTMLButtonElement;
+    const compte = racine.querySelector('.bouton-compte') as HTMLButtonElement;
 
     expect(compte.getAttribute('aria-label')).toBe('Menu du compte de Awa Diop, Alumni');
     compte.click();
@@ -187,7 +189,7 @@ describe('Navigation de l’espace membre', () => {
     expect(racine.querySelector('a[href="/mentorat"]')).toBeNull();
     expect(racine.querySelector('a[href="/evenements"]')).not.toBeNull();
     expect(racine.querySelector('a[href="/articles"]')).not.toBeNull();
-    (racine.querySelector('.bouton-compte-lateral') as HTMLButtonElement).click();
+    (racine.querySelector('.bouton-compte') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect([...document.querySelectorAll('#menu-compte [role="menuitem"]')].map((entree) => entree.textContent?.trim()))
       .toEqual(['Mon organisme', 'Déconnexion']);
@@ -237,13 +239,13 @@ describe('Navigation de l’espace membre', () => {
   it('marque le bouton du compte comme page courante sur son propre profil, pas sur celui d’un autre', async () => {
     const fixture = TestBed.createComponent(EspaceMembre);
     const routeur = TestBed.inject(Router);
-    const bouton = () => (fixture.nativeElement as HTMLElement).querySelector('.bouton-compte-lateral');
+    const bouton = () => (fixture.nativeElement as HTMLElement).querySelector('.bouton-compte');
     await routeur.navigateByUrl('/profil');
     fixture.detectChanges();
-    expect(bouton()?.getAttribute('data-active')).toBe('true');
+    expect(bouton()?.classList.contains('actif')).toBe(true);
     await routeur.navigateByUrl('/profil/un-autre-membre');
     fixture.detectChanges();
-    expect(bouton()?.getAttribute('data-active')).not.toBe('true');
+    expect(bouton()?.classList.contains('actif')).toBe(false);
   });
 
   it('relit le compte au chargement : statut et permissions ont pu changer depuis la connexion', () => {
@@ -267,7 +269,7 @@ describe('Navigation de l’espace membre', () => {
     expect([...racine.querySelectorAll('.barre-laterale p-sidebar-group-label')].map((titre) => titre.textContent?.trim()))
       .toEqual(['Pilotage', 'Membres', 'Stages', 'Emploi', 'Enquêtes', 'Mobilités', 'Partenariats', 'Contenus', 'Système', 'Plateforme', 'À découvrir bientôt']);
     expect([...racine.querySelectorAll('.barre-laterale nav a')].map((lien) => lien.getAttribute('href'))).toEqual([
-      '/admin', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
+      '/admin', '/statistiques', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
       '/admin/stages/offres', '/admin/stages/declarations', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/offres-emploi', '/admin/enquetes/campagnes', '/admin/enquetes/questionnaires', '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux',
       '/admin/partenariats', '/admin/partenariats/conventions', '/admin/partenariats/accords',
       '/admin/publications', '/admin/signalements', '/admin/communautes', '/evenements', '/mentorat/gestion-programmes', '/admin/journal', '/annuaire', '/offres-emploi', '/partenaires',
@@ -283,7 +285,7 @@ describe('Navigation de l’espace membre', () => {
     // Le panneau mobile reprend les rubriques d'administration ; Annuaire et Événements sont dans la barre du bas.
     expect(racine.querySelector('.menu-mobile a[href="/admin/mon-compte"]')?.textContent?.trim()).toBe('Mon compte');
     expect([...racine.querySelectorAll('.menu-mobile a')].map((lien) => lien.getAttribute('href'))).toEqual([
-      '/admin/mon-compte', '/admin', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
+      '/admin/mon-compte', '/admin', '/statistiques', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
       '/admin/stages/offres', '/admin/stages/declarations', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/offres-emploi', '/admin/enquetes/campagnes', '/admin/enquetes/questionnaires', '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux',
       '/admin/partenariats', '/admin/partenariats/conventions', '/admin/partenariats/accords',
       '/admin/publications', '/admin/signalements', '/admin/communautes', '/mentorat/gestion-programmes', '/admin/journal', '/offres-emploi', '/partenaires',

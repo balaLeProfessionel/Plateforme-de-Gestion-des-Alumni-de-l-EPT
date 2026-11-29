@@ -65,7 +65,7 @@
   align-self: center;
   padding: 0.05rem 0.5rem;
   border-radius: 999px;
-  background: #d4eef8;
+  background: var(--ept-primary-light);
   color: var(--ept-primary);
   font-size: 0.68rem;
   font-weight: 700;
@@ -153,14 +153,14 @@
   border: 1px solid var(--ept-primary);
   border-radius: 999px;
   background: var(--ept-primary);
-  color: var(--ept-text-on-dark);
+  color: var(--ept-text-on-primary);
   font: inherit;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 
   i { font-size: 0.75rem; }
-  &:hover:not(:disabled) { background: var(--ept-primary-dark); }
+  &:hover:not(:disabled) { background: var(--ept-primary-hover); }
   &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
   &:disabled { cursor: wait; opacity: 0.6; }
 }

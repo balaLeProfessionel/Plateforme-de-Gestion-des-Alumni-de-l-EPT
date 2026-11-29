@@ -1,3 +1,4 @@
+import { Genre } from './profil.model';
 import { Classe } from './classe.model';
 
 export type StatutCompte = 'EN_ATTENTE' | 'ACTIF' | 'SUSPENDU';
@@ -74,6 +75,8 @@ export interface CreationCompte {
   anneeSortie: number | null;
   /** Pour un étudiant seulement. */
   classe: Classe | null;
+  /** Facultatif ; seulement pour les statistiques de parité. */
+  genre: Genre | null;
 }
 
 export interface CompteCree {
@@ -94,6 +97,8 @@ export interface LigneImport {
   anneeSortie: number | null;
   /** Texte du fichier (« DIC1 », « Master 2 »…), interprété par le serveur. */
   classe: string | null;
+  /** Texte du fichier (F, H, Femme, Homme…), interprété par le serveur ; facultatif. */
+  genre: string | null;
 }
 
 export interface ResultatImport {

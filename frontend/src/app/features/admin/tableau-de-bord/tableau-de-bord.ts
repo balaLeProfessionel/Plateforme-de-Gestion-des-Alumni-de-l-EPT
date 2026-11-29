@@ -6,13 +6,14 @@ import { AdminComptesService } from '../../../core/services/admin/admin-comptes'
 import { AuthService } from '../../../core/services/auth/auth-service';
 import { LIBELLES_ACTION_ADMIN, TableauDeBordAdmin } from '../../../core/services/models/admin.model';
 import { PageAdmin } from '../page-admin/page-admin';
+import { ResumeInsertion } from '../../statistiques/resume-insertion/resume-insertion';
 
 const JOUR_MS = 86_400_000;
 
 /** Accueil de l’administration : ce qui attend une décision, l’état de la communauté, les dernières décisions. */
 @Component({
   selector: 'app-tableau-de-bord',
-  imports: [DatePipe, RouterLink, PageAdmin],
+  imports: [DatePipe, RouterLink, PageAdmin, ResumeInsertion],
   templateUrl: './tableau-de-bord.html',
   styleUrls: ['../etats-admin.scss', './tableau-de-bord.scss'],
 })

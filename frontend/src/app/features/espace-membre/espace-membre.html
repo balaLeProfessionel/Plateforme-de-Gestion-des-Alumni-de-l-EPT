@@ -69,33 +69,6 @@
             </nav>
           </p-sidebar-content>
 
-          <p-sidebar-footer class="compte-lateral">
-            <p-sidebar-menu>
-              <p-sidebar-menu-item>
-                <button type="button" pSidebarMenuButton class="bouton-compte-lateral" [isActive]="pageCompte()"
-                  (click)="menuCompte.toggle($event)" aria-haspopup="menu" aria-controls="menu-compte"
-                  [attr.aria-label]="'Menu du compte de ' + nomAffiche() + ', ' + typeMembre()"
-                  [pTooltip]="nomAffiche()" tooltipPosition="right" [tooltipDisabled]="sidebarOuverte()">
-                  <app-avatar-membre class="avatar" [urlPhoto]="authService.utilisateur()?.urlPhoto"
-                    [prenom]="authService.utilisateur()?.prenom" [nom]="authService.utilisateur()?.nom"
-                    [roleMembre]="authService.utilisateur()?.role" [taille]="2" />
-                  <span class="identite-compte"><strong>{{ nomAffiche() }}</strong><small>{{ typeMembre() }}</small></span>
-                  <i class="pi pi-chevron-up" aria-hidden="true"></i>
-                </button>
-                <p-menu #menuCompte id="menu-compte" [model]="elementsMenuCompte()" [popup]="true"
-                  appendTo="body" ariaLabel="Menu du compte" [style]="{ width: '15rem' }">
-                  <ng-template #start>
-                    <div class="entete-menu-compte">
-                      <strong>{{ nomAffiche() }}</strong>
-                      @if (authService.utilisateur()?.email; as email) {
-                        <small [title]="email">{{ email }}</small>
-                      }
-                    </div>
-                  </ng-template>
-                </p-menu>
-              </p-sidebar-menu-item>
-            </p-sidebar-menu>
-          </p-sidebar-footer>
           <button type="button" pSidebarRail
             [attr.aria-label]="sidebarOuverte() ? 'Replier la navigation' : 'Déplier la navigation'"></button>
         </p-sidebar-panel>
@@ -109,13 +82,37 @@
           [attr.title]="sidebarOuverte() ? 'Replier la navigation' : 'Déplier la navigation'">
           <svg data-p-icon="sidebar" aria-hidden="true"></svg>
         </button>
-        <app-cloche-notifications class="cloche" identifiant="notifications-bureau" />
+        <app-recherche-barre class="recherche" />
+        <div class="actions-barre">
+          <app-bouton-theme />
+          <app-cloche-notifications identifiant="notifications-bureau" />
+          <button type="button" class="bouton-compte" [class.actif]="pageCompte()" (click)="menuCompte.toggle($event)"
+            aria-haspopup="menu" aria-controls="menu-compte" [attr.aria-label]="'Menu du compte de ' + nomAffiche() + ', ' + typeMembre()"
+            [pTooltip]="nomAffiche()" tooltipPosition="bottom">
+            <app-avatar-membre [urlPhoto]="authService.utilisateur()?.urlPhoto" [prenom]="authService.utilisateur()?.prenom"
+              [nom]="authService.utilisateur()?.nom" [roleMembre]="authService.utilisateur()?.role" [taille]="2.25" />
+          </button>
+          <p-menu #menuCompte id="menu-compte" [model]="elementsMenuCompte()" [popup]="true"
+            appendTo="body" ariaLabel="Menu du compte" [style]="{ width: '15rem' }">
+            <ng-template #start>
+              <div class="entete-menu-compte">
+                <strong>{{ nomAffiche() }}</strong>
+                <small>{{ typeMembre() }}</small>
+                @if (authService.utilisateur()?.email; as email) {
+                  <small [title]="email">{{ email }}</small>
+                }
+              </div>
+            </ng-template>
+          </p-menu>
+        </div>
       </header>
       <header class="entete-mobile">
         <a class="marque" routerLink="/accueil" aria-label="EPT Alumni, accueil">
           <span class="symbole-marque" aria-hidden="true"><img src="/images/logo-reseau-alumni-96.png" alt="" /></span>
           <span class="texte-marque"><strong>EPT Alumni</strong></span>
         </a>
+        <app-recherche-barre />
+        <app-bouton-theme />
         <app-cloche-notifications identifiant="notifications-mobile" mode="lien" />
       </header>
 

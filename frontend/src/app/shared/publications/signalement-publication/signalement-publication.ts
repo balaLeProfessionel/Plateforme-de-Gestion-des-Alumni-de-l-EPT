@@ -110,8 +110,8 @@ import { MOTIFS_SIGNALEMENT, MotifSignalement, PublicationService } from '../../
       padding: .55rem 1rem; border-radius: var(--ept-radius-sm); font-weight: 600; }
     .annuler { border: 1px solid var(--ept-border); background: var(--ept-surface); color: var(--ept-primary); }
     .annuler:hover { background: var(--ept-bg); }
-    .envoyer { border: 1px solid var(--ept-primary); background: var(--ept-primary); color: white; }
-    .envoyer:hover { background: var(--ept-primary-dark); }
+    .envoyer { border: 1px solid var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
+    .envoyer:hover { background: var(--ept-primary-hover); }
     .actions button:disabled { opacity: .65; cursor: progress; }
     @media (prefers-reduced-motion: reduce) { .option { transition: none; } }
   `,

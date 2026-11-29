@@ -11,7 +11,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .aide { display: block; margin-top: .35rem; margin-bottom: .75rem; color: var(--ept-text-secondary); font-size: .85rem; }
 .choix-type { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
 .choix-type button { min-height: 2.5rem; padding: .4rem .9rem; border: 1px solid var(--ept-border); border-radius: 999px; background: var(--ept-surface); color: var(--ept-primary-dark); font-weight: 600; }
-.choix-type button[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: white; }
+.choix-type button[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); }
 .etiquette-champ { display: block; margin: 0 0 .4rem; font-weight: 600; font-size: .95rem; }
 .etiquette-champ span { color: var(--ept-text-secondary); font-weight: 400; font-size: .82rem; }
 .champ-date { display: block; width: 100%; }
@@ -30,8 +30,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .panneau-lien { margin: 0 .75rem .75rem; padding: .6rem; border-radius: var(--ept-radius-sm); background: var(--ept-bg); }
 .saisie-lien { display: flex; gap: .5rem; }
 .saisie-lien input { flex: 1 1 auto; min-width: 0; }
-.importer { flex: 0 0 auto; min-height: 2.75rem; padding: .55rem 1rem; border: 1px solid var(--ept-primary); border-radius: var(--ept-radius-sm); background: var(--ept-primary); color: white; font-weight: 600; }
-.importer:hover { background: var(--ept-primary-dark); }
+.importer { flex: 0 0 auto; min-height: 2.75rem; padding: .55rem 1rem; border: 1px solid var(--ept-primary); border-radius: var(--ept-radius-sm); background: var(--ept-primary); color: var(--ept-text-on-primary); font-weight: 600; }
+.importer:hover { background: var(--ept-primary-hover); }
 .importer:disabled { opacity: .6; cursor: wait; }
 .erreur-lien { margin-top: .5rem; color: var(--ept-error-dark); font-size: .9rem; }
 .chargement-image { padding: 0 1rem .6rem; color: var(--ept-text-secondary); }
@@ -64,8 +64,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .actions-redaction button:disabled { opacity: .6; cursor: wait; }
 .annuler { background: var(--ept-surface); border: 1px solid var(--ept-border); color: var(--ept-primary); }
 .annuler:hover { background: var(--ept-bg); }
-.publier { background: var(--ept-primary); border: 1px solid var(--ept-primary); color: white; }
-.publier:hover { background: var(--ept-primary-dark); }
+.publier { background: var(--ept-primary); border: 1px solid var(--ept-primary); color: var(--ept-text-on-primary); }
+.publier:hover { background: var(--ept-primary-hover); }
 
 @media (max-width: 560px) {
   .redaction.integree { --marge-redaction: 1rem; }

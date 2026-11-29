@@ -62,7 +62,7 @@ import { RouterLink } from '@angular/router';
       font-size: 0.9rem;
       text-decoration: none;
       white-space: nowrap;
-      &:hover { background: var(--ept-primary-dark); }
+      &:hover { background: var(--ept-primary-hover); }
     }
     .fermer {
       position: absolute;

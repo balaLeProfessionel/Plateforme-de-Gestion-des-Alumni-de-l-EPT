@@ -46,7 +46,7 @@ const TAILLE_PILE = 5;
     .pile { grid-area: pile; display: flex; margin: 0; padding: 0; list-style: none; }
     .pile li { display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 2px white; }
     .pile li + li { margin-left: -.6rem; }
-    .reste { width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; background: #e7f4f8;
+    .reste { width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; background: var(--ept-primary-light);
       color: var(--ept-primary); font-size: .75rem; font-weight: 700; }
     .phrase { grid-area: phrase; margin: 0; color: var(--ept-text-secondary); font-size: .88rem; line-height: 1.4; }
     .voir { grid-area: voir; min-height: 2.75rem; padding: .4rem .25rem; border: 0; background: none; color: var(--ept-primary);

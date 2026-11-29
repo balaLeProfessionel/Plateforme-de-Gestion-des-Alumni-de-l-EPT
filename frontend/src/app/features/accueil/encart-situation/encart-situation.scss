@@ -1,0 +1,74 @@
+@use 'responsive' as *;
+
+.encart {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--ept-border);
+  border-left: 4px solid var(--ept-sky);
+  border-radius: var(--ept-radius);
+  background: var(--ept-surface);
+  box-shadow: var(--ept-shadow);
+}
+
+h2 { margin: 0 0 0.3rem; color: var(--ept-primary-dark); font-family: var(--ept-font-heading); font-size: 1.1rem; }
+
+p { margin: 0 0 0.75rem; color: var(--ept-text-secondary); font-size: 0.9rem; line-height: 1.5; }
+
+.choix { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+
+button, .principal {
+  min-height: 2.6rem;
+  padding: 0 1rem;
+  border-radius: var(--ept-radius-sm);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choix button {
+  border: 1px solid var(--ept-border-champ);
+  background: var(--ept-surface);
+  color: var(--ept-text);
+  text-align: left;
+  &:hover:not(:disabled) { border-color: var(--ept-primary); background: var(--ept-primary-light); }
+}
+
+button:disabled { cursor: progress; opacity: 0.6; }
+
+.plus-tard {
+  margin-top: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--ept-primary);
+  &:hover:not(:disabled) { text-decoration: underline; }
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+.principal {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ept-primary);
+  color: var(--ept-text-on-primary);
+  text-decoration: none;
+}
+
+.erreur { margin: 0.5rem 0 0; color: var(--ept-error-dark); }
+
+.merci {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ept-success-dark);
+  font-weight: 600;
+  i { font-size: 1.1rem; }
+  .fermer { margin-left: auto; min-height: 2.2rem; padding: 0 0.6rem; border: 0; background: transparent; color: var(--ept-text-secondary); }
+}
+
+button:focus-visible, .principal:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
+
+@include a-partir-de(tablette) {
+  .choix { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+  .choix button { text-align: center; }
+}

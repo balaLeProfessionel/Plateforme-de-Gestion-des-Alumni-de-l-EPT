@@ -29,8 +29,8 @@ textarea { display: block; box-sizing: border-box; width: 100%; min-height: 2.5r
 textarea:hover { border-color: #b7c9d3; }
 textarea:focus { background: var(--ept-surface); border-color: var(--ept-primary); }
 .envoyer { position: absolute; right: .3rem; bottom: .28rem; display: grid; place-items: center; width: 2rem; height: 2rem;
-  border: 0; border-radius: 50%; background: var(--ept-primary); color: white; }
-.envoyer:hover { background: var(--ept-primary-dark); }
+  border: 0; border-radius: 50%; background: var(--ept-primary); color: var(--ept-text-on-primary); }
+.envoyer:hover { background: var(--ept-primary-hover); }
 .envoyer:disabled { cursor: progress; opacity: .7; }
 .envoyer i { font-size: .85rem; }
 .contexte { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; box-sizing: border-box;

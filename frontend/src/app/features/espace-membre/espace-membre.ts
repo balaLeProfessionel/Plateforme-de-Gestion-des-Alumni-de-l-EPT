@@ -22,6 +22,8 @@ import { AvatarMembre } from '../../shared/images/avatar-membre';
 import { MenuMobile, RubriqueAVenir, RubriqueMenu } from './menu-mobile/menu-mobile';
 import { NavigationMobile } from './navigation-mobile/navigation-mobile';
 import { ClocheNotifications } from './cloche-notifications/cloche-notifications';
+import { RechercheBarre } from './recherche-barre/recherche-barre';
+import { BoutonTheme } from '../../shared/theme/bouton-theme';
 import { NotificationService } from '../../core/services/notifications/notifications';
 import { CompteurMessages } from '../../core/services/messagerie/compteur-messages';
 
@@ -37,6 +39,8 @@ interface GroupeNavigation {
 @Component({
   selector: 'app-espace-membre',
   imports: [
+    RechercheBarre,
+    BoutonTheme,
     AvatarMembre, RouterLink, RouterLinkActive, RouterOutlet, SidebarModule, MenuModule, TooltipModule, ButtonModule,
     IconeSidebar, MenuMobile, NavigationMobile, ClocheNotifications,
   ],
@@ -75,6 +79,8 @@ export class EspaceMembre implements OnDestroy {
   /** Offres d’emploi : les personnes liées à l’école, pas les visiteurs. */
   private readonly voitOffresEmploi = computed(() =>
     ['ETUDIANT', 'ALUMNI', 'PERSONNEL', 'ORGANISME'].includes(this.authService.utilisateur()?.role ?? ''));
+  /** Les enseignants consultent les statistiques d’insertion (lecture seule). */
+  private readonly enseignant = computed(() => this.authService.utilisateur()?.role === 'PERSONNEL');
   private readonly lienMobilites = computed(() => {
     const role = this.authService.utilisateur()?.role;
     if (role === 'ETUDIANT' || role === 'PERSONNEL') return '/mobilites';
@@ -101,12 +107,14 @@ export class EspaceMembre implements OnDestroy {
         ...(this.lienMobilites() ? [{ libelle: 'Mobilités', icone: 'pi-globe', route: this.lienMobilites() ?? '', exact: false }] : []),
         ...(this.organisme() ? [{ libelle: 'Partenariat', icone: 'pi-building', route: '/partenariats', exact: false }] : []),
         ...(this.voitPartenaires() ? [{ libelle: 'Partenaires', icone: 'pi-building', route: '/partenaires', exact: false }] : []),
+        ...(this.enseignant() ? [{ libelle: 'Statistiques', icone: 'pi-chart-bar', route: '/statistiques', exact: false }] : []),
       ] }];
     }
     const peut = (permission: PermissionAdmin) => this.authService.aPermission(permission);
     const groupes: GroupeNavigation[] = [
       { titre: 'Pilotage', liens: peut('CONSULTER_TABLEAU_DE_BORD')
-        ? [{ libelle: 'Tableau de bord', icone: 'pi-th-large', route: '/admin', exact: true }] : [] },
+        ? [{ libelle: 'Tableau de bord', icone: 'pi-th-large', route: '/admin', exact: true },
+          { libelle: 'Statistiques', icone: 'pi-chart-bar', route: '/statistiques', exact: false }] : [] },
       { titre: 'Membres', liens: peut('GERER_COMPTES') ? [
         {
           libelle: 'Inscriptions', icone: 'pi-user-plus', route: '/admin/inscriptions', exact: false,
@@ -166,7 +174,6 @@ export class EspaceMembre implements OnDestroy {
     return groupes.filter((groupe) => groupe.liens.length > 0);
   });
   protected readonly rubriquesAVenir = computed<readonly RubriqueAVenir[]>(() => this.administration() ? [
-    { libelle: 'Statistiques', icone: 'pi-chart-bar' },
   ] : []);
   /**
    * La barre du bas garde quatre entrées (Accueil, Annuaire, Événements, Menu) : le reste passe par le panneau
@@ -189,6 +196,7 @@ export class EspaceMembre implements OnDestroy {
       ...(this.lienMobilites() ? [{ libelle: 'Mobilités', icone: 'pi-globe', route: this.lienMobilites() ?? '' }] : []),
       ...(this.organisme() ? [{ libelle: 'Partenariat', icone: 'pi-building', route: '/partenariats' }] : []),
       ...(this.voitPartenaires() ? [{ libelle: 'Partenaires', icone: 'pi-building', route: '/partenaires' }] : []),
+      ...(this.enseignant() ? [{ libelle: 'Statistiques', icone: 'pi-chart-bar', route: '/statistiques' }] : []),
     ]);
 
   private readonly urlCourante = toSignal(this.router.events.pipe(

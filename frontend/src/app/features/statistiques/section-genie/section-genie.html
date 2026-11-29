@@ -1,0 +1,64 @@
+@if (vide()) {
+  <p class="aide">Aucun diplômé de {{ nom() }} pour ces critères.</p>
+} @else {
+  <app-indicateurs [stats]="stats()" [reference]="ecole()" [libelleReference]="libelleReference()" />
+
+  <section class="carte" aria-labelledby="titre-situation-genie">
+    <h3 id="titre-situation-genie">Situation des diplômés</h3>
+    <app-barre-situation [synthese]="stats().synthese" />
+  </section>
+
+  <section class="carte" aria-labelledby="titre-parite-genie">
+    <h3 id="titre-parite-genie">Parité femmes – hommes par promotion</h3>
+    <p class="aide">Le trait marque la parité (50 %).</p>
+    <app-graphique [options]="optionsParite()" [largeurMinimale]="largeurParite()" [description]="'Colonnes de la part de femmes et d’hommes par promotion en ' + nom() + '.'" hauteur="18rem" />
+    <app-tableau-donnees titre="Parité par promotion" [colonnes]="['', 'Femmes', 'Hommes', 'Non renseigné', 'Part de femmes']" [lignes]="tableParite()" />
+  </section>
+
+  <section class="carte" aria-labelledby="titre-delai-genie">
+    <h3 id="titre-delai-genie">Délai d’accès au premier emploi</h3>
+    <app-graphique [options]="optionsDelai()" [description]="'Colonnes du délai d’accès au premier emploi en ' + nom() + '.'" hauteur="14rem" />
+    <app-tableau-donnees titre="Premiers emplois par délai" [colonnes]="['Délai', 'Diplômés']" [lignes]="tableDelai()" />
+  </section>
+
+  <div class="grille-2">
+    <section class="carte" aria-labelledby="titre-secteurs-genie">
+      <h3 id="titre-secteurs-genie">Secteurs d’activité</h3>
+      <p class="aide">Part des diplômés en poste dans chaque secteur ; au-delà des cinq premiers, les secteurs sont regroupés.</p>
+      <app-graphique [options]="optionsSecteurs()" [description]="'Anneau de la part des diplômés en poste de ' + nom() + ' dans chaque secteur.'" hauteur="22rem" />
+      <app-tableau-donnees titre="Diplômés en poste par secteur" [colonnes]="['Secteur', 'Diplômés']" [lignes]="tableSecteurs()" />
+    </section>
+    <section class="carte" aria-labelledby="titre-pays-genie">
+      <h3 id="titre-pays-genie">Où travaillent-ils ?</h3>
+      <ul class="zones">
+        <li><strong>{{ effectif(stats().zones.senegal) }}</strong><span>au Sénégal</span></li>
+        <li><strong>{{ effectif(stats().zones.afrique) }}</strong><span>ailleurs en Afrique</span></li>
+        <li><strong>{{ effectif(stats().zones.horsAfrique) }}</strong><span>hors d’Afrique</span></li>
+      </ul>
+      <app-graphique [options]="optionsPays()" [description]="'Barres des pays où travaillent les diplômés de ' + nom() + '.'" hauteur="14rem" />
+      <app-tableau-donnees titre="Diplômés en poste par pays" [colonnes]="['Pays', 'Diplômés']" [lignes]="tablePays()" />
+    </section>
+  </div>
+
+  <section class="carte" aria-labelledby="titre-contrats-secteur-genie">
+    <h3 id="titre-contrats-secteur-genie">Contrats par secteur</h3>
+    <app-graphique [options]="optionsContratsSecteur()" [hauteur]="hauteurContratsSecteur()"
+      [description]="'Barres empilées de la part de chaque contrat par secteur en ' + nom() + '.'" />
+    <app-tableau-donnees titre="Contrats par secteur" [colonnes]="['Secteur', 'En poste', 'Contrats']" [lignes]="tableContratsSecteur()" />
+  </section>
+
+  <section class="carte" aria-labelledby="titre-niveaux-genie">
+    <h3 id="titre-niveaux-genie">Insertion par diplôme</h3>
+    <app-graphique [options]="optionsNiveaux()" [hauteur]="hauteurNiveaux()"
+      [description]="'Barres empilées de la situation des diplômés de ' + nom() + ' par diplôme.'" />
+    <app-tableau-donnees titre="Situation par diplôme" [colonnes]="colonnesRepartition" [lignes]="tableNiveaux()" />
+  </section>
+
+  @if (stats().perimetre.employeursVisibles) {
+    <section class="carte" aria-labelledby="titre-employeurs-genie">
+      <h3 id="titre-employeurs-genie">Premiers employeurs</h3>
+      <app-graphique [options]="optionsEmployeurs()" [description]="'Barres des premiers employeurs des diplômés de ' + nom() + '.'" hauteur="20rem" />
+      <app-tableau-donnees titre="Premiers employeurs" [colonnes]="['Organisme', 'Diplômés']" [lignes]="tableEmployeurs()" />
+    </section>
+  }
+}

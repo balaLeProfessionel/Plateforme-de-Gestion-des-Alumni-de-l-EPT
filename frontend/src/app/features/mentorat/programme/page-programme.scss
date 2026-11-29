@@ -51,7 +51,7 @@ a:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 2px; }
   p { margin: 0.15rem 0 0; color: var(--ept-text-secondary); font-size: 0.9rem; }
 }
 
-.numero { display: inline-grid; flex: none; width: 1.8rem; height: 1.8rem; place-items: center; border-radius: 50%; background: var(--ept-primary); color: white; font-size: 0.85rem; font-weight: 700; }
+.numero { display: inline-grid; flex: none; width: 1.8rem; height: 1.8rem; place-items: center; border-radius: 50%; background: var(--ept-primary); color: var(--ept-text-on-primary); font-size: 0.85rem; font-weight: 700; }
 
 .tete-mentors { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .nombre { display: inline-grid; min-width: 1.5rem; height: 1.5rem; place-items: center; padding: 0 0.4rem; border-radius: 999px; background: var(--ept-bg); color: var(--ept-text-secondary); font-size: 0.8rem; }
@@ -72,8 +72,8 @@ button {
   font-weight: 700;
   cursor: pointer;
 
-  &.principal { background: var(--ept-primary); color: white; }
-  &.secondaire { background: white; color: var(--ept-primary); }
+  &.principal { background: var(--ept-primary); color: var(--ept-text-on-primary); }
+  &.secondaire { background: var(--ept-surface); color: var(--ept-primary); }
   &:disabled { opacity: 0.6; cursor: wait; }
   &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 2px; }
 }
@@ -109,7 +109,7 @@ button {
   p { margin: 0; color: var(--ept-text-secondary); }
 }
 
-.squelette { min-height: 18rem; border-radius: var(--ept-radius); background: #edf1f3; }
+.squelette { min-height: 18rem; border-radius: var(--ept-radius); background: var(--ept-bg); }
 .squelette.grand { min-height: 24rem; }
 
 @media (max-width: 560px) {

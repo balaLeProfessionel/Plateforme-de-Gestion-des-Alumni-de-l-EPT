@@ -60,7 +60,7 @@ let suivant = 0;
     .signaler:not([aria-disabled='true']):hover i, .signaler:not([aria-disabled='true']):focus i { color: var(--ept-error-dark); }
     .signaler[aria-disabled='true'] { color: var(--ept-text-secondary); cursor: default; }
     .retour { position: absolute; z-index: 20; top: calc(100% + .25rem); right: 0; margin: 0; padding: .4rem .7rem;
-      border-radius: var(--ept-radius-sm); background: var(--ept-primary-dark); color: white; font-size: .82rem; width: max-content; max-width: min(16rem, 80vw);
+      border-radius: var(--ept-radius-sm); background: var(--ept-fond-marque); color: white; font-size: .82rem; width: max-content; max-width: min(16rem, 80vw);
       opacity: 0; pointer-events: none; transition: opacity .15s; }
     .retour.visible { opacity: 1; }
     @media (prefers-reduced-motion: reduce) { .retour { transition: none; } }

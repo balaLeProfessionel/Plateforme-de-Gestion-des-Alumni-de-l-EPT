@@ -1,0 +1,36 @@
+@if (visible()) {
+  <section class="encart" aria-labelledby="titre-encart-situation">
+    @switch (etat()) {
+      @case ('question') {
+        <h2 id="titre-encart-situation">Où en êtes-vous ?</h2>
+        <p>Votre situation aide l’école à suivre l’insertion de ses diplômés. Elle n’est montrée à personne d’autre
+          que dans des chiffres d’ensemble.</p>
+        <div class="choix" role="group" aria-label="Ma situation actuelle">
+          @for (s of situations; track s.valeur) {
+            <button type="button" [disabled]="enCours() !== null" (click)="declarer(s.valeur)">
+              {{ enCours() === s.valeur ? 'Enregistrement…' : s.libelle }}
+            </button>
+          }
+        </div>
+        @if (erreur(); as message) { <p class="erreur" role="alert">{{ message }}</p> }
+        <button type="button" class="plus-tard" [disabled]="enCours() !== null" (click)="plusTard()">Plus tard</button>
+      }
+      @case ('ajouter-poste') {
+        <h2 id="titre-encart-situation">Merci, c’est enregistré</h2>
+        <p role="status">Ajoutez votre poste actuel à votre parcours : il comptera dans les secteurs et les pays où
+          travaillent les diplômés.</p>
+        <div class="actions">
+          <a class="principal" routerLink="/profil/parametres" fragment="experiences">Ajouter mon poste</a>
+          <button type="button" class="plus-tard" (click)="fermer()">Fermer</button>
+        </div>
+      }
+      @case ('merci') {
+        <div class="merci" role="status">
+          <i class="pi pi-check-circle" aria-hidden="true"></i>
+          <span>Merci, votre situation est enregistrée.</span>
+          <button type="button" class="fermer" (click)="fermer()" aria-label="Masquer ce message"><i class="pi pi-times" aria-hidden="true"></i></button>
+        </div>
+      }
+    }
+  </section>
+}

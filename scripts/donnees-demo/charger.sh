@@ -50,6 +50,8 @@ charger donnees-demo-etendues.sql -v compte_modele="$compte_modele"
 # Compte principal de la démonstration (Ibrahima Faye) : profil complet, compétences, langues.
 charger donnees-demo-compte-principal.sql -v compte_modele="$compte_modele"
 charger donnees-demo-temoignages.sql
+# Statistiques d'insertion : situations fictives des alumni de démonstration, avec leur historique.
+charger donnees-demo-insertion.sql
 # Fil d'actualité : publications, annonces, appels à projets, commentaires et « J'aime » des membres ci-dessus.
 charger donnees-demo-publications.sql
 # Articles de fond et leur publication porteuse dans le fil.

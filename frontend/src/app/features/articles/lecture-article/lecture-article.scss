@@ -8,8 +8,8 @@
 .outils { display: grid; gap: .6rem; padding: 1rem 0; border-bottom: 1px solid var(--ept-border); }
 .brouillon { justify-self: start; }
 .boutons, .confirmation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.confirmation { padding: .75rem .9rem; border-radius: var(--ept-radius-sm); background: var(--ept-error-light, #fdecec); }
-.confirmation p { flex: 1 1 100%; margin: 0; color: var(--ept-error-dark, #8a1c1c); font-size: .9rem; }
+.confirmation { padding: .75rem .9rem; border-radius: var(--ept-radius-sm); background: var(--ept-error-light, var(--ept-error-light)); }
+.confirmation p { flex: 1 1 100%; margin: 0; color: var(--ept-error-dark, var(--ept-error-dark)); font-size: .9rem; }
 
 .boutons a, .boutons button, .confirmation button { min-height: 2.5rem; text-decoration: none; }
 
@@ -25,7 +25,7 @@
 .theme { margin-bottom: .75rem; }
 h1 { margin: 0; color: var(--ept-primary-dark); font-family: var(--ept-font-heading); font-size: clamp(1.55rem, 4vw, 2.1rem);
   line-height: 1.2; overflow-wrap: anywhere; }
-.chapo { margin: .85rem 0 0; color: #3d5566; font-size: 1.12rem; line-height: 1.55; }
+.chapo { margin: .85rem 0 0; color: var(--ept-primary-dark); font-size: 1.12rem; line-height: 1.55; }
 .signature { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; }
 .identite { min-width: 0; }
 .identite p { margin: 0; }

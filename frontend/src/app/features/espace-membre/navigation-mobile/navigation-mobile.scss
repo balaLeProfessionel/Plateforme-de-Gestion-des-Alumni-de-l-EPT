@@ -13,7 +13,7 @@
     margin-inline: auto;
     padding: 0.25rem;
     border-radius: var(--ept-radius-sm);
-    background: var(--ept-primary);
+    background: var(--ept-nav-fond);
     box-shadow: 0 5px 18px rgba(1, 67, 101, 0.18);
   }
 
@@ -30,7 +30,7 @@
     border: 0;
     border-radius: 2px;
     background: transparent;
-    color: var(--ept-text-on-dark);
+    color: #FFFFFF;
     font: inherit;
     font-size: clamp(0.625rem, 3.05vw, 0.75rem);
     font-weight: 500;
@@ -44,9 +44,9 @@
 
   .navigation-mobile .actif {
     background: color-mix(in srgb, var(--ept-sky) 55%, white);
-    color: var(--ept-primary);
+    color: var(--ept-sky-text-on);
     font-weight: 700;
-    &:focus-visible { outline-color: var(--ept-primary); }
+    &:focus-visible { outline-color: var(--ept-sky-text-on); }
   }
 
   .navigation-mobile.menu-ouvert a.actif {

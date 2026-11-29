@@ -1,0 +1,59 @@
+<div class="page-statistiques">
+  <header class="entete">
+    <h1>Statistiques d’insertion</h1>
+    <p class="introduction">Situation professionnelle des diplômés de l’école, d’après leurs profils et leurs parcours.</p>
+  </header>
+
+  <div aria-live="polite" [attr.aria-busy]="chargementEcole()">
+    @if (chargementEcole() && !ecole()) {
+      <div class="squelettes" aria-hidden="true">@for (i of [1, 2, 3, 4]; track i) { <div class="squelette"></div> }</div>
+    } @else if (erreurEcole(); as message) {
+      <div class="etat" role="alert"><h2>Chargement impossible</h2><p>{{ message }}</p></div>
+    } @else if (ecole(); as e) {
+      <div [class.actualisation]="chargementEcole()">
+        <p class="fraicheur" role="status">Chiffres au {{ e.calculeLe | date: 'd MMMM y à HH:mm' }}, recalculés toutes les 10 minutes.</p>
+        <app-section-ecole [stats]="e" [couleurs]="couleurs()">
+          <app-filtres-statistiques nom="l’école" identifiant="ecole" [cycles]="cycles()" [promotions]="promotions()"
+            [diplome]="criteres().ecole.diplome" [promotion]="criteres().ecole.promotion"
+            (cycle)="filtrerEcole({ diplome: $event })" (promotionChoisie)="filtrerEcole({ promotion: $event })"
+            [exportable]="exportable()" [exportEnCours]="exportEnCours()?.zone === 'ecole' ? exportEnCours()!.format : null"
+            [erreurExport]="erreurExport()?.zone === 'ecole' ? erreurExport()!.message : null" (exporter)="exporter('ecole', $event)" />
+        </app-section-ecole>
+
+        <section class="zone-genie" aria-labelledby="titre-genies">
+          <h2 class="titre-zone" id="titre-genies">Par génie</h2>
+          <div class="choix-genie" role="group" aria-label="Génie affiché">
+            @for (g of genies(); track g.id) {
+              <button type="button" [attr.aria-pressed]="g.id === genieCourant()" (click)="choisirGenie(g.id)"
+                [style.--couleur-genie]="couleurs().get(g.nom)">{{ g.nom }}</button>
+            }
+          </div>
+          <div class="liste-genie">
+            <label for="choix-genie-liste">Génie affiché</label>
+            <select id="choix-genie-liste" (change)="choisirGenieListe($event)">
+              @for (g of genies(); track g.id) { <option [value]="g.id" [selected]="g.id === genieCourant()">{{ g.nom }}</option> }
+            </select>
+          </div>
+
+          <app-filtres-statistiques [nom]="nomGenie()" identifiant="genie" [cycles]="cycles()" [promotions]="promotions()"
+            [diplome]="criteres().filtresGenie.diplome" [promotion]="criteres().filtresGenie.promotion"
+            (cycle)="filtrerGenie({ diplome: $event })" (promotionChoisie)="filtrerGenie({ promotion: $event })"
+            [exportable]="exportable()" [exportEnCours]="exportEnCours()?.zone === 'genie' ? exportEnCours()!.format : null"
+            [erreurExport]="erreurExport()?.zone === 'genie' ? erreurExport()!.message : null" (exporter)="exporter('genie', $event)" />
+
+          <div aria-live="polite" [attr.aria-busy]="chargementGenie()">
+            @if (erreurGenie(); as message) {
+              <div class="etat" role="alert"><h3>Chargement impossible</h3><p>{{ message }}</p></div>
+            } @else if (genie(); as g) {
+              <div [class.actualisation]="chargementGenie()">
+                <app-section-genie [stats]="g" [ecole]="e" [libelleReference]="libelleReference()" [nom]="nomGenie()" [couleur]="couleurs().get(nomGenie()) ?? '#1565A0'" />
+              </div>
+            } @else if (genies().length === 0) {
+              <p class="aide">Aucun génie n’a de diplômé pour ces critères.</p>
+            }
+          </div>
+        </section>
+      </div>
+    }
+  </div>
+</div>

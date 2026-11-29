@@ -14,4 +14,7 @@ public interface ChefDepartementRepository extends JpaRepository<ChefDepartement
     List<ChefDepartement> findAll();
 
     boolean existsByChef_IdAndFiliereId(UUID chefId, UUID filiereId);
+
+    @EntityGraph(attributePaths = "filiere")
+    List<ChefDepartement> findByChef_Id(UUID chefId);
 }

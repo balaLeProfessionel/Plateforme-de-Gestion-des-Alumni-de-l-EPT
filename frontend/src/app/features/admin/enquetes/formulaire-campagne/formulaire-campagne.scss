@@ -14,7 +14,7 @@
 .carte h2 { display: flex; align-items: center; gap: 0.6rem; }
 .etape {
   display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
-  background: var(--ept-primary); color: white; font-size: 0.82rem;
+  background: var(--ept-primary); color: var(--ept-text-on-primary); font-size: 0.82rem;
 }
 .champ textarea { font-family: inherit; font-size: 0.92rem; }
 
@@ -28,7 +28,7 @@
 }
 .piste {
   position: relative; flex: none; width: 2.4rem; height: 1.4rem; border-radius: 999px; background: var(--ept-border-champ); transition: background 0.15s;
-  &::after { content: ''; position: absolute; top: 0.2rem; left: 0.2rem; width: 1rem; height: 1rem; border-radius: 50%; background: white; transition: transform 0.15s; }
+  &::after { content: ''; position: absolute; top: 0.2rem; left: 0.2rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--ept-surface); transition: transform 0.15s; }
   input:checked + & { background: var(--ept-primary); }
   input:checked + &::after { transform: translateX(1rem); }
   input:focus-visible + & { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }

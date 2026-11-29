@@ -104,13 +104,13 @@ h2 {
   border: 1px solid var(--ept-primary);
   border-radius: var(--ept-radius-sm);
   background: var(--ept-primary);
-  color: white;
+  color: var(--ept-text-on-primary);
   font: inherit;
   font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
 
-  &:hover:not(:disabled) { background: var(--ept-primary-dark); }
+  &:hover:not(:disabled) { background: var(--ept-primary-hover); }
   &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 2px; }
   &:disabled { border-color: var(--ept-border); background: var(--ept-bg); color: var(--ept-text-secondary); cursor: default; }
 }

@@ -5,7 +5,7 @@
   button {
     flex: 1 0 auto; min-height: 2.4rem; padding: 0.35rem 0.7rem; border: 1px solid var(--ept-border-champ); border-radius: 999px;
     background: var(--ept-surface); color: var(--ept-primary-dark); font: inherit; font-size: 0.85rem; cursor: pointer;
-    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-dark); font-weight: 600; }
+    &[aria-pressed='true'] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); font-weight: 600; }
     &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 2px; }
     display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   }

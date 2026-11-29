@@ -48,7 +48,7 @@
   img {
     padding: 0.25rem;
     border-radius: var(--ept-radius-sm);
-    background: white;
+    background: var(--ept-surface);
     object-fit: contain;
   }
 }
@@ -109,7 +109,7 @@
 
   .courante & {
     border-color: white;
-    background: white;
+    background: var(--ept-surface);
     color: var(--ept-primary);
     box-shadow: 0 0 0 4px rgba(115, 219, 242, 0.35);
   }

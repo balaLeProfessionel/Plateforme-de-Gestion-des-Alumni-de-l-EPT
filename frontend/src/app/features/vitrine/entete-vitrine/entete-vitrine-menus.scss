@@ -59,7 +59,7 @@
   }
 
   &:hover { color: var(--ept-primary); }
-  &[aria-expanded='true'] i { transform: rotate(180deg); background: var(--ept-primary); color: var(--ept-text-on-dark); }
+  &[aria-expanded='true'] i { transform: rotate(180deg); background: var(--ept-primary); color: var(--ept-text-on-primary); }
 }
 
 .rubrique.actif > .declencheur { color: var(--ept-primary); }

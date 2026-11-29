@@ -4,7 +4,7 @@
 
 .questionnaire {
   display: grid; gap: 0.4rem; min-width: 0; padding: 1rem;
-  border: 1px solid var(--ept-border); border-radius: var(--ept-radius); background: white;
+  border: 1px solid var(--ept-border); border-radius: var(--ept-radius); background: var(--ept-surface);
 }
 
 .entete-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; min-width: 0; }
@@ -20,7 +20,7 @@ h2 {
   display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.55rem; border-radius: 999px;
   font-size: 0.75rem; font-weight: 700;
   &.modele { background: var(--ept-primary-light); color: var(--ept-primary-dark); }
-  &.verrou { background: #eef1f3; color: var(--ept-text-secondary); }
+  &.verrou { background: var(--ept-bg); color: var(--ept-text-secondary); }
 }
 
 .description { margin: 0; color: var(--ept-text-secondary); font-size: 0.9rem; line-height: 1.45; }

@@ -7,11 +7,11 @@
 
 /* Mêmes couleurs que la navigation mobile : fond bleu EPT, texte blanc, élément actif ciel. */
 .barre-laterale {
-  --nav-texte: var(--ept-text-on-dark);
-  --nav-attenue: color-mix(in srgb, var(--ept-text-on-dark) 78%, var(--ept-primary));
-  --nav-survol: color-mix(in srgb, var(--ept-text-on-dark) 12%, transparent);
+  --nav-texte: #FFFFFF;
+  --nav-attenue: color-mix(in srgb, #FFFFFF 78%, var(--ept-nav-fond));
+  --nav-survol: color-mix(in srgb, #FFFFFF 12%, transparent);
   --nav-actif: color-mix(in srgb, var(--ept-sky) 55%, white);
-  --nav-separateur: color-mix(in srgb, var(--ept-text-on-dark) 18%, transparent);
+  --nav-separateur: color-mix(in srgb, #FFFFFF 18%, transparent);
 }
 
 /* La barre reste fixe à la fenêtre ; seule la page défile. Le spacer PrimeNG réserve sa largeur. */
@@ -22,8 +22,8 @@
 }
 
 .barre-laterale .p-sidebar-panel {
-  border-color: var(--ept-primary-dark);
-  background: var(--ept-primary);
+  border-color: var(--ept-nav-bord);
+  background: var(--ept-nav-fond);
   color: var(--nav-texte);
 }
 
@@ -38,8 +38,27 @@
   border-bottom: 1px solid var(--ept-border);
   background: var(--ept-surface);
 
-  button { color: var(--ept-primary); }
-  .cloche { margin-left: auto; }
+  gap: 0.75rem;
+
+  > button { color: var(--ept-primary); }
+}
+
+/* Actions à droite : thème, notifications, compte. */
+.actions-barre { display: flex; flex: none; align-items: center; gap: 0.25rem; margin-left: auto; }
+
+.bouton-compte {
+  display: grid;
+  place-items: center;
+  margin-left: 0.25rem;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+
+  &:hover { box-shadow: 0 0 0 3px var(--ept-primary-light); }
+  &.actif { box-shadow: 0 0 0 2px var(--ept-primary); }
 }
 
 .barre-laterale .p-sidebar-group-label {
@@ -79,12 +98,12 @@
 
   &[data-active='true'] {
     background: var(--nav-actif);
-    color: var(--ept-primary);
+    color: var(--ept-sky-text-on);
     font-weight: 700;
   }
 
   &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: -2px; box-shadow: none; }
-  &[data-active='true']:focus-visible { outline-color: var(--ept-primary); }
+  &[data-active='true']:focus-visible { outline-color: var(--ept-sky-text-on); }
 }
 
 .barre-laterale .p-sidebar-menu-badge {
@@ -112,15 +131,13 @@
   from { visibility: hidden; }
 }
 
-/* Marque et compte : boutons plus hauts, réduits au logo ou à l’avatar une fois repliés. */
-.barre-laterale .marque,
-.barre-laterale .bouton-compte-lateral {
+/* Marque : bouton plus haut, réduit au logo une fois replié. */
+.barre-laterale .marque {
   height: 3rem;
   padding: 0.25rem;
 }
 
-.barre-laterale[data-collapsible='icon'] .marque,
-.barre-laterale[data-collapsible='icon'] .bouton-compte-lateral {
+.barre-laterale[data-collapsible='icon'] .marque {
   width: 2rem;
   height: 2rem;
   padding: 0;
@@ -154,12 +171,6 @@
   small { color: var(--nav-attenue); }
 }
 
-.compte-lateral { border-top: 1px solid var(--nav-separateur); }
-
-.bouton-compte-lateral > i { margin-left: auto; font-size: 0.75rem; }
-
-.barre-laterale .avatar { box-shadow: 0 0 0 2px var(--nav-actif); }
-
 /* En-tête du menu du compte : largeur fixe, l’email trop long est tronqué (complet au survol). */
 .entete-menu-compte {
   display: grid;
@@ -171,21 +182,6 @@
   strong, small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   strong { color: var(--ept-primary-dark); font-size: 0.875rem; }
   small { color: var(--ept-text-secondary); font-size: 0.75rem; }
-}
-
-.identite-compte {
-  display: grid;
-  min-width: 0;
-  gap: 0.1rem;
-
-  strong { overflow: hidden; font-size: 0.85rem; text-overflow: ellipsis; white-space: nowrap; }
-  small { color: var(--nav-attenue); font-size: 0.7rem; font-weight: 400; }
-}
-
-/* Sur son profil, le bouton du compte prend le fond clair de la rubrique active : texte foncé lisible. */
-.bouton-compte-lateral[data-active='true'] .identite-compte {
-  strong { color: var(--ept-primary); }
-  small { color: var(--ept-primary); }
 }
 
 .contenu-membre { min-width: 0; }

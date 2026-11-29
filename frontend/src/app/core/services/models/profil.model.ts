@@ -35,6 +35,8 @@ export interface Profil {
   situationActuelle: SituationActuelle | null;
   /** Code pays ISO 3166-1 alpha-2 (SN, FR…). */
   paysResidence: string | null;
+  /** Privé : renvoyé au seul titulaire, pour les statistiques de parité. */
+  genre?: Genre | null;
 }
 
 export interface ProfilPublic {
@@ -75,7 +77,16 @@ export interface ProfilRequest {
   // Chaine vide : efface la valeur
   situationActuelle?: SituationActuelle | '';
   paysResidence?: string;
+  // Chaine vide : efface la valeur
+  genre?: Genre | '';
 }
+
+/** Genre déclaré, facultatif et privé : seulement pour les statistiques de parité. */
+export type Genre = 'FEMME' | 'HOMME';
+export const GENRES: readonly { valeur: Genre; libelle: string }[] = [
+  { valeur: 'FEMME', libelle: 'Femme' },
+  { valeur: 'HOMME', libelle: 'Homme' },
+];
 
 // ===== Lien vers un organisme, partage par les experiences et les formations =====
 // L'utilisateur choisit un organisme existant (organismeId) OU saisit un nom

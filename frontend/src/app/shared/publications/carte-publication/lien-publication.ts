@@ -36,7 +36,7 @@ import { LienPublication as Lien } from '../../../core/services/publications/pub
     a:focus-visible { outline: 3px solid var(--ept-sky); outline-offset: 2px; border-radius: .2rem; }
     .source { display: flex; align-items: center; gap: .45rem; color: var(--ept-text-secondary); font-size: .82rem; }
     .source > .pi { flex: 0 0 auto; font-size: .95rem; }
-    .source.linkedin > .pi { color: #0a66c2; }
+    .source.linkedin > .pi { color: var(--ept-primary); }
     strong { font-weight: 600; }
     .voir { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .25rem; color: var(--ept-primary); font-weight: 600; }
     .voir::before { content: '·'; margin-right: .2rem; color: var(--ept-text-secondary); }

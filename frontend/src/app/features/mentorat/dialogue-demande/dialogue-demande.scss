@@ -43,7 +43,7 @@ header {
   gap: 0.35rem;
 
   label { font-size: 0.85rem; font-weight: 600; }
-  select, textarea { padding: 0.6rem 0.75rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-sm); background: white; color: inherit; font: inherit; }
+  select, textarea { padding: 0.6rem 0.75rem; border: 1px solid var(--ept-border); border-radius: var(--ept-radius-sm); background: var(--ept-surface); color: inherit; font: inherit; }
   textarea { resize: vertical; }
   [aria-invalid='true'] { border-color: var(--ept-error); }
 }
@@ -59,8 +59,8 @@ footer {
   gap: 0.5rem;
 
   button { min-height: 2.6rem; padding: 0.55rem 1rem; border: 1px solid var(--ept-primary); border-radius: var(--ept-radius-sm); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
-  .secondaire { background: white; color: var(--ept-primary); }
-  .principal { background: var(--ept-primary); color: white; &:disabled { opacity: 0.6; cursor: wait; } }
+  .secondaire { background: var(--ept-surface); color: var(--ept-primary); }
+  .principal { background: var(--ept-primary); color: var(--ept-text-on-primary); &:disabled { opacity: 0.6; cursor: wait; } }
 }
 
 button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 1px; }

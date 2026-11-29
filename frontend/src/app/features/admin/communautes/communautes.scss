@@ -5,7 +5,7 @@
   display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .5rem 1rem;
   border-radius: var(--ept-radius-sm); font: inherit; font-weight: 600; cursor: pointer;
 }
-.principal { border: 1px solid var(--ept-primary); background: var(--ept-primary); color: white; &:hover { background: var(--ept-primary-dark); } }
+.principal { border: 1px solid var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary); &:hover { background: var(--ept-primary-hover); } }
 .secondaire { border: 1px solid var(--ept-border); background: var(--ept-surface); color: var(--ept-primary); &:hover { border-color: var(--ept-primary); } }
 
 .filtres { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
@@ -26,7 +26,7 @@
   font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
   i { color: var(--ept-primary); font-size: .9rem; }
   &:hover { border-color: var(--ept-primary); }
-  &[aria-pressed="true"] { border-color: var(--ept-primary); background: var(--ept-primary); color: white;
+  &[aria-pressed="true"] { border-color: var(--ept-primary); background: var(--ept-primary); color: var(--ept-text-on-primary);
     i { color: inherit; } .nombre { background: rgb(255 255 255 / .2); color: inherit; } }
 }
 .nombre { min-width: 1.4rem; padding: .05rem .4rem; border-radius: 999px; background: var(--ept-bg);
