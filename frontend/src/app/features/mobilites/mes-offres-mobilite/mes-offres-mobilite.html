@@ -8,7 +8,6 @@
         <a class="bouton principal" routerLink="/mobilites/publier"><i class="pi pi-plus" aria-hidden="true"></i>Publier une offre</a>
       </div>
     </div>
-    <p class="introduction">Vos offres sont visibles dès leur publication par les étudiants et les enseignants de l’EPT qu’elles visent.</p>
   </header>
 
   @if (erreurChargement()) {
@@ -22,7 +21,6 @@
       <div class="etat">
         <i class="pi pi-globe" aria-hidden="true"></i>
         <h2>Aucune offre pour l’instant</h2>
-        <p>Publiez une première offre d’échange, de double diplôme ou de séjour.</p>
       </div>
     } @else {
       <ul class="liste">

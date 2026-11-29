@@ -2,10 +2,9 @@
   <app-fil-ariane [etapes]="etapes" />
   <header class="entete">
     <h1>Suivi des stages</h1>
-    <p class="introduction">
-      @if (estOrganisme()) { Les étudiants de l’EPT que votre organisme accueille, avec leur encadrant à l’école. }
-      @else { Les stages que vous encadrez pour l’école et, si vous dirigez un département, ceux des étudiants de votre filière. }
-    </p>
+    @if (!estOrganisme()) {
+      <p class="introduction">Les stages que vous encadrez pour l’école et, si vous dirigez un département, ceux des étudiants de votre filière.</p>
+    }
   </header>
 
   @if (erreur()) {

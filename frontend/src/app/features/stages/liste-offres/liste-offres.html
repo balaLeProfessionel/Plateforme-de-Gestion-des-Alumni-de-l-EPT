@@ -23,7 +23,6 @@
         }
       </div>
     </div>
-    <p class="introduction">Les stages proposés par les organismes partenaires et vérifiés par l’école.</p>
   </header>
 
   <section class="filtres" aria-label="Filtrer les offres">
@@ -81,8 +80,8 @@
         <i class="pi pi-briefcase" aria-hidden="true"></i>
         <h2>Aucune offre ne correspond</h2>
         <p>
-          @if (filtresActifs()) { Essayez un autre type de stage ou un autre lieu, ou affichez aussi les offres closes. }
-          @else { Aucune offre n’est ouverte pour le moment. Revenez bientôt. }
+          @if (filtresActifs()) { Vous pouvez afficher aussi les offres closes. }
+          @else { Aucune offre n’est ouverte pour le moment. }
         </p>
       </div>
     } @else if (resultat(); as page) {

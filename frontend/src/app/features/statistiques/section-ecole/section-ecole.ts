@@ -75,12 +75,9 @@ export class SectionEcole {
   protected readonly tableContratsSecteur = computed(() => this.stats().contratsParSecteur.map((s) =>
     [s.libelle, this.effectif(s.total), s.contrats.map((c) => `${c.libelle} ${this.effectif(c.nombre)}`).join(' · ')]));
   protected readonly tableEmployeurs = computed(() => this.comptes(this.stats().employeurs));
-  protected readonly optionsNationalitesDiplomes = computed(() =>
-    optionsClassement(this.stats().nationalitesDiplomes.repartition, undefined, 'diplômés'));
-  protected readonly optionsNationalitesEtudiants = computed(() =>
-    optionsClassement(this.stats().nationalitesEtudiants.repartition, undefined, 'étudiants'));
-  protected readonly tableNationalitesDiplomes = computed(() => this.comptes(this.stats().nationalitesDiplomes.repartition));
-  protected readonly tableNationalitesEtudiants = computed(() => this.comptes(this.stats().nationalitesEtudiants.repartition));
+  protected readonly optionsNationalites = computed(() =>
+    optionsClassement(this.stats().nationalites.repartition, undefined, 'membres'));
+  protected readonly tableNationalites = computed(() => this.comptes(this.stats().nationalites.repartition));
   protected readonly pourcentage = pourcentage;
 
   /** Une barre de 14 px et sa marge par nationalité. */

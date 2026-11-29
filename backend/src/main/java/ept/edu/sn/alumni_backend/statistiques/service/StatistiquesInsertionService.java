@@ -169,9 +169,17 @@ public class StatistiquesInsertionService {
             contrats(enPoste),
             typesOrganisme(enPoste),
             contratsParSecteur(enPoste),
-            nationalites(retenus.stream().map(d -> d.ligne().nationalite()).toList()),
-            nationalites(repository.etudiants().stream()
-                .filter(e -> filiere == null || filiere.equals(e.filiereId())).map(LigneNationalite::nationalite).toList()));
+            nationalites(nationalitesMembres(retenus, promotion, diplome, filiere)));
+    }
+
+    /** Diplômés retenus, plus les étudiants quand ni promotion ni diplôme ne filtrent : ces filtres ne les concernent pas. */
+    private List<String> nationalitesMembres(List<Diplome> retenus, Integer promotion, TypeDiplome diplome, UUID filiere) {
+        List<String> codes = new ArrayList<>(retenus.stream().map(d -> d.ligne().nationalite()).toList());
+        if (promotion == null && diplome == null) {
+            repository.etudiants().stream().filter(e -> filiere == null || filiere.equals(e.filiereId()))
+                .map(LigneNationalite::nationalite).forEach(codes::add);
+        }
+        return codes;
     }
 
     /** Répartition des nationalités : les codes inconnus ou absents comptent comme « non renseignée ». */

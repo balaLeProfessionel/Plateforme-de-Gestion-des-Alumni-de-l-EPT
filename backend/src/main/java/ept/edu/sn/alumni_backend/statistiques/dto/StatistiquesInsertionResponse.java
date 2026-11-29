@@ -34,10 +34,8 @@ public record StatistiquesInsertionResponse(
     List<Compte> typesOrganisme,
     /** Contrats des diplômés en poste dans chacun des secteurs les plus fréquents. */
     List<ContratsDuSecteur> contratsParSecteur,
-    /** Nationalités des diplômés retenus par les filtres. */
-    Nationalites nationalitesDiplomes,
-    /** Nationalités des étudiants actuels, filtrées par génie seulement. */
-    Nationalites nationalitesEtudiants) {
+    /** Nationalités des diplômés retenus et des étudiants (ceux-ci seulement sans filtre de promotion ni de diplôme). */
+    Nationalites nationalites) {
 
     /** filieresDirigees : génies dont le lecteur est chef de département (il voit alors les employeurs). */
     public record Perimetre(List<UUID> filieresDirigees, boolean employeursVisibles, boolean exportAutorise) {

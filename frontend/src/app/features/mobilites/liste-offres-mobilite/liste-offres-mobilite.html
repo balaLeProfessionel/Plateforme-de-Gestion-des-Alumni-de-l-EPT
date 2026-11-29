@@ -6,7 +6,6 @@
       <h1>Offres de mobilité</h1>
       <a class="bouton" routerLink="/mobilites/mes-candidatures"><i class="pi pi-send" aria-hidden="true"></i>Mes candidatures</a>
     </div>
-    <p class="introduction">Échanges, doubles diplômes et séjours proposés par les établissements partenaires de l’EPT.</p>
   </header>
 
   <section class="filtres" aria-label="Filtrer les offres">
@@ -73,8 +72,7 @@
         <i class="pi pi-globe" aria-hidden="true"></i>
         <h2>Aucune offre ne correspond</h2>
         <p>
-          @if (filtresActifs()) { Essayez un autre type, un autre pays ou une autre année. }
-          @else { Aucune offre de mobilité n’est publiée pour le moment. }
+          @if (!filtresActifs()) { Aucune offre de mobilité n’est publiée pour le moment. }
         </p>
       </div>
     } @else if (resultat(); as page) {

@@ -100,8 +100,7 @@ public class ExportStatistiquesService {
             comptes(classeur, styles, "Pays", "Pays (code ISO)", s.pays());
             comptes(classeur, styles, "Contrats", "Contrat", s.contrats());
             comptes(classeur, styles, "Types d'employeur", "Type", s.typesOrganisme());
-            nationalites(classeur, styles, "Nationalités des diplômés", "Diplômés", s.nationalitesDiplomes());
-            nationalites(classeur, styles, "Nationalités des étudiants", "Étudiants", s.nationalitesEtudiants());
+            nationalites(classeur, styles, "Nationalités", "Membres", s.nationalites());
             Sheet cs = feuille(classeur, styles, "Contrats par secteur", "Secteur", "Contrat", "Diplômés en poste");
             int i = 1;
             for (var secteur : s.contratsParSecteur()) {
@@ -313,10 +312,8 @@ public class ExportStatistiquesService {
             ligneValeur("Hors d'Afrique", nombre(s.zones().horsAfrique()));
             y -= 10;
             titreSection("Nationalités");
-            ligneValeur("Diplômés : nationalités représentées", nombre(s.nationalitesDiplomes().nombre()));
-            ligneValeur("Diplômés : autres nationalités que sénégalaise", pourcent(s.nationalitesDiplomes().partEtrangers()));
-            ligneValeur("Étudiants : nationalités représentées", nombre(s.nationalitesEtudiants().nombre()));
-            ligneValeur("Étudiants : autres nationalités que sénégalaise", pourcent(s.nationalitesEtudiants().partEtrangers()));
+            ligneValeur("Nationalités représentées", nombre(s.nationalites().nombre()));
+            ligneValeur("Autres nationalités que sénégalaise", pourcent(s.nationalites().partEtrangers()));
 
             int surLaPage = 0;
             for (ExportPdfRequest.Graphique g : graphiques) {
