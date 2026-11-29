@@ -85,8 +85,14 @@ chargé dans cet ordre par `charger.sh` :
 | Compétences et langues | `donnees-demo-profils.sql` |
 | Modération, blocages, journal admin | `donnees-demo-moderation.sql` |
 | Fiches de poste des stages, imports de CV, ciblage d'enquête par filière | `donnees-demo-complements.sql` |
+| Tous les statuts possibles (stages, mentorat, événements, comptes, partenariats, mobilités) | `donnees-demo-statuts.sql` |
+| Photos de profil | `donnees-demo-visages.sql` (et `visages/`) |
 
-Photos, logos, visuels et PDF (CV, conventions, rapports, pièces jointes) sont générés ou téléchargés pendant le
+**Photos de profil** : des visages photoréalistes de personnes qui n'existent pas (images générées par IA, jeu de
+données SFHQ-T2I sous licence MIT), choisis selon le sexe et l'âge de chaque membre. Aucune vraie personne n'apparaît,
+la vidéo peut donc être diffusée. Ils sont dans le dépôt (`scripts/donnees-demo/visages/`) : rien à télécharger.
+
+Logos, visuels et PDF (CV, conventions, rapports, pièces jointes) sont générés ou téléchargés pendant le
 chargement. Les photos libres de droits sont gardées en cache dans `scripts/donnees-demo/.cache-photos/`.
 
 **Les dates sont relatives au jour du chargement** : une offre « publiée il y a 3 jours » l'est toujours, quel que

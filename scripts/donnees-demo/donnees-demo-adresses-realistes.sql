@@ -94,4 +94,21 @@ from (
 ) c
 where u.id = c.id;
 
+-- Autres adresses affichées par l'application, hors comptes :
+-- destinataires des sollicitations de stage (adresse du compte de l'organisme, désormais réaliste) ;
+update sollicitation_destinataire d set email = u.email
+from (select distinct on (organisme_id) organisme_id, email from utilisateur where organisme_id is not null
+      order by organisme_id, date_creation) u
+where u.organisme_id = d.organisme_id and d.email like '%.invalid';
+-- tuteurs de stage : « awa.ndiaye@kerdata.example.invalid » devient « awa.ndiaye@kerdata.sn » ;
+update stage set tuteur_email = replace(tuteur_email, '.example.invalid', '.sn') where tuteur_email like '%.example.invalid';
+-- étudiants entrants des établissements partenaires : adresse étudiante du domaine de leur établissement
+-- (« etu.iesp-paris.fr »), ou tirée de son nom s'il n'a pas de compte.
+update mobilite m set email = split_part(m.email, '@', 1) || '@etu.' || coalesce(
+    (select split_part(u.email, '@', 2) from utilisateur u where u.organisme_id = o.id and u.email not like '%@gmail.com'
+     order by u.date_creation limit 1),
+    pg_temp.slug(o.nom, '-') || case o.pays when 'France' then '.fr' when 'Canada' then '.ca' else '.sn' end)
+from organisme o
+where o.id = m.organisme_id and m.email like '%.invalid';
+
 commit;

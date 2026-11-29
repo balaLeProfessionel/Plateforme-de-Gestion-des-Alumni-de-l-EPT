@@ -10,6 +10,8 @@ echo "Portraits, logos et visuels d'événements…"
 python generer-images.py "$sortie" > /dev/null
 python generer-visuels.py "$sortie" visuels-etendus.json > /dev/null
 python generer-visuels.py "$sortie" visuels-compte-principal.json > /dev/null
+echo "Photos de profil (visages générés)…"
+python poser-visages.py "$sortie"
 echo "Photos libres de droits (cache : scripts/donnees-demo/.cache-photos)…"
 python telecharger-photos.py "$sortie" > /dev/null
 

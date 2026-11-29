@@ -108,5 +108,21 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
 - Compléments (`donnees-demo-complements.sql`) : fiches de poste jointes aux offres de stage, historique des imports
   de CV par l'IA (validés, abandonnés, en échec, sans brouillon conservé), ciblage par filière de la campagne
   d'enquête programmée.
+- Statuts (`donnees-demo-statuts.sql`) : complète les modules pour que **chaque statut possible** apparaisse avec un
+  parcours plausible. Stages : offres publiées, soumise, refusées (avec motif), retirée, listes publiées ; candidatures
+  en attente, retenues, non retenues, retirées ; stages en préparation, confirmés, annulé, déclarés, refusés ;
+  conventions, évaluations et rapports à chaque étape (dont un rapport en retard) ; un chef de département par
+  filière. Mentorat : programmes en brouillon, ouverts, en cours (binômes et étapes atteintes) et clos ; séances
+  annulées. Divers : événements annulés, article en brouillon et supprimé, comptes suspendus, accord résilié,
+  convention annulée, mobilité annulée. Les statuts possibles sont ceux des enums `Statut*` du backend : quand un
+  statut est ajouté au code, ajouter ici une ligne qui l'illustre.
+- Photos de profil (`visages/`, `visages.json`, `donnees-demo-visages.sql`) : visages photoréalistes de personnes
+  **qui n'existent pas**, générés par IA. Ils viennent du jeu de données SFHQ-T2I (David Beniaguev, licence MIT,
+  https://github.com/SelfishGene/SFHQ-T2I-dataset), échantillon publié sur Hugging Face
+  (`bitmind/SyntheticFacesHighQuality-T2I`). Ils ont été triés à la main : adultes, cadrage de portrait, sexe et
+  tranche d'âge accordés à chaque membre. `poser-visages.py` les copie au chargement à la place des portraits
+  dessinés. Pour changer l'attribution, modifier `visages-selection.txt` ou les comptes fixés en tête de
+  `preparer-visages.py`, puis relancer ce dernier : il faut l'échantillon téléchargé et un export des membres (commande
+  en tête du script).
 - Pièces jointes : `generer-pdf-pieces.mjs` (Node) crée un PDF pour chaque pièce déclarée en base par les modules
   ci-dessus.

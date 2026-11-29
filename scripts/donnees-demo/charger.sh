@@ -36,6 +36,8 @@ else
   python "$dossier/generer-visuels.py" "$temporaire" "$dossier/visuels-etendus.json" > /dev/null
   # Portrait du compte principal de la démonstration.
   python "$dossier/generer-visuels.py" "$temporaire" "$dossier/visuels-compte-principal.json" > /dev/null
+  # Photos de profil : visages générés par IA (personnes qui n'existent pas), voir preparer-visages.py.
+  python "$dossier/poser-visages.py" "$temporaire" > /dev/null
   # Photos libres de droits (Wikimedia Commons) : remplacent les visuels dessinés des événements et illustrent
   # publications et articles. Écrit aussi photos-libres.sql, qui les rattache en base.
   python "$dossier/telecharger-photos.py" "$temporaire" > /dev/null
@@ -96,11 +98,19 @@ charger donnees-demo-profils.sql
 charger donnees-demo-moderation.sql
 # Fiches de poste des offres de stage, historique des imports de CV, ciblage par filière d'une enquête.
 charger donnees-demo-complements.sql
+# Tous les statuts possibles : stages (offres refusées, stages annulés, déclarations…), programmes de mentorat,
+# séances annulées, événements annulés, comptes suspendus, accord résilié, convention et mobilité annulées.
+charger donnees-demo-statuts.sql
+# Photos de profil (visages générés, fichiers posés par poser-visages.py), une fois tous les membres créés.
+charger donnees-demo-visages.sql
 
 # PDF de toutes les pièces jointes déclarées ci-dessus (offres, candidatures, accords, conventions).
 echo "  · pièces jointes (PDF)"
 executer_sql -At -F $'\t' > "$temporaire/pieces.tsv" <<'SQL'
 select 'documents/offres', nom_stocke, nom_fichier from piece_jointe_offre where id::text like 'd3%'
+union all select 'documents/cv', cv, nom_cv from candidature where id::text like 'd3%'
+union all select 'documents/conventions', scan, scan_nom_original from convention_stage where id::text like 'd3%' and scan is not null
+union all select 'documents/rapports', fichier, nom_original from rapport_stage where id::text like 'd3%' and fichier is not null
 union all select 'documents/mobilites/offres', nom_stocke, nom_fichier from piece_jointe_offre_mobilite where id::text like 'd3%'
 union all select 'documents/mobilites/candidatures', nom_stocke, nom_fichier from piece_candidature_mobilite where id::text like 'd3%'
 union all select 'documents/partenariats/accords', nom_stocke, nom_fichier from piece_accord where id::text like 'd3%'
