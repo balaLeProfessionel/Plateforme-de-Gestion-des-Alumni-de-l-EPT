@@ -28,8 +28,10 @@ import { Component } from '@angular/core';
       p { gap: 2.75rem; padding-right: 2.75rem; font-size: 3.25rem; }
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .piste { animation: glisse 38s linear infinite; }
+    /* Hors de tout @media : sinon, en production, Angular ne relie pas le nom au @keyframes renommé du composant. */
+    .piste { animation: glisse 38s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .piste { animation: none; }
     }
     @keyframes glisse { to { transform: translateX(-50%); } }
   `,
