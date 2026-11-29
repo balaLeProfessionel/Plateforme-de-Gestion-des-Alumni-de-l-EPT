@@ -4,10 +4,11 @@ import { form, FormField } from '@angular/forms/signals';
 import { IsActiveMatchOptions, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MENUS_ENTETE } from '../contenu-vitrine';
 import { LiensEcole } from '../liens-ecole/liens-ecole';
+import { BoutonTheme } from '../../../shared/theme/bouton-theme';
 
 @Component({
   selector: 'app-entete-vitrine',
-  imports: [FormField, NgOptimizedImage, RouterLink, RouterLinkActive, LiensEcole],
+  imports: [FormField, NgOptimizedImage, RouterLink, RouterLinkActive, LiensEcole, BoutonTheme],
   templateUrl: './entete-vitrine.html',
   styleUrls: ['./entete-vitrine.scss', './entete-vitrine-menus.scss'],
   host: {

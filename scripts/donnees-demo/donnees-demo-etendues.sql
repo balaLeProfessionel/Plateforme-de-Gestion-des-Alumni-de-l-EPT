@@ -148,8 +148,8 @@ insert into utilisateur (id, email, email_verifie, password, doit_changer_mot_de
 select '9b39c930-9176-56b1-95dc-1942b9cbcf97', 'universite-atlantique@demo.ept-alumni.invalid', true, coalesce((select password from utilisateur where email = :'compte_modele'), '!'), false,
   'Université du littoral Atlantique', 'ORGANISME', 'ACTIF', '5e286ac3-a41a-50dc-972c-8435932fba81', '/api/photos/ef8bf0f1-fa3c-59ac-bd67-a145d2b25f18.jpg', now() - interval '384 days'
 on conflict do nothing;
-update organisme set logo_url = '/api/photos/9bbc3743-5029-5567-b49b-1b23c8115f30.jpg' where id = '9a407d0c-7bf8-5252-8fdd-29fc61c80b63' and logo_url is null;
-update utilisateur set url_photo = '/api/photos/9bbc3743-5029-5567-b49b-1b23c8115f30.jpg' where id = '457a91ad-b197-58e1-a26a-1134b376b601' and url_photo is null;
+update organisme set logo_url = '/api/photos/5a1e7c2b-0d4e-5f93-a8b6-3c9d1e2f4a70.jpg' where id = '9a407d0c-7bf8-5252-8fdd-29fc61c80b63' and logo_url is null;
+update utilisateur set url_photo = '/api/photos/5a1e7c2b-0d4e-5f93-a8b6-3c9d1e2f4a70.jpg' where id = '457a91ad-b197-58e1-a26a-1134b376b601' and url_photo is null;
 update organisme set logo_url = '/api/photos/4172af73-9fa9-5a8e-a6d9-07b00fbc2fd7.jpg' where id = 'ad907e30-c5ea-5d71-bcee-e646c8faba85' and logo_url is null;
 update utilisateur set url_photo = '/api/photos/4172af73-9fa9-5a8e-a6d9-07b00fbc2fd7.jpg' where id = '0c1e1751-b3b9-5cac-b111-d19aec3ffbac' and url_photo is null;
 update organisme set logo_url = '/api/photos/8a6f2e9b-6aaa-5927-a07f-65e047b5fe83.jpg' where id = 'd4782754-5bbb-5a6c-8e1f-fff15176445b' and logo_url is null;

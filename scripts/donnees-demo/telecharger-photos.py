@@ -25,6 +25,8 @@ AGENT = "EPT-Alumni-donnees-demo/1.0 (script local de developpement, projet etud
 CACHE = Path(__file__).with_name(".cache-photos")
 # Formats de recadrage de l'application (FORMAT_PUBLICATION 4:5, FORMAT_EVENEMENT 16:9).
 FORMAT_PUBLICATION, FORMAT_PAYSAGE = (576, 720), (1280, 720)
+# Photo de groupe : carrée, comme une photo de profil (FormatImage.PHOTO_PROFIL).
+FORMAT_CARRE = (600, 600)
 # Espace des identifiants de generer-sql-publications.py.
 ESPACE_PUBLICATIONS = uuid.UUID("5d0c1e4a-7f3b-4c55-9a51-2f6a0f1b9e01")
 
@@ -63,7 +65,8 @@ def main(sortie):
     photos = photos_libres.charger()
     sql = ["-- Généré par telecharger-photos.py : images libres de droits des données de démonstration.", "begin;"]
     for cible, photo in photos.items():
-        taille = FORMAT_PUBLICATION if cible.startswith("publication:") else FORMAT_PAYSAGE
+        taille = (FORMAT_PUBLICATION if cible.startswith("publication:")
+                  else FORMAT_CARRE if cible.startswith("communaute:") else FORMAT_PAYSAGE)
         image = ImageOps.fit(ImageOps.exif_transpose(telecharger(cible, photo)).convert("RGB"), taille,
                              Image.Resampling.LANCZOS, centering=tuple(photo.get("centrage", (0.5, 0.5))))
         destination = sortie / photos_libres.chemin(cible)
@@ -77,6 +80,13 @@ def main(sortie):
             pid = uuid.uuid5(ESPACE_PUBLICATIONS, f"publication/{cle}")
             sql.append(f"update publications set url_image = 'stockage:{photos_libres.identifiant_stockage(cible)}', "
                        f"texte_alternatif = {q(photo['alt'])} where id = '{pid}' and url_image is null;")
+        elif genre == "communaute":
+            # Communautés et groupes de la messagerie, par nom (motifs LIKE). Les communautés de filière n'existent
+            # qu'après le redémarrage de l'API : demo.ps1 rejoue alors ce fichier (rejouable, seules les conversations
+            # sans photo sont complétées).
+            noms = " or ".join(f"nom like {q(n)}" for n in photo["conversations"])
+            sql.append(f"update conversations set url_photo = '/api/photos/{Path(photos_libres.chemin(cible)).name}' "
+                       f"where type = 'GROUPE' and url_photo is null and ({noms});")
         elif genre.startswith("evenement"):
             eid = Path(photos_libres.chemin(cible)).stem
             sql.append(f"update evenements set url_image = '/api/evenement-images/{eid}.jpg' "

@@ -63,21 +63,6 @@ public class AuthService {
     @Transactional
     public InscriptionResponse inscrire(RegisterRequest request) {
         String email = normaliser(request.email());
-
-        if (!ROLES_INSCRIPTION_LIBRE.contains(request.role())) {
-            throw new RoleNonAutoriseException(
-                "L'inscription n'est pas ouverte pour ce type de compte. "
-                + "Les comptes étudiants sont créés par l'administration de l'EPT.");
-        }
-        utilisateurRepository.findByEmail(email).ifPresent(existant -> {
-            throw new EmailDejaUtiliseException(existant.getStatutCompte() == StatutCompte.SUSPENDU
-                ? "Un compte suspendu existe déjà avec cet email. Contactez l'administration de l'EPT pour le réactiver."
-                : "Cet email est déjà utilisé");
-        });
-        if (request.role() == TypeRole.ORGANISME
-                && (request.nomOrganisme() == null || request.nomOrganisme().isBlank())) {
-            throw new NomOrganismeManquantException("Le nom de l'organisme est obligatoire");
-        }
         Utilisateur utilisateur = creerCompte(email, passwordEncoder.encode(request.password()), new ProfilInscription(
             request.nom(), request.prenom(), request.role(), request.telephone(),
             request.anneeSortie(), request.filiere(), request.nomOrganisme(), request.genre()));

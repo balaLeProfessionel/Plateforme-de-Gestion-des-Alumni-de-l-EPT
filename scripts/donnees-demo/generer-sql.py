@@ -25,7 +25,7 @@ FILIERES = ['Génie Informatique et Télécommunications', 'Génie Civil', 'Gén
 VILLES = ['Dakar', 'Thiès', 'Saint-Louis', 'Mbour', 'Ziguinchor', 'Paris', 'Montréal', 'Lyon', 'Abidjan', 'Kaolack']
 
 ORGANISMES = [
-    ('kerdata', 'Kër Data', 'ENTREPRISE', 'Données et intelligence artificielle', 'Dakar, Plateau', 'Sénégal'),
+    ('kerdata', 'Saloum Analytics', 'ENTREPRISE', 'Données et intelligence artificielle', 'Dakar, Plateau', 'Sénégal'),
     ('baobab-energie', 'Baobab Énergie', 'ENTREPRISE', 'Énergies renouvelables', 'Thiès, Route de Mbour', 'Sénégal'),
     ('tic-conseil', 'Thiès Ingénierie Conseil', 'ENTREPRISE', 'Bureau d’études BTP', 'Thiès, Escale', 'Sénégal'),
     ('sahel-agritech', 'Sahel AgriTech', 'ENTREPRISE', 'Agriculture connectée', 'Saint-Louis', 'Sénégal'),
@@ -82,7 +82,7 @@ EVENEMENTS = [
     # cle, titre, jours depuis aujourd'hui, durée h, lieu, audience, places, officiel, organisateur, image
     ('forum-2026', 'Forum entreprises EPT 2026', 18, 8, 'Campus de l’EPT, Thiès', 'TOUS', 400, True, 'Saliou Ka', 'forum'),
     ('gala-promo', 'Gala de remise des diplômes — promotion 2026', 32, 5, 'King Fahd Palace, Dakar', 'TOUS', 250, True, 'Saliou Ka', 'gala'),
-    ('hackathon-ia', 'Hackathon IA et agriculture', 25, 30, 'Kër Data, Dakar Plateau', 'TOUS', 80, False, 'Fatou Diagne', 'hackathon'),
+    ('hackathon-ia', 'Hackathon IA et agriculture', 25, 30, 'Saloum Analytics, Dakar Plateau', 'TOUS', 80, False, 'Fatou Diagne', 'hackathon'),
     ('afterwork-dakar', 'Afterwork des alumni de Dakar', 9, 3, 'Les Almadies, Dakar', 'ALUMNI', 60, False, 'Ousmane Ndiaye', None),
     ('visite-solaire', 'Visite de la centrale solaire de Kahone', 14, 6, 'Kahone, Kaolack', 'ETUDIANTS', 35, False, 'Seynabou Ndour', 'solaire'),
     ('atelier-cv', 'Atelier CV et simulation d’entretien', 6, 3, 'Amphithéâtre B, EPT', 'ETUDIANTS', 50, True, 'Ndèye Astou Faye', None),

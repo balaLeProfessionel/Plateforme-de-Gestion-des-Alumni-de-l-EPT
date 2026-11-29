@@ -7,7 +7,7 @@ begin;
 insert into temoignages (id, nom, promotion, fonction, organisation, pays, texte, url_photo, publie, ordre, cree_le)
 select v.id::uuid, v.nom, v.promotion, v.fonction, v.organisation, v.pays, v.texte, u.url_photo, true, v.ordre, now()
 from (values
-  ('3c1a7f10-52d4-5c0e-9a11-7d2e4b6f0a01', 'aminata.sarr@demo.ept-alumni.invalid', 'Aminata Sarr', 'D2012', 'Directrice technique', 'Kër Data', 'Sénégal', 1,
+  ('3c1a7f10-52d4-5c0e-9a11-7d2e4b6f0a01', 'aminata.sarr@demo.ept-alumni.invalid', 'Aminata Sarr', 'D2012', 'Directrice technique', 'Saloum Analytics', 'Sénégal', 1,
    'Douze ans après la sortie, on s’était perdus de vue avec la moitié de la promo. J’ai tapé « D2012 » dans l’annuaire un soir, et le lendemain notre groupe comptait trente personnes. Depuis, je suis deux étudiantes de GIT en mentorat : un appel par mois, et beaucoup de messages entre deux.'),
   ('3c1a7f10-52d4-5c0e-9a11-7d2e4b6f0a02', 'moussa.diop@demo.ept-alumni.invalid', 'Moussa Diop', 'D2011', 'Responsable maintenance industrielle', 'Baobab Énergie', 'Sénégal', 2,
    'Une élève de génie électromécanique m’a écrit pour son projet de fin d’études sur la maintenance des groupes électrogènes. C’est exactement mon quotidien. Trois séances ont suffi pour cadrer son sujet, et elle a fait son stage chez nous.'),

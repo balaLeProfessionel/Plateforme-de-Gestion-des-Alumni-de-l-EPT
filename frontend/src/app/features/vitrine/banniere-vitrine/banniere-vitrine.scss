@@ -129,13 +129,16 @@ h1 {
 }
 
 // Une seule entrée orchestrée : les arches montent, puis les pastilles se posent.
-@media (prefers-reduced-motion: no-preference) {
-  .arche { animation: monte 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  .arche-2 { animation-delay: 0.12s; }
-  .arche-3 { animation-delay: 0.24s; }
-  .pastille { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards; }
-  // Un seul tour : un mouvement de plus de 5 s sans fin demanderait un bouton pause (WCAG 2.2.2).
-  .devise { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards, tourne 4.5s cubic-bezier(0.4, 0, 0.2, 1) 1.3s; }
+// Hors de tout @media : sinon, en production, Angular ne relie pas ces noms aux @keyframes renommés du composant.
+.arche { animation: monte 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.arche-2 { animation-delay: 0.12s; }
+.arche-3 { animation-delay: 0.24s; }
+.pastille { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards; }
+// Un seul tour : un mouvement de plus de 5 s sans fin demanderait un bouton pause (WCAG 2.2.2).
+.devise { animation: pose 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards, tourne 4.5s cubic-bezier(0.4, 0, 0.2, 1) 1.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arche, .pastille, .devise { animation: none; }
 }
 
 @keyframes monte { from { transform: translateY(4.5rem); } }

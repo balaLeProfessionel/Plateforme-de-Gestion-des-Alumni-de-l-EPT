@@ -1,0 +1,66 @@
+# Pile de démonstration : se superpose à ../docker-compose.prod.yml sans le modifier.
+# Images de production (API en JAR, site compilé servi par nginx) : légères en mémoire, rapides à l'écran, et rien
+# n'est téléchargé au démarrage. Conteneurs, images, volumes et port sont propres à la démo (projet « alumni-demo ») :
+# la pile de développement et ses données ne sont jamais touchées. À lancer avec demo/demo.ps1 ou demo/demo.sh.
+# Les chemins sont relatifs à la racine du projet (premier fichier passé à docker compose).
+services:
+  db:
+    container_name: alumni-demo-db
+    restart: "no"
+
+  api:
+    image: alumni-demo-api
+    build:
+      context: ./backend
+      dockerfile: ../demo/images/api.Dockerfile
+    container_name: alumni-demo-api
+    restart: "no"
+
+  web:
+    image: alumni-demo-web
+    container_name: alumni-demo-web
+    restart: "no"
+
+  # 1. Images de démonstration (Python + Pillow), écrites dans le volume des fichiers de l'API.
+  visuels:
+    profiles: [chargeur]
+    build: ./demo/visuels
+    image: alumni-demo-visuels
+    container_name: alumni-demo-visuels
+    environment:
+      DOSSIER_CHARGEMENT: /chargement
+    volumes:
+      # Scripts et données de démonstration (le cache des photos libres y est réutilisé).
+      - ./scripts/donnees-demo:/donnees
+      - ./demo:/demo:ro
+      - profile_photos:/data/alumni/photos
+      - chargement:/chargement
+
+  # 2. Données (psql + Node), une fois les images prêtes et l'API démarrée. S'arrête à la fin.
+  chargeur:
+    profiles: [chargeur]
+    build: ./demo/chargeur
+    image: alumni-demo-chargeur
+    container_name: alumni-demo-chargeur
+    depends_on:
+      visuels:
+        condition: service_completed_successfully
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-alumni_db}
+      PGUSER: ${POSTGRES_USER:-root}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      API_HOTE: api
+      API_PORT: "8080"
+      DOSSIER_CHARGEMENT: /chargement
+      DEMO_MOT_DE_PASSE: ${DEMO_MOT_DE_PASSE:?DEMO_MOT_DE_PASSE manquant dans demo/demo.env}
+      DEMO_COMPTE_PRINCIPAL: ${DEMO_COMPTE_PRINCIPAL:?DEMO_COMPTE_PRINCIPAL manquant dans demo/demo.env}
+    volumes:
+      - ./scripts/donnees-demo:/donnees
+      - ./demo:/demo:ro
+      - profile_photos:/data/alumni/photos
+      - chargement:/chargement
+
+volumes:
+  # Passage de relais entre « visuels » et « chargeur » (SQL des photos libres).
+  chargement:

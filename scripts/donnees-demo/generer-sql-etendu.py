@@ -189,7 +189,7 @@ for cle, nom, type_org, secteur, adresse, pays, _ in ORGANISMES:
         f"  {q(nom)}, 'ORGANISME', 'ACTIF', {q(o)}, '/api/photos/{fichier}', now() - interval '{h.randint(30, 600)} days'\n"
         f"on conflict do nothing;")
 # Logos des organismes de la démo de base.
-for cle, nom in [('kerdata', 'Kër Data'), ('baobab-energie', 'Baobab Énergie'), ('tic-conseil', 'Thiès Ingénierie Conseil'),
+for cle, nom in [('kerdata', 'Saloum Analytics'), ('baobab-energie', 'Baobab Énergie'), ('tic-conseil', 'Thiès Ingénierie Conseil'),
                  ('sahel-agritech', 'Sahel AgriTech'), ('aero-atlantique', 'Atlantique Aéro Maintenance'),
                  ('ingenieurs-solidaires', 'Ingénieurs Solidaires du Sahel')]:
     fichier = f"{uid('logo', cle)}.jpg"

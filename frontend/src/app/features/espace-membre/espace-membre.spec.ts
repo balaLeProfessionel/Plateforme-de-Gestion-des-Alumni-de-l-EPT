@@ -80,18 +80,40 @@ describe('Navigation de l’espace membre', () => {
     const fixture = TestBed.createComponent(EspaceMembre);
     fixture.detectChanges();
     const racine = fixture.nativeElement as HTMLElement;
-    const liens = [...racine.querySelectorAll('.barre-laterale nav a')]
+    const liens = [...racine.querySelectorAll('.barre-laterale nav[aria-label="Navigation principale"] a')]
       .map((lien) => lien.getAttribute('href'));
 
     expect(liens).toEqual(['/accueil', '/annuaire', '/messagerie', '/evenements', '/articles', '/mentorat', '/stages', '/offres-emploi', '/partenaires']);
     expect(racine.querySelector('.barre-laterale .marque')?.getAttribute('href')).toBe('/accueil');
-    expect([...racine.querySelectorAll('.barre-laterale nav button[aria-disabled="true"]')]
+    expect([...racine.querySelectorAll('.barre-laterale nav[aria-label="Navigation principale"] button[aria-disabled="true"]')]
       .map((lien) => lien.getAttribute('aria-label')))
       .toEqual([]);
     // En-tête mobile : loupe (lien vers la recherche), thème et cloche ; le compte est dans le panneau « Menu ».
     expect(racine.querySelector('.entete-mobile button:not(.bouton-cloche):not(.bouton-theme)')).toBeNull();
     expect(racine.querySelector('.entete-mobile .bouton-theme')).not.toBeNull();
     expect(racine.querySelector('.entete-mobile a[href="/recherche"]')).not.toBeNull();
+  });
+
+  it('garde des raccourcis du compte en bas de la barre, sans rubrique « à venir » vide', () => {
+    const fixture = TestBed.createComponent(EspaceMembre);
+    fixture.detectChanges();
+    const racine = fixture.nativeElement as HTMLElement;
+    const pied = racine.querySelector('.barre-laterale nav[aria-label="Mon compte"]');
+
+    expect([...pied!.querySelectorAll('a')].map((lien) => lien.getAttribute('href'))).toEqual(['/profil', '/profil/parametres']);
+    expect([...pied!.querySelectorAll('a, button')].map((element) => element.textContent?.trim()))
+      .toEqual(['Mon profil', 'Modifier mon profil', 'Déconnexion']);
+    expect(racine.querySelector('.barre-laterale')?.textContent).not.toContain('À découvrir bientôt');
+    expect(racine.querySelector('.menu-mobile')?.textContent).not.toContain('À découvrir bientôt');
+  });
+
+  it('ne propose à l’administration que « Mon compte » et la déconnexion en bas de la barre', () => {
+    utilisateur.set({ role: 'ADMIN', nom: 'EPT', prenom: 'Admin' });
+    const fixture = TestBed.createComponent(EspaceMembre);
+    fixture.detectChanges();
+    const pied = (fixture.nativeElement as HTMLElement).querySelector('.barre-laterale nav[aria-label="Mon compte"]');
+
+    expect([...pied!.querySelectorAll('a, button')].map((element) => element.textContent?.trim())).toEqual(['Mon compte', 'Déconnexion']);
   });
 
   it('synchronise la fermeture native du menu avec les boutons d’ouverture', () => {
@@ -232,7 +254,7 @@ describe('Navigation de l’espace membre', () => {
     const racine = fixture.nativeElement as HTMLElement;
 
     expect([...racine.querySelectorAll('.menu-mobile a.actif')].map((lien) => lien.getAttribute('href'))).toEqual(['/admin/inscriptions']);
-    expect([...racine.querySelectorAll('.barre-laterale nav a[aria-current="page"]')].map((lien) => lien.getAttribute('href')))
+    expect([...racine.querySelectorAll('.barre-laterale nav[aria-label="Navigation principale"] a[aria-current="page"]')].map((lien) => lien.getAttribute('href')))
       .toEqual(['/admin/inscriptions']);
   });
 
@@ -267,8 +289,8 @@ describe('Navigation de l’espace membre', () => {
     expect(actualiserSignalements).toHaveBeenCalledOnce();
     expect(actualiserCompteur).not.toHaveBeenCalled();
     expect([...racine.querySelectorAll('.barre-laterale p-sidebar-group-label')].map((titre) => titre.textContent?.trim()))
-      .toEqual(['Pilotage', 'Membres', 'Stages', 'Emploi', 'Enquêtes', 'Mobilités', 'Partenariats', 'Contenus', 'Système', 'Plateforme', 'À découvrir bientôt']);
-    expect([...racine.querySelectorAll('.barre-laterale nav a')].map((lien) => lien.getAttribute('href'))).toEqual([
+      .toEqual(['Pilotage', 'Membres', 'Stages', 'Emploi', 'Enquêtes', 'Mobilités', 'Partenariats', 'Contenus', 'Système', 'Plateforme']);
+    expect([...racine.querySelectorAll('.barre-laterale nav[aria-label="Navigation principale"] a')].map((lien) => lien.getAttribute('href'))).toEqual([
       '/admin', '/statistiques', '/admin/inscriptions', '/admin/comptes', '/admin/passage-classe', '/admin/diplomes', '/admin/filieres',
       '/admin/stages/offres', '/admin/stages/declarations', '/admin/stages/suivi', '/admin/stages/sollicitations', '/admin/offres-emploi', '/admin/enquetes/campagnes', '/admin/enquetes/questionnaires', '/admin/mobilites/offres', '/admin/mobilites/suivi', '/admin/mobilites/flux',
       '/admin/partenariats', '/admin/partenariats/conventions', '/admin/partenariats/accords',

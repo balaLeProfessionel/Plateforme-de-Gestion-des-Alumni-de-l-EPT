@@ -68,9 +68,72 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
   - `admin@demo.ept-alumni.invalid` devient super administrateur (responsabilité Stages comprise) ;
   - tous les étudiants de démonstration reçoivent une classe ; Aminata Thiam est doctorante (stage de recherche) ;
   - Ousmane Badji est chef du département Génie Électromécanique ; Abdoulaye Sow et Pierre Mendy encadrent des stages ;
-  - offres : PFE et maîtrise de Kër Data, alternance de Teranga Télécom, stage ouvrier de Cap-Vert Construction
+  - offres : PFE et maîtrise de Saloum Analytics, alternance de Teranga Télécom, stage ouvrier de Cap-Vert Construction
     (candidatures closes, liste définitive en préparation), maîtrise de Baobab Énergie (liste publiée), PFE de Sahel
     AgriTech à vérifier ;
   - stages à chaque étape : convention, évaluation et rapport complets (Coumba Diagne, Yacine Diouf l'an dernier),
     évaluation en brouillon et rapport attendu (Alassane Diallo), PFE en cours avec convention à compléter (Elhadji
     Kane), déclaration en attente (Khoudia Seck) ; une sollicitation dans l'historique.
+- Module enquêtes (`donnees-demo-enquetes.sql`, chargé en dernier) :
+  - 5 questionnaires dans la bibliothèque : insertion des diplômés (12 questions, les 7 types), satisfaction des élèves,
+    bilan de stage, besoins en formation continue, et retour sur la Journée des anciens (le seul encore modifiable) ;
+  - 6 campagnes, une par statut, datées par rapport au jour du chargement :
+    - ouvertes : « Enquête d'insertion 2026 » (alumni des promotions 2018 à 2024, nominative, relance manuelle faite)
+      et « Satisfaction des élèves » (tous les étudiants, anonyme, clôture dans trois jours, rappel J-7 parti) ;
+    - programmée : « Besoins en formation continue » (ouverture dans quatre jours) ;
+    - brouillon : « Retour sur la Journée des anciens » ;
+    - clôturée : « Bilan des stages d'été » (DIC2 et DIC3) ;
+    - archivée : « Enquête d'insertion 2025 » ;
+  - les invitations suivent les règles du serveur (comptes actifs à l'adresse vérifiée) ; seuls les comptes de
+    démonstration répondent (envoyées ou en cours de saisie), avec des réponses cohérentes (secteur selon la filière,
+    salaire selon le pays et l'ancienneté). Les autres comptes invités, dont le compte modèle s'il est concerné, voient
+    l'enquête dans le bandeau de l'accueil et dans la cloche ;
+  - pour les modifier : éditer `generer-sql-enquetes.py` puis `python generer-sql-enquetes.py donnees-demo-enquetes.sql`.
+- Pile de démonstration isolée : `demo/demo.ps1` (voir [`demo/README.md`](../../demo/README.md)) recharge tout
+  dans une pile Docker à part, avec un mot de passe connu pour tous les comptes. `charger.sh` charge toujours aussi
+  dans la pile de développement, comme avant.
+- Compte principal (`donnees-demo-compte-principal.sql`) : Ibrahima Faye, alumni GIT 2016, profil complet. Il sert de
+  compte modèle dans la pile de démonstration (messages non lus, communautés, candidatures…).
+- Offres d'emploi (`donnees-demo-emploi-organismes.sql` puis `generer-sql-emploi.mjs`, exécuté à chaque chargement) :
+  ~60 offres gérées et relayées dans tous les états, candidatures avec historique et CV, questions, signalements ; six
+  organismes en attente de validation pour la file de vérification. Pour les modifier : éditer `generer-sql-emploi.mjs`.
+- Mobilités (`donnees-demo-mobilites.sql`) : offres de trois établissements partenaires (publiée, close, liste
+  publiée, retirée), candidatures à chaque statut avec leurs pièces, mobilités sortantes et entrantes (proposée,
+  prévue, en cours, terminée, refusée, annulée), historique.
+- Partenariats (`donnees-demo-partenariats.sql`) : conventions-cadres dans tous les statuts (dont une qui expire dans
+  45 jours et une en préavis de résiliation), accords de stage et de mobilité, pièces et historique.
+- Profils (`donnees-demo-profils.sql`) : compétences tirées de la filière et langues pour tous les membres.
+- Modération (`donnees-demo-moderation.sql`) : publications signalées (en attente, masquée, rejetée), blocages,
+  journal des décisions de l'administration.
+- Compléments (`donnees-demo-complements.sql`) : fiches de poste jointes aux offres de stage, historique des imports
+  de CV par l'IA (validés, abandonnés, en échec, sans brouillon conservé), ciblage par filière de la campagne
+  d'enquête programmée.
+- Statuts (`donnees-demo-statuts.sql`) : complète les modules pour que **chaque statut possible** apparaisse avec un
+  parcours plausible. Stages : offres publiées, soumise, refusées (avec motif), retirée, listes publiées ; candidatures
+  en attente, retenues, non retenues, retirées ; stages en préparation, confirmés, annulé, déclarés, refusés ;
+  conventions, évaluations et rapports à chaque étape (dont un rapport en retard) ; un chef de département par
+  filière. Mentorat : programmes en brouillon, ouverts, en cours (binômes et étapes atteintes) et clos ; séances
+  annulées. Divers : événements annulés, article en brouillon et supprimé, comptes suspendus, accord résilié,
+  convention annulée, mobilité annulée. Les statuts possibles sont ceux des enums `Statut*` du backend : quand un
+  statut est ajouté au code, ajouter ici une ligne qui l'illustre.
+- Communautés de promo (`donnees-demo-communautes.sql`, avant la messagerie) : l'application crée les communautés
+  automatiques au démarrage ; dans la pile de démonstration, les membres arrivent après. Ce fichier crée les
+  communautés de promo (même clé que l'application) pour y écrire les discussions ; `demo.ps1` redémarre ensuite
+  l'API, qui y range tous les membres et crée les communautés de filière.
+- Fonctions (`donnees-demo-fonctions.sql`) : ce qu'aucun module ne montrait. Fiches complètes des organismes
+  (secteur, statut juridique, effectif, téléphone, adresse) et un organisme suspendu ; deux administrateurs aux
+  responsabilités limitées (stages et partenariats ; communication) ; journal avec toutes les actions ; motifs
+  d'annulation des mentorats ; aperçus de liens dans le fil ; déclarations de situation reportées ; licences et
+  mastères ; séminaires ; offre de stage de recherche ; images des offres de stage ; résiliation à l'initiative de
+  l'école ; historiques complets ; pièces jointes (PDF et photos) dans la messagerie ; **notifications de chaque
+  type** (compte, emploi, événement, mentorat, message, mobilité, partenariat), tirées des données.
+- Photos de profil (`visages/`, `visages.json`, `donnees-demo-visages.sql`) : visages photoréalistes de personnes
+  **qui n'existent pas**, générés par IA. Ils viennent du jeu de données SFHQ-T2I (David Beniaguev, licence MIT,
+  https://github.com/SelfishGene/SFHQ-T2I-dataset), échantillon publié sur Hugging Face
+  (`bitmind/SyntheticFacesHighQuality-T2I`). Ils ont été triés à la main : adultes, cadrage de portrait, sexe et
+  tranche d'âge accordés à chaque membre. `poser-visages.py` les copie au chargement à la place des portraits
+  dessinés. Pour changer l'attribution, modifier `visages-selection.txt` ou les comptes fixés en tête de
+  `preparer-visages.py`, puis relancer ce dernier : il faut l'échantillon téléchargé et un export des membres (commande
+  en tête du script).
+- Pièces jointes : `generer-pdf-pieces.mjs` (Node) crée un PDF pour chaque pièce déclarée en base par les modules
+  ci-dessus.

@@ -1,7 +1,7 @@
 """Photos libres de droits (CC0 ou domaine public) des données de démonstration.
 
 La liste est dans photos-libres.json : pour chaque cible (« publication:<clé> », « article:<clé> »,
-« evenement:<clé> », « evenement-etendu:<numéro> »), l'adresse de l'image sur Wikimedia Commons et de sa miniature de 1 280 px, sa page,
+« evenement:<clé> », « evenement-etendu:<numéro> », « communaute:<clé> »), l'adresse de l'image sur Wikimedia Commons et de sa miniature de 1 280 px, sa page,
 son auteur, sa licence et un texte alternatif. Les générateurs SQL lisent cette liste pour savoir quelles
 publications, quels articles et quels événements ont une image ; telecharger-photos.py la télécharge.
 """
@@ -32,4 +32,7 @@ def chemin(cible):
         return f"evenements/{uuid.uuid5(ESPACE_EVENEMENTS, 'evenement/' + cle)}.jpg"
     if genre == "evenement-etendu":
         return f"evenements/{uuid.uuid5(ESPACE_EVENEMENTS, 'evenement-etendu/' + cle)}.jpg"
+    if genre == "communaute":
+        # Photo d'une communauté ou d'un groupe de la messagerie : rangée comme les photos de profil (/api/photos/).
+        return f"{identifiant_stockage(cible)}.jpg"
     return f"publications/{identifiant_stockage(cible)}.png"
