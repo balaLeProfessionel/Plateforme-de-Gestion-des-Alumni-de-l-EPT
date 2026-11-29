@@ -99,7 +99,8 @@ export class EspaceMembre implements OnDestroy {
         { libelle: 'Stages', icone: 'pi-briefcase', route: '/stages', exact: false },
         ...(this.voitOffresEmploi() ? [{ libelle: 'Offres d’emploi', icone: 'pi-megaphone', route: '/offres-emploi', exact: false }] : []),
         ...(this.lienMobilites() ? [{ libelle: 'Mobilités', icone: 'pi-globe', route: this.lienMobilites() ?? '', exact: false }] : []),
-        ...(this.organisme() ? [{ libelle: 'Partenariat', icone: 'pi-building', route: '/partenariats', exact: false }] : []),
+        ...(this.organisme() ? [{ libelle: 'Partenariat', icone: 'pi-building', route: '/partenariats', exact: false },
+          { libelle: 'Équipe', icone: 'pi-users', route: '/organisme/equipe', exact: false }] : []),
         ...(this.voitPartenaires() ? [{ libelle: 'Partenaires', icone: 'pi-building', route: '/partenaires', exact: false }] : []),
       ] }];
     }
@@ -113,6 +114,7 @@ export class EspaceMembre implements OnDestroy {
           compteur: this.compteurInscriptions.nombre(), libelleCompteur: 'inscriptions à examiner',
         },
         { libelle: 'Comptes', icone: 'pi-users', route: '/admin/comptes', exact: false },
+        { libelle: 'Organismes', icone: 'pi-building', route: '/admin/organismes', exact: false },
         { libelle: 'Passage de classe', icone: 'pi-angle-double-up', route: '/admin/passage-classe', exact: false },
         { libelle: 'Diplômés', icone: 'pi-graduation-cap', route: '/admin/diplomes', exact: false },
         { libelle: 'Filières', icone: 'pi-sitemap', route: '/admin/filieres', exact: false },
@@ -183,7 +185,8 @@ export class EspaceMembre implements OnDestroy {
       { libelle: 'Stages', icone: 'pi-briefcase', route: '/stages' },
       ...(this.voitOffresEmploi() ? [{ libelle: 'Offres d’emploi', icone: 'pi-megaphone', route: '/offres-emploi' }] : []),
       ...(this.lienMobilites() ? [{ libelle: 'Mobilités', icone: 'pi-globe', route: this.lienMobilites() ?? '' }] : []),
-      ...(this.organisme() ? [{ libelle: 'Partenariat', icone: 'pi-building', route: '/partenariats' }] : []),
+      ...(this.organisme() ? [{ libelle: 'Partenariat', icone: 'pi-building', route: '/partenariats' },
+        { libelle: 'Équipe', icone: 'pi-users', route: '/organisme/equipe' }] : []),
       ...(this.voitPartenaires() ? [{ libelle: 'Partenaires', icone: 'pi-building', route: '/partenaires' }] : []),
     ]);
 

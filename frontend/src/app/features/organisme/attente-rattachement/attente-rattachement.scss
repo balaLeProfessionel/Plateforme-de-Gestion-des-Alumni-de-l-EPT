@@ -1,0 +1,45 @@
+.attente-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1.25rem;
+  background: var(--ept-bg);
+}
+
+.attente-carte {
+  width: 100%;
+  max-width: 520px;
+  background: var(--ept-surface);
+  border-radius: var(--ept-radius);
+  box-shadow: var(--ept-shadow);
+  padding: 2.5rem 2rem;
+  text-align: center;
+
+  h1 { font-size: 1.4rem; margin: 0.75rem 0; }
+  p { line-height: 1.55; margin: 0 0 1rem; }
+  .secondaire { color: var(--ept-text-secondary); font-size: 0.9rem; }
+  .alerte { text-align: left; }
+}
+
+.icone {
+  font-size: 2rem;
+  color: var(--ept-primary);
+  background: var(--ept-primary-light);
+  border-radius: 50%;
+  padding: 0.9rem;
+}
+
+.btn-ept { display: inline-block; text-decoration: none; }
+
+.btn-passer {
+  display: block;
+  margin: 1.25rem auto 0;
+  background: none;
+  border: none;
+  color: var(--ept-text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.5rem;
+}

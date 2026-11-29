@@ -50,6 +50,8 @@ import ept.edu.sn.alumni_backend.cv.exception.ImportCvIntrouvableException;
 import ept.edu.sn.alumni_backend.messagerie.exception.ConflitMessagerieException;
 import ept.edu.sn.alumni_backend.messagerie.exception.LimiteEnvoisAtteinteException;
 import ept.edu.sn.alumni_backend.messagerie.exception.MessagerieIntrouvableException;
+import ept.edu.sn.alumni_backend.organisme.exception.ConflitEquipeOrganismeException;
+import ept.edu.sn.alumni_backend.organisme.exception.InvitationIntrouvableException;
 import ept.edu.sn.alumni_backend.organisme.exception.OrganismeIntrouvableException;
 import ept.edu.sn.alumni_backend.article.exception.ArticleIntrouvableException;
 import ept.edu.sn.alumni_backend.article.exception.ConflitArticleException;
@@ -207,6 +209,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(OrganismeIntrouvableException.class)
     public ResponseEntity<Map<String, String>> handleOrganismeIntrouvable(OrganismeIntrouvableException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(InvitationIntrouvableException.class)
+    public ResponseEntity<Map<String, String>> gererInvitationIntrouvable(InvitationIntrouvableException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", e.getMessage()));
+    }
+
+    @ExceptionHandler(ConflitEquipeOrganismeException.class)
+    public ResponseEntity<Map<String, String>> gererConflitEquipeOrganisme(ConflitEquipeOrganismeException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", e.getMessage()));
     }
 
     @ExceptionHandler(EvenementIntrouvableException.class)

@@ -26,6 +26,13 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./comptes/comptes').then((m) => m.Comptes),
   },
   {
+    path: 'organismes',
+    title: 'Organismes en double | EPT Alumni',
+    canActivate: [permissionGuard],
+    data: { permission: 'GERER_COMPTES' },
+    loadComponent: () => import('./organismes-doublons/organismes-doublons').then((m) => m.OrganismesDoublons),
+  },
+  {
     path: 'comptes/nouveau',
     title: 'Créer un compte | EPT Alumni',
     canActivate: [permissionGuard],

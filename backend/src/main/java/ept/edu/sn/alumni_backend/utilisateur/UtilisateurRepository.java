@@ -16,6 +16,7 @@ import jakarta.persistence.LockModeType;
 import ept.edu.sn.alumni_backend.admin.PermissionAdmin;
 import ept.edu.sn.alumni_backend.enums.StatutCompte;
 import ept.edu.sn.alumni_backend.enums.TypeRole;
+import ept.edu.sn.alumni_backend.organisme.RoleOrganisme;
 
 import java.util.List;
 import java.util.Optional;
@@ -38,6 +39,28 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, UUID>,
 
     /** Le compte qui représente un organisme (son contact), le plus ancien s'il y en avait plusieurs. */
     Optional<Utilisateur> findFirstByOrganismeIdOrderByDateCreationAsc(UUID organismeId);
+
+    Optional<Utilisateur> findFirstByOrganismeIdAndStatutCompteAndRoleOrganismeOrderByDateCreationAsc(
+        UUID organismeId, StatutCompte statut, RoleOrganisme role);
+
+    /** Équipe d'un organisme (#215), comptes rattachés, du plus ancien au plus récent. */
+    List<Utilisateur> findByOrganismeIdOrderByDateCreationAsc(UUID organismeId);
+
+    /** Demandes de rattachement à un organisme, en attente de décision. */
+    List<Utilisateur> findByOrganismeDemandeIdAndStatutCompteOrderByDateCreationAsc(UUID organismeId, StatutCompte statut);
+
+    long countByOrganismeIdAndStatutCompteAndRoleOrganisme(UUID organismeId, StatutCompte statut, RoleOrganisme role);
+
+    boolean existsByOrganismeIdOrOrganismeDemandeId(UUID organismeId, UUID organismeDemandeId);
+
+    interface ComptesParOrganisme {
+        UUID getOrganismeId();
+
+        long getNombre();
+    }
+
+    @Query("select u.organisme.id as organismeId, count(u) as nombre from Utilisateur u where u.organisme is not null group by u.organisme.id")
+    List<ComptesParOrganisme> compterComptesParOrganisme();
 
     boolean existsByRole(TypeRole role);
 

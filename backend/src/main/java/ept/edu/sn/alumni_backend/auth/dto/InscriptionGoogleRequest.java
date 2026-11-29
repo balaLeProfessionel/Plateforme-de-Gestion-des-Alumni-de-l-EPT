@@ -17,5 +17,9 @@ public record InscriptionGoogleRequest(
     String telephone,
     Integer anneeSortie,
     String filiere,
-    String nomOrganisme
+    String nomOrganisme,
+    /** Organisme existant choisi dans la liste (#215) ; sinon nomOrganisme crée un organisme ou retrouve celui du même nom. */
+    java.util.UUID organismeId,
+    /** Jeton du lien d'invitation reçu par e-mail (#215). */
+    @Size(max = 100) String jetonInvitation
 ) { }

@@ -157,3 +157,28 @@ input[readonly] {
 
   &:focus-visible { outline: 2px solid var(--ept-sky); outline-offset: 2px; }
 }
+
+/* Invitation d'un organisme (#215) : l'organisme et l'adresse sont imposés. */
+.bandeau-invitation {
+  display: flex; gap: 0.6rem; align-items: flex-start;
+  margin: 0 0 1rem; padding: 0.85rem 1rem;
+  border-radius: var(--ept-radius); background: var(--ept-primary-light); color: var(--ept-primary-dark);
+  p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  i { margin-top: 0.2rem; }
+}
+
+/* Organismes déjà inscrits proposés pendant la saisie (#215). */
+.choix-organisme { position: relative; }
+.suggestions {
+  position: absolute; z-index: 5; inset-inline: 0; top: 4.2rem;
+  max-height: 15rem; overflow-y: auto; margin: 0; padding: 0.25rem; list-style: none;
+  border: 1px solid var(--ept-border-champ); border-radius: var(--ept-radius); background: white;
+  box-shadow: 0 6px 18px rgb(1 67 101 / 12%);
+  &[hidden] { display: none; }
+  li {
+    display: flex; gap: 0.5rem; align-items: center; padding: 0.55rem 0.7rem;
+    border-radius: var(--ept-radius-sm); color: var(--ept-primary-dark); cursor: pointer; overflow-wrap: anywhere;
+    i { color: var(--ept-text-secondary); }
+    &:hover, &.active { background: var(--ept-primary-light); }
+  }
+}

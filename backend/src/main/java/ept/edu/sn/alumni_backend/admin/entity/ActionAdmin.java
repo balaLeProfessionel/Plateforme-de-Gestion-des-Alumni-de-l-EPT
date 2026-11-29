@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 import ept.edu.sn.alumni_backend.admin.TypeActionAdmin;
+import ept.edu.sn.alumni_backend.organisme.entity.Organisme;
 import ept.edu.sn.alumni_backend.utilisateur.Utilisateur;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
@@ -36,9 +37,15 @@ public class ActionAdmin {
     @JoinColumn(name = "admin_id", nullable = false)
     private Utilisateur admin;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "cible_id", nullable = false)
+    /** Compte concerné ; vide pour une action sur un organisme (fusion). */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cible_id")
     private Utilisateur cible;
+
+    /** Organisme concerné par une action qui ne vise pas un compte (fusion, #215). */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organisme_cible_id")
+    private Organisme organismeCible;
 
     @Convert(converter = TypeActionAdminConverter.class)
     @Column(nullable = false, length = 40)
@@ -64,6 +71,13 @@ public class ActionAdmin {
         this.type = type;
         this.motif = motif;
         this.details = details;
+    }
+
+    /** Action qui vise un organisme plutôt qu'un compte (fusion de doublons, #215). */
+    public static ActionAdmin surOrganisme(Utilisateur admin, Organisme organisme, TypeActionAdmin type, String details) {
+        ActionAdmin action = new ActionAdmin(admin, null, type, null, details);
+        action.organismeCible = organisme;
+        return action;
     }
 
     @PrePersist

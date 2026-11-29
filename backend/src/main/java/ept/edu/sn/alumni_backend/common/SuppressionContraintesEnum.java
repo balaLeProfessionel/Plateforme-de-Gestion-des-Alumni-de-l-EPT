@@ -48,8 +48,9 @@ public class SuppressionContraintesEnum implements ApplicationRunner {
     /**
      * Colonnes devenues facultatives : ddl-auto=update ne relâche jamais un NOT NULL déjà posé.
      * stage.organisme_id : une déclaration (STA-10) peut nommer un organisme encore inconnu de la plateforme.
+     * actions_admin.cible_id : une fusion d'organismes (#215) vise un organisme, pas un compte.
      */
-    static final List<String> COLONNES_FACULTATIVES = List.of("stage.organisme_id");
+    static final List<String> COLONNES_FACULTATIVES = List.of("stage.organisme_id", "actions_admin.cible_id");
 
     private final JdbcTemplate jdbcTemplate;
 

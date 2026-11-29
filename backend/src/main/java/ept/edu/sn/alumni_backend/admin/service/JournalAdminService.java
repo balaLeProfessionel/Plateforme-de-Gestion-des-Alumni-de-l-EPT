@@ -33,6 +33,12 @@ public class JournalAdminService {
 
     EntreeJournalResponse versEntree(ActionAdmin action) {
         Utilisateur cible = action.getCible();
+        if (cible == null) {
+            // Action sur un organisme (fusion) : pas de fiche de compte à ouvrir.
+            String nom = action.getOrganismeCible() == null ? "Organisme supprimé" : action.getOrganismeCible().getNom();
+            return new EntreeJournalResponse(action.getId(), action.getType().name(), action.getMotif(), action.getDetails(),
+                action.getDateAction(), NomCompte.complet(action.getAdmin()), null, nom, "ORGANISME");
+        }
         return new EntreeJournalResponse(action.getId(), action.getType().name(), action.getMotif(), action.getDetails(), action.getDateAction(),
             NomCompte.complet(action.getAdmin()), cible.getId(), NomCompte.complet(cible), cible.getRole().name());
     }

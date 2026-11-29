@@ -1,0 +1,35 @@
+:host { display: block; }
+
+.page-equipe { width: min(100% - 3rem, 900px); margin: 0 auto; padding: 1.5rem 0 3rem; }
+.entete { margin-bottom: 1.25rem; }
+h1 { margin: 0; color: var(--ept-primary-dark); font-size: clamp(1.5rem, 3vw, 1.9rem); overflow-wrap: anywhere; }
+.introduction { margin: 0.4rem 0 0; color: var(--ept-text-secondary); }
+
+.liste { margin: 0 0 0.5rem; padding: 0; list-style: none; }
+.ligne {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem;
+  padding: 0.75rem 0; border-top: 1px solid var(--ept-border);
+  &:first-child { border-top: none; }
+}
+.identite { display: grid; gap: 0.15rem; min-width: 0; overflow-wrap: anywhere; color: var(--ept-primary-dark); }
+.vous { margin-left: 0.35rem; color: var(--ept-text-secondary); font-weight: 400; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.choix-role {
+  min-height: 2.6rem; padding: 0.4rem 0.6rem; border: 1px solid var(--ept-border-champ); border-radius: 8px;
+  background: white; color: var(--ept-primary-dark); font: inherit; font-size: 0.88rem;
+  &:focus-visible { outline: 2px solid var(--ept-focus-clair); outline-offset: 1px; }
+  &:disabled { opacity: 0.7; }
+}
+.badge-role {
+  padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--ept-primary-light);
+  color: var(--ept-primary); font-size: 0.8rem; font-weight: 600;
+}
+.bouton.danger {
+  border-color: var(--ept-error); background: var(--ept-error); color: white;
+  &:hover:not(:disabled) { background: var(--ept-error-dark); }
+}
+
+@media (max-width: 560px) {
+  .page-equipe { width: min(100% - 2rem, 900px); }
+  .actions { width: 100%; }
+}

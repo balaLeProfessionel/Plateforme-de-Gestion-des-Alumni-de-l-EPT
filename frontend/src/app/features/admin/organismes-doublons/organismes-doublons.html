@@ -1,0 +1,93 @@
+<app-page-admin titre="Organismes en double" [parents]="[{ libelle: 'Comptes', lien: '/admin/comptes' }]"
+                introduction="Un organisme inscrit deux fois : choisissez le profil à garder. Comptes, offres, conventions et échanges de l’autre y sont rattachés, puis il est supprimé.">
+
+  @if (resultat(); as r) {
+    <div id="resultat-fusion" class="message" role="status" tabindex="-1">
+      Fusion faite : <a [routerLink]="['/organismes', r.gardeId]">{{ r.nom }}</a> regroupe désormais tout.
+      @if (rattaches().length > 0) { Éléments rattachés : {{ rattaches().join(', ') }}. }
+    </div>
+  }
+
+  @if (aConfirmer(); as f) {
+    <section id="confirmation-fusion" class="carte confirmation" tabindex="-1" aria-labelledby="titre-confirmation">
+      <h2 id="titre-confirmation">Fusionner « {{ f.doublon.nom }} » dans « {{ f.garde.nom }} » ?</h2>
+      <p>« {{ f.garde.nom }} » est gardé. « {{ f.doublon.nom }} » ({{ f.doublon.comptes }} compte{{ f.doublon.comptes > 1 ? 's' : '' }})
+        y est rattaché, puis supprimé. Cette action ne peut pas être annulée.</p>
+      @if (erreur(); as texte) { <p class="message erreur" role="alert">{{ texte }}</p> }
+      <div class="boutons">
+        <button type="button" class="bouton principal" [disabled]="enCours()" [attr.aria-busy]="enCours()" (click)="fusionner()">
+          {{ enCours() ? 'Fusion…' : 'Confirmer la fusion' }}
+        </button>
+        <button type="button" class="bouton" [disabled]="enCours()" (click)="annuler()">Annuler</button>
+      </div>
+    </section>
+  }
+
+  <section class="carte" aria-labelledby="titre-suggestions">
+    <h2 id="titre-suggestions">Doublons probables</h2>
+    @if (erreurChargement()) {
+      <div class="etat" role="alert">
+        <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+        <p>Les doublons n’ont pas pu être chargés.</p>
+        <button type="button" class="bouton" (click)="charger()">Réessayer</button>
+      </div>
+    } @else if (doublons(); as liste) {
+      @if (liste.length === 0) {
+        <p class="aide">Aucun nom d’organisme ne ressemble à un autre. La recherche ci-dessous permet une fusion au cas par cas.</p>
+      } @else {
+        <ul class="paires">
+          @for (paire of liste; track paire.premier.id + paire.second.id) {
+            <li class="paire">
+              @for (cote of [{ garde: paire.premier, doublon: paire.second }, { garde: paire.second, doublon: paire.premier }]; track cote.garde.id) {
+                <div class="organisme">
+                  <a [routerLink]="['/organismes', cote.garde.id]" class="nom" [id]="'paire-' + paire.premier.id + '-' + cote.garde.id">{{ cote.garde.nom }}</a>
+                  <span class="aide">{{ statuts[cote.garde.statut] }} · {{ cote.garde.comptes }} compte{{ cote.garde.comptes > 1 ? 's' : '' }}</span>
+                  <button type="button" class="bouton" [disabled]="cote.doublon.etablissementEpt" (click)="demander(cote)"
+                          [attr.aria-describedby]="'paire-' + paire.premier.id + '-' + cote.garde.id">
+                    Garder celui-ci et fusionner l’autre
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      }
+    } @else {
+      <div class="squelette" role="status" aria-label="Chargement des doublons"></div>
+    }
+  </section>
+
+  <section class="carte" aria-labelledby="titre-manuelle">
+    <h2 id="titre-manuelle">Fusion au cas par cas</h2>
+    <div class="champ">
+      <label for="recherche-organisme">Rechercher un organisme</label>
+      <input id="recherche-organisme" type="search" autocomplete="off" [value]="recherche()" (input)="rechercher($event)"
+             aria-describedby="aide-recherche-organisme" />
+      <p class="aide" id="aide-recherche-organisme">Deux caractères au moins. Choisissez le profil gardé puis celui à fusionner.</p>
+    </div>
+
+    @if (resultats().length > 0) {
+      <ul class="resultats" aria-label="Organismes trouvés">
+        @for (organisme of resultats(); track organisme.id) {
+          <li class="ligne">
+            <span><strong>{{ organisme.nom }}</strong>
+              <span class="aide"> · {{ statuts[organisme.statut] }} · {{ organisme.comptes }} compte{{ organisme.comptes > 1 ? 's' : '' }}</span></span>
+            <span class="boutons-ligne">
+              <button type="button" class="bouton" [attr.aria-pressed]="garde()?.id === organisme.id" (click)="choisirGarde(organisme)">Garder</button>
+              <button type="button" class="bouton" [attr.aria-pressed]="doublon()?.id === organisme.id"
+                      [disabled]="organisme.etablissementEpt" (click)="choisirDoublon(organisme)">Fusionner</button>
+            </span>
+          </li>
+        }
+      </ul>
+    } @else if (recherche().trim().length >= 2) {
+      <p class="aide" role="status">Aucun organisme trouvé.</p>
+    }
+
+    @if (fusionManuelle(); as f) {
+      <div class="boutons">
+        <button type="button" class="bouton principal" (click)="demander(f)">Fusionner « {{ f.doublon.nom }} » dans « {{ f.garde.nom }} »</button>
+      </div>
+    }
+  </section>
+</app-page-admin>

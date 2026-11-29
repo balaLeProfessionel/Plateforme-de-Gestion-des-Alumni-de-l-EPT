@@ -1,0 +1,126 @@
+<div class="page-equipe">
+  <header class="entete">
+    <h1>Équipe{{ equipe() ? ' de ' + equipe()!.organismeNom : '' }}</h1>
+    <p class="introduction">Les personnes qui représentent votre organisme sur la plateforme.</p>
+  </header>
+
+  <div aria-live="polite">
+    @if (message(); as texte) { <p id="resultat-equipe" class="message" tabindex="-1">{{ texte }}</p> }
+    @if (erreur(); as texte) { <p id="resultat-equipe" class="message erreur" role="alert" tabindex="-1">{{ texte }}</p> }
+  </div>
+
+  @if (erreurChargement()) {
+    <div class="etat" role="alert">
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <h2>L’équipe n’a pas pu être chargée</h2>
+      <button type="button" class="bouton" (click)="charger()">Réessayer</button>
+    </div>
+  } @else if (equipe(); as e) {
+    @if (administrateur()) {
+      <section class="carte" aria-labelledby="titre-demandes">
+        <h2 id="titre-demandes">Demandes pour rejoindre l’équipe</h2>
+        @if (e.demandes.length === 0) {
+          <p class="aide">Aucune demande en attente.</p>
+        } @else {
+          <ul class="liste">
+            @for (demande of e.demandes; track demande.id) {
+              <li class="ligne">
+                <div class="identite">
+                  <strong>{{ nomComplet(demande) }}</strong>
+                  <span class="aide">{{ demande.email }}@if (demande.dateDemande) { · demandé le {{ demande.dateDemande | date: 'd MMMM yyyy' }} }</span>
+                </div>
+                <div class="actions">
+                  @if (aConfirmer()?.cle === 'refuser-' + demande.id) {
+                    <button type="button" class="bouton danger" [id]="'confirmer-refuser-' + demande.id" (click)="confirmer()">Confirmer le refus</button>
+                    <button type="button" class="bouton" (click)="annulerConfirmation()">Annuler</button>
+                  } @else {
+                    <label class="sr-only" [for]="'role-demande-' + demande.id">Rôle de {{ nomComplet(demande) }}</label>
+                    <select [id]="'role-demande-' + demande.id" class="choix-role" (change)="choisirRoleDemande(demande.id, $event)">
+                      <option value="RECRUTEUR">Recruteur</option>
+                      <option value="ADMINISTRATEUR">Administrateur</option>
+                    </select>
+                    <button type="button" class="bouton principal" [disabled]="enCours() === 'accepter-' + demande.id"
+                            (click)="accepter(demande.id, nomComplet(demande))">Accepter</button>
+                    <button type="button" class="bouton" [id]="'action-refuser-' + demande.id"
+                            (click)="refuser(demande.id, nomComplet(demande))">Refuser</button>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+
+    <section class="carte" aria-labelledby="titre-membres">
+      <h2 id="titre-membres">Membres ({{ e.membres.length }})</h2>
+      <ul class="liste">
+        @for (membre of e.membres; track membre.id) {
+          <li class="ligne">
+            <div class="identite">
+              <strong>{{ nomComplet(membre) }}@if (membre.moi) { <span class="vous">(vous)</span> }</strong>
+              <span class="aide">{{ membre.email }}@if (membre.statut === 'EN_ATTENTE') { · compte en cours de validation }</span>
+            </div>
+            <div class="actions">
+              @if (administrateur() && !membre.moi) {
+                @if (aConfirmer()?.cle === 'retirer-' + membre.id) {
+                  <button type="button" class="bouton danger" [id]="'confirmer-retirer-' + membre.id" (click)="confirmer()">Confirmer le retrait</button>
+                  <button type="button" class="bouton" (click)="annulerConfirmation()">Annuler</button>
+                } @else {
+                  <label class="sr-only" [for]="'role-membre-' + membre.id">Rôle de {{ nomComplet(membre) }}</label>
+                  <select [id]="'role-membre-' + membre.id" class="choix-role"
+                          [disabled]="dernierAdministrateur(membre) || enCours() === 'role-' + membre.id"
+                          (change)="changerRole(membre, $event)">
+                    @for (role of roles; track role) {
+                      <option [value]="role" [selected]="role === membre.role">{{ libelles[role] }}</option>
+                    }
+                  </select>
+                  <button type="button" class="bouton" [id]="'action-retirer-' + membre.id"
+                          [disabled]="dernierAdministrateur(membre)" (click)="retirer(membre)">Retirer</button>
+                }
+              } @else {
+                <span class="badge-role">{{ membre.role ? libelles[membre.role] : '—' }}</span>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+      @if (administrateur()) {
+        <p class="aide">L’organisme garde toujours au moins un administrateur. Un membre retiré perd l’accès ; ses offres restent à l’organisme.</p>
+      }
+    </section>
+
+    @if (administrateur()) {
+      <app-formulaire-invitation (invitee)="inviteeAjoutee($event)" />
+
+      @if (e.invitations.length > 0) {
+        <section class="carte" aria-labelledby="titre-invitations">
+          <h2 id="titre-invitations">Invitations envoyées</h2>
+          <ul class="liste">
+            @for (invitation of e.invitations; track invitation.id) {
+              <li class="ligne">
+                <div class="identite">
+                  <strong>{{ invitation.email }}</strong>
+                  <span class="aide">{{ libelles[invitation.role] }} · valable jusqu’au {{ invitation.expireLe | date: 'd MMMM yyyy' }}</span>
+                </div>
+                <div class="actions">
+                  @if (aConfirmer()?.cle === 'invitation-' + invitation.id) {
+                    <button type="button" class="bouton danger" [id]="'confirmer-invitation-' + invitation.id" (click)="confirmer()">Confirmer l’annulation</button>
+                    <button type="button" class="bouton" (click)="annulerConfirmation()">Garder</button>
+                  } @else {
+                    <button type="button" class="bouton" [id]="'action-invitation-' + invitation.id"
+                            (click)="annulerInvitation(invitation)">Annuler l’invitation</button>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    } @else {
+      <p class="aide">Seuls les administrateurs de l’organisme invitent des collègues et gèrent l’équipe.</p>
+    }
+  } @else {
+    <div class="squelette" role="status" aria-label="Chargement de l’équipe"></div>
+  }
+</div>

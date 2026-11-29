@@ -31,7 +31,8 @@ import ept.edu.sn.alumni_backend.auth.dto.CompteCreeResponse;
 import ept.edu.sn.alumni_backend.auth.dto.CreerCompteRequest;
 import ept.edu.sn.alumni_backend.enums.StatutCompte;
 import ept.edu.sn.alumni_backend.enums.TypeRole;
-import ept.edu.sn.alumni_backend.organisme.repository.OrganismeRepository;
+import ept.edu.sn.alumni_backend.organisme.equipe.InscriptionOrganisme;
+import ept.edu.sn.alumni_backend.organisme.equipe.Rattachements;
 import ept.edu.sn.alumni_backend.security.JwtService;
 import ept.edu.sn.alumni_backend.security.PremiereConnexionFilter;
 import ept.edu.sn.alumni_backend.security.RefreshTokenService;
@@ -56,7 +57,8 @@ class PremiereConnexionTests {
         refreshTokenService = mock(RefreshTokenService.class);
         authService = new AuthService(
             utilisateurRepository,
-            mock(OrganismeRepository.class),
+            mock(InscriptionOrganisme.class),
+            mock(Rattachements.class),
             mock(CodeVerificationRepository.class),
             mock(CodeReinitialisationMotDePasseRepository.class),
             passwordEncoder,

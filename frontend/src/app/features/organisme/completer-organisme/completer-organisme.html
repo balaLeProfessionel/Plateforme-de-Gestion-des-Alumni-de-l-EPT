@@ -2,7 +2,7 @@
   <div class="completion-carte">
 
     <header class="entete">
-      <h1>{{ profilComplet() ? 'Profil de mon organisme' : 'Complétez le profil de votre organisme' }}</h1>
+      <h1>{{ profilComplet() || organismeRecruteur() ? 'Profil de mon organisme' : 'Complétez le profil de votre organisme' }}</h1>
       <p class="sous-titre">
         Ces informations seront visibles par les alumni.
       </p>
@@ -16,6 +16,12 @@
       <div class="alerte alerte-erreur" role="alert">{{ messageErreur() }}</div>
     }
 
+    @if (organismeRecruteur(); as organismeId) {
+    <div class="alerte alerte-info" role="status">
+      Seuls les administrateurs de votre organisme modifient son profil.
+      <a [routerLink]="['/organismes', organismeId]">Voir le profil de l’organisme</a>
+    </div>
+    } @else {
     <div class="champ">
       <label for="description">Description de l'organisme <span class="marque-obligatoire" aria-hidden="true">*</span></label>
       <textarea
@@ -84,6 +90,7 @@
     <button type="button" (click)="passer()" class="btn-passer">
       Compléter plus tard
     </button>
+    }
 
     @if (enParametres) {
       <section class="bloc-google" aria-labelledby="titre-google">

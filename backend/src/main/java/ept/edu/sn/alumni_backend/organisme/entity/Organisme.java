@@ -1,6 +1,7 @@
 package ept.edu.sn.alumni_backend.organisme.entity;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -17,7 +18,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -59,6 +59,12 @@ public class Organisme {
     @OneToMany(mappedBy = "organisme")
     private List<Formation> formations;
 
-    @OneToOne(mappedBy = "organisme")
-    private Utilisateur contact;
+    /** Comptes qui représentent l'organisme, quel que soit leur statut (#215). */
+    @OneToMany(mappedBy = "organisme")
+    private List<Utilisateur> comptes = new ArrayList<>();
+
+    /** Comptes actifs qui représentent l'organisme : destinataires de ses avis (offres, conventions…). */
+    public List<Utilisateur> equipeActive() {
+        return comptes.stream().filter(compte -> compte.getStatutCompte() == StatutCompte.ACTIF).toList();
+    }
 }

@@ -1,0 +1,33 @@
+<main class="attente-page">
+  <div class="attente-carte">
+    <i class="pi pi-hourglass icone" aria-hidden="true"></i>
+
+    @if (erreur()) {
+      <h1>Votre demande</h1>
+      <div class="alerte alerte-erreur" role="alert">Impossible de vérifier votre demande pour le moment.</div>
+      <button type="button" class="btn-ept" (click)="charger()">Réessayer</button>
+    } @else if (rattachement(); as r) {
+      @switch (r.etat) {
+        @case ('DEMANDE_EN_ATTENTE') {
+          <h1>Demande envoyée à {{ r.organismeNom }}</h1>
+          <p>Les administrateurs de <strong>{{ r.organismeNom }}</strong> ont reçu votre demande pour représenter
+            l’organisme. Vous serez prévenu par e-mail dès qu’ils l’auront acceptée.</p>
+          <p class="secondaire">En attendant, les offres, candidatures et échanges de l’organisme ne vous sont pas accessibles.</p>
+        }
+        @case ('RATTACHE') {
+          <h1>Bienvenue chez {{ r.organismeNom }}</h1>
+          <p>Votre demande a été acceptée : vous représentez désormais l’organisme.</p>
+          <a routerLink="/accueil" class="btn-ept">Accéder à mon espace</a>
+        }
+        @default {
+          <h1>Aucun organisme</h1>
+          <p>Votre compte n’est rattaché à aucun organisme. Contactez l’administration de l’EPT.</p>
+        }
+      }
+    } @else {
+      <p role="status">Chargement…</p>
+    }
+
+    <button type="button" class="btn-passer" (click)="seDeconnecter()">Se déconnecter</button>
+  </div>
+</main>

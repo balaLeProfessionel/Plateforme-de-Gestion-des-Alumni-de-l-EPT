@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.EnumSet;
 import java.util.Set;
+import java.util.UUID;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -21,8 +22,8 @@ import ept.edu.sn.alumni_backend.auth.exception.RoleNonAutoriseException;
 import ept.edu.sn.alumni_backend.auth.exception.TokenInvalideException;
 import ept.edu.sn.alumni_backend.enums.StatutCompte;
 import ept.edu.sn.alumni_backend.enums.TypeRole;
-import ept.edu.sn.alumni_backend.organisme.entity.Organisme;
-import ept.edu.sn.alumni_backend.organisme.repository.OrganismeRepository;
+import ept.edu.sn.alumni_backend.organisme.equipe.InscriptionOrganisme;
+import ept.edu.sn.alumni_backend.organisme.equipe.Rattachements;
 import ept.edu.sn.alumni_backend.security.JwtService;
 import ept.edu.sn.alumni_backend.security.RefreshTokenService;
 import ept.edu.sn.alumni_backend.security.UtilisateurPrincipal;
@@ -47,7 +48,8 @@ public class AuthService {
     private static final int MAX_TENTATIVES = 5;
 
     private final UtilisateurRepository utilisateurRepository;
-    private final OrganismeRepository organismeRepository;
+    private final InscriptionOrganisme inscriptionOrganisme;
+    private final Rattachements rattachements;
     private final CodeVerificationRepository codeVerificationRepository;
     private final CodeReinitialisationMotDePasseRepository codeReinitialisationRepository;
     private final PasswordEncoder passwordEncoder;
@@ -64,7 +66,7 @@ public class AuthService {
         String email = normaliser(request.email());
         Utilisateur utilisateur = creerCompte(email, passwordEncoder.encode(request.password()), new ProfilInscription(
             request.nom(), request.prenom(), request.role(), request.telephone(),
-            request.anneeSortie(), request.filiere(), request.nomOrganisme()));
+            request.anneeSortie(), request.filiere(), request.nomOrganisme(), request.organismeId(), request.jetonInvitation()));
         genererEtEnvoyerCode(utilisateur);
 
         return new InscriptionResponse(email,
@@ -87,6 +89,7 @@ public class AuthService {
         utilisateur.setMotDePasseDefini(false);
         utilisateur.setStatutCompte(statutApresVerification(utilisateur));
         utilisateur = utilisateurRepository.save(utilisateur);
+        rattachements.signalerDemande(utilisateur);
         return construireReponse(jwtService.genererToken(new UtilisateurPrincipal(utilisateur)),
             refreshTokenService.creerRefreshToken(utilisateur), utilisateur, "Compte créé avec Google. Bienvenue !");
     }
@@ -148,6 +151,7 @@ public class AuthService {
 
         utilisateurRepository.save(utilisateur);
         codeVerificationRepository.delete(cv);
+        rattachements.signalerDemande(utilisateur);
 
         // Le token n'est délivré qu'ici, une fois l'email vérifié
         String accesToken = this.jwtService.genererToken(new UtilisateurPrincipal(utilisateur));
@@ -378,7 +382,13 @@ public class AuthService {
 
     /** Ce que la personne déclare à l'inscription, hors adresse et mot de passe. */
     public record ProfilInscription(String nom, String prenom, TypeRole role, String telephone,
-                                    Integer anneeSortie, String filiere, String nomOrganisme) {}
+                                    Integer anneeSortie, String filiere, String nomOrganisme,
+                                    UUID organismeId, String jetonInvitation) {
+        public ProfilInscription(String nom, String prenom, TypeRole role, String telephone, Integer anneeSortie, String filiere,
+                                 String nomOrganisme) {
+            this(nom, prenom, role, telephone, anneeSortie, filiere, nomOrganisme, null, null);
+        }
+    }
 
     /** Règles communes aux deux inscriptions : rôle ouvert, adresse libre, nom d'organisme. */
     private Utilisateur creerCompte(String email, String motDePasseChiffre, ProfilInscription profil) {
@@ -392,7 +402,9 @@ public class AuthService {
                 ? "Un compte suspendu existe déjà avec cet email. Contactez l'administration de l'EPT pour le réactiver."
                 : "Cet email est déjà utilisé");
         });
-        if (profil.role() == TypeRole.ORGANISME
+        boolean organismeDesigne = profil.organismeId() != null
+            || (profil.jetonInvitation() != null && !profil.jetonInvitation().isBlank());
+        if (profil.role() == TypeRole.ORGANISME && !organismeDesigne
                 && (profil.nomOrganisme() == null || profil.nomOrganisme().isBlank())) {
             throw new NomOrganismeManquantException("Le nom de l'organisme est obligatoire");
         }
@@ -410,13 +422,8 @@ public class AuthService {
         utilisateur.setFiliere(filiereService.exigerExistante(profil.filiere()));
 
         if (profil.role() == TypeRole.ORGANISME) {
-            Organisme organisme = new Organisme();
-            organisme.setNom(profil.nomOrganisme());
-            organisme.setEmail(email);
-            organisme.setTelephone(profil.telephone());
-            organisme.setStatutValidation(StatutCompte.EN_ATTENTE);
-            organisme = organismeRepository.save(organisme);
-            utilisateur.setOrganisme(organisme);
+            inscriptionOrganisme.rattacher(utilisateur,
+                new InscriptionOrganisme.Choix(profil.organismeId(), profil.nomOrganisme(), profil.jetonInvitation()));
         }
         return utilisateurRepository.save(utilisateur);
     }
@@ -428,7 +435,10 @@ public class AuthService {
     private StatutCompte statutApresVerification(Utilisateur utilisateur) {
         boolean institutionnel = (utilisateur.getRole() == TypeRole.ALUMNI || utilisateur.getRole() == TypeRole.PERSONNEL)
             && estEmailOfficielEpt(utilisateur.getEmail());
-        return institutionnel ? StatutCompte.ACTIF : StatutCompte.EN_ATTENTE;
+        // Invité par un organisme déjà validé (#215) : l'invitation vaut validation, l'EPT n'a pas à revoir le compte.
+        boolean invite = utilisateur.getRole() == TypeRole.ORGANISME && utilisateur.getOrganisme() != null
+            && utilisateur.getOrganisme().getStatutValidation() == StatutCompte.ACTIF;
+        return institutionnel || invite ? StatutCompte.ACTIF : StatutCompte.EN_ATTENTE;
     }
 
     /** Mot de passe aléatoire que personne ne connaît : la colonne est obligatoire, la connexion passe par Google. */

@@ -146,6 +146,14 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--ept-success-dark);
 }
 
+.alerte-info {
+  background: var(--ept-primary-light);
+  border-left-color: var(--ept-primary);
+  color: var(--ept-primary);
+
+  a { color: var(--ept-primary); font-weight: 600; }
+}
+
 // Sur mobile, un champ dont le texte fait moins de 16px declenche un zoom
 // automatique sur iOS. On force la taille sur les champs habilles par PrimeNG,
 // qui sont hors de la portee des styles de composants.

@@ -160,8 +160,7 @@ public class OffresMobiliteService {
         offre.setStatut(StatutOffreMobilite.RETIREE);
         offre.setMotifRetrait(texte);
         historique.consigner(ObjetHistorique.OFFRE, offre.getId(), ActionHistorique.RETRAIT_OFFRE, null, texte, auteur.getId());
-        Utilisateur contact = offre.getOrganisme().getContact();
-        if (contact != null && contact.getEmail() != null) {
+        for (Utilisateur contact : offre.getOrganisme().equipeActive()) {
             evenements.publishEvent(new NotificationCompte(contact.getId(), contact.getEmail(), "Votre offre de mobilité a été retirée",
                 "Bonjour, l'école a retiré votre offre « " + offre.getTitre() + " », qui n'est plus visible. Motif : " + texte));
         }

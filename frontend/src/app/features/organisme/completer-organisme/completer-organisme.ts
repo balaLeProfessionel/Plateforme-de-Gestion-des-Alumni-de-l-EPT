@@ -1,19 +1,21 @@
 import { Component, inject, signal } from '@angular/core';
 import { TYPES_ORGANISME } from '../../../core/data/types-organisme';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { OrganismeService } from '../../../core/services/organisme/organisme-service';
+import { EquipeOrganismeService } from '../../../core/services/organisme/equipe-organisme';
 import { FieldTree, form, FormField, required } from '@angular/forms/signals';
 import { OrganismePublic } from '../../../core/services/models/organisme.model';
 import { SectionGoogle } from '../../auth/section-google/section-google';
 
 @Component({
   selector: 'app-completer-organisme',
-  imports: [FormField, SectionGoogle],
+  imports: [FormField, RouterLink, SectionGoogle],
   templateUrl: './completer-organisme.html',
   styleUrl: './completer-organisme.scss',
 })
 export class CompleterOrganisme {
   private readonly organismeService = inject(OrganismeService);
+  private readonly equipeService = inject(EquipeOrganismeService);
   private readonly router = inject(Router);
   // Paramètres de l'organisme (route organisme/parametres) : la liaison Google y est proposée,
   // pas pendant la première complétion du profil.
@@ -43,8 +45,23 @@ export class CompleterOrganisme {
   protected readonly profilComplet = signal(false);
   protected readonly messageErreur = signal<string | null>(null);
 
+  // Un recruteur voit le profil public de son organisme : seuls ses administrateurs le modifient (#215).
+  protected readonly organismeRecruteur = signal<string | null>(null);
+
   constructor() {
-    this.chargerProfil();
+    this.equipeService.rattachement().subscribe({
+      next: (rattachement) => {
+        if (rattachement.etat === 'DEMANDE_EN_ATTENTE') {
+          void this.router.navigate(['/organisme/attente']);
+        } else if (rattachement.role === 'RECRUTEUR') {
+          this.organismeRecruteur.set(rattachement.organismeId);
+          this.chargementProfil.set(false);
+        } else {
+          this.chargerProfil();
+        }
+      },
+      error: () => this.chargerProfil(),
+    });
   }
 
   protected chargerProfil(): void {

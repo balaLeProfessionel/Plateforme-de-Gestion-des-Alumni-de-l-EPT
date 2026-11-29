@@ -34,6 +34,8 @@ import ept.edu.sn.alumni_backend.annuaire.dto.PageResponse;
 import ept.edu.sn.alumni_backend.enums.Classe;
 import ept.edu.sn.alumni_backend.enums.StatutCompte;
 import ept.edu.sn.alumni_backend.enums.TypeRole;
+import ept.edu.sn.alumni_backend.organisme.entity.Organisme;
+import ept.edu.sn.alumni_backend.organisme.equipe.Rattachements;
 import ept.edu.sn.alumni_backend.security.RefreshTokenService;
 import ept.edu.sn.alumni_backend.security.UtilisateurPrincipal;
 import ept.edu.sn.alumni_backend.utilisateur.Utilisateur;
@@ -51,13 +53,15 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class GestionComptesService {
     private static final Set<TypeActionAdmin> ACTIONS_SUSPENDANTES =
-        EnumSet.of(TypeActionAdmin.SUSPENSION, TypeActionAdmin.REFUS_INSCRIPTION);
+        EnumSet.of(TypeActionAdmin.SUSPENSION, TypeActionAdmin.REFUS_INSCRIPTION,
+            TypeActionAdmin.REFUS_RATTACHEMENT_ORGANISME, TypeActionAdmin.RETRAIT_EQUIPE_ORGANISME);
 
     private final UtilisateurRepository utilisateurRepository;
     private final ActionAdminRepository actionAdminRepository;
     private final RefreshTokenService refreshTokenService;
     private final ApplicationEventPublisher evenements;
     private final GardeSuperAdministrateur garde;
+    private final Rattachements rattachements;
 
     /**
      * Comptes vérifiés selon les critères. sansAnneeEntree / sansFiliere ciblent les comptes où ces champs sont
@@ -164,6 +168,10 @@ public class GestionComptesService {
     @Transactional
     public CompteAdminResponse valider(UUID id, UtilisateurPrincipal principal) {
         Utilisateur compte = chargerInscription(id, "valider", principal);
+        if (compte.getOrganismeDemande() != null) {
+            // Demande de rattachement à un organisme (#215) : l'EPT peut la trancher à la place de l'organisme.
+            rattachements.accepterDemande(compte, null);
+        }
         compte.setStatutCompte(StatutCompte.ACTIF);
         if (compte.getOrganisme() != null) {
             compte.getOrganisme().setStatutValidation(StatutCompte.ACTIF);
@@ -179,7 +187,7 @@ public class GestionComptesService {
     public CompteAdminResponse refuser(UUID id, String motif, UtilisateurPrincipal principal) {
         Utilisateur compte = chargerInscription(id, "refuser", principal);
         compte.setStatutCompte(StatutCompte.SUSPENDU);
-        if (compte.getOrganisme() != null) {
+        if (organismeSuitLeCompte(compte)) {
             compte.getOrganisme().setStatutValidation(StatutCompte.SUSPENDU);
         }
         refreshTokenService.supprimerTousPour(compte);
@@ -221,10 +229,11 @@ public class GestionComptesService {
         }
         // Un refus d'inscription réactivé n'est pas une validation : l'inscription revient en attente d'examen.
         boolean refusInscription = actionAdminRepository.dernieresActions(List.of(id), ACTIONS_SUSPENDANTES).stream()
-            .anyMatch(action -> action.getType() == TypeActionAdmin.REFUS_INSCRIPTION);
+            .anyMatch(action -> action.getType() == TypeActionAdmin.REFUS_INSCRIPTION
+                || action.getType() == TypeActionAdmin.REFUS_RATTACHEMENT_ORGANISME);
         StatutCompte nouveauStatut = refusInscription ? StatutCompte.EN_ATTENTE : StatutCompte.ACTIF;
         compte.setStatutCompte(nouveauStatut);
-        if (compte.getOrganisme() != null) {
+        if (organismeSuitLeCompte(compte)) {
             compte.getOrganisme().setStatutValidation(nouveauStatut);
         }
         String motifNettoye = motif == null || motif.isBlank() ? null : motif.trim();
@@ -255,6 +264,15 @@ public class GestionComptesService {
         return compte;
     }
 
+    /**
+     * Le statut de l'organisme suit celui de son compte tant qu'aucun autre compte actif ne le représente (#215) :
+     * refuser ou réactiver le premier compte refuse ou réactive l'organisme, pas un collègue.
+     */
+    private boolean organismeSuitLeCompte(Utilisateur compte) {
+        return compte.getOrganisme() != null && compte.getOrganisme().equipeActive().stream()
+            .noneMatch(autre -> !autre.getId().equals(compte.getId()));
+    }
+
     private void journaliser(UtilisateurPrincipal principal, Utilisateur cible, TypeActionAdmin type, String motif) {
         actionAdminRepository.save(new ActionAdmin(principal.getUtilisateur(), cible, type, motif));
     }
@@ -274,14 +292,19 @@ public class GestionComptesService {
             .mapToLong(NombreParCibleProjection::getNombre).sum();
     }
 
+    /** Organisme représenté, ou celui que le compte demande à rejoindre (#215). */
+    private static Organisme organismeAffiche(Utilisateur compte) {
+        return compte.getOrganisme() != null ? compte.getOrganisme() : compte.getOrganismeDemande();
+    }
+
     private static CompteAdminResponse versReponse(Utilisateur compte, String motifSuspension, long nombreDecisions) {
         return new CompteAdminResponse(
             compte.getId(), compte.getPrenom(), compte.getNom(), compte.getEmail(), compte.getTelephone(),
             compte.getRole().name(), compte.getStatutCompte().name(), compte.getNomFiliere(),
             compte.getClasse() == null ? null : compte.getClasse().name(),
             compte.getAnneeEntree(), compte.getAnneeSortie(),
-            compte.getOrganisme() == null ? null : compte.getOrganisme().getNom(),
-            compte.getOrganisme() == null ? null : compte.getOrganisme().getId(),
+            organismeAffiche(compte) == null ? null : organismeAffiche(compte).getNom(),
+            organismeAffiche(compte) == null ? null : organismeAffiche(compte).getId(),
             compte.getUrlPhoto(), compte.getDateCreation(), motifSuspension, nombreDecisions);
     }
 }

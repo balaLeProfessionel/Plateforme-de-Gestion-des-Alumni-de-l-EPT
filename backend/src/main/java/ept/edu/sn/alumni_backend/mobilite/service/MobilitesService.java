@@ -284,8 +284,7 @@ public class MobilitesService {
     }
 
     private void prevenirInstitut(Mobilite mobilite, String sujet, String texte) {
-        Utilisateur contact = mobilite.getOrganisme().getContact();
-        if (contact != null && contact.getEmail() != null) {
+        for (Utilisateur contact : mobilite.getOrganisme().equipeActive()) {
             evenements.publishEvent(new NotificationCompte(contact.getId(), contact.getEmail(), sujet, "Bonjour, " + texte));
         }
     }

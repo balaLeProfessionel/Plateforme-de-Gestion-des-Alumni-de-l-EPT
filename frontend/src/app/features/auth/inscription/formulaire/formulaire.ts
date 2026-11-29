@@ -12,6 +12,10 @@ import { FilieresService } from '../../../../core/services/filieres/filieres';
 import { ChampFormulaire } from '../../../../shared/formulaires/champ-formulaire/champ-formulaire';
 import { focaliserPremiereErreur } from '../../../../shared/formulaires/focus-premiere-erreur';
 import { BoutonGoogle } from '../../bouton-google/bouton-google';
+import { ApercuInvitation, LIBELLES_ROLE_ORGANISME } from '../../../../core/services/models/equipe-organisme.model';
+import { OrganismeSuggestion } from '../../../../core/services/models/organisme.model';
+import { EquipeOrganismeService } from '../../../../core/services/organisme/equipe-organisme';
+import { RechercheOrganismes } from './recherche-organismes';
 import { CadreInscription, ETAPES_INSCRIPTION, ETAPES_INSCRIPTION_GOOGLE } from '../cadre-inscription/cadre-inscription';
 
 const LONGUEUR_MOT_DE_PASSE = 8;
@@ -53,6 +57,14 @@ export class Formulaire {
 
   protected readonly filieres = inject(FilieresService).proposees();
 
+  /** Organismes existants proposés pendant la saisie du nom (#215). */
+  protected readonly recherche = new RechercheOrganismes();
+  private readonly equipeService = inject(EquipeOrganismeService);
+  /** Invitation reçue par e-mail (#215) : l'organisme et l'adresse sont imposés. */
+  protected readonly invitation = signal<ApercuInvitation | null>(null);
+  private readonly jetonInvitation = this.route.snapshot.queryParamMap.get('invitation');
+  protected readonly libellesRole = LIBELLES_ROLE_ORGANISME;
+
   constructor() {
     // Profil inconnu dans l'adresse (ETUDIANT, faute de frappe…) : retour au choix,
     // plutôt qu'un refus du serveur à la toute fin du formulaire
@@ -61,6 +73,7 @@ export class Formulaire {
         this.router.navigate(['/inscription']);
       }
     });
+    if (this.jetonInvitation) this.chargerInvitation(this.jetonInvitation);
   }
 
   protected readonly libelleRole = computed(() => {
@@ -113,14 +126,14 @@ export class Formulaire {
     required(champ.email, { message: "L'email est obligatoire" });
     email(champ.email, { message: 'Vérifiez l’adresse : elle doit ressembler à nom@exemple.com' });
     // Avec Google, l'adresse est imposée par le jeton et aucun mot de passe n'est demandé
-    readonly(champ.email, () => this.google() !== null);
+    readonly(champ.email, () => this.google() !== null || this.invitation() !== null);
     required(champ.password, { message: 'Le mot de passe est obligatoire', when: () => this.google() === null });
     minLength(champ.password, LONGUEUR_MOT_DE_PASSE, { message: 'Au moins 8 caractères' });
     pattern(champ.anneeSortie, /^((19[5-9]\d)|(20\d\d))?$/, { message: 'Une année entre 1950 et 2099, par exemple 2021' });
     pattern(champ.telephone, /^[+\d][\d\s.-]{6,}$|^$/, { message: 'Un numéro de téléphone, par exemple 77 123 45 67' });
     required(champ.nomOrganisme, {
       message: "Le nom de l'organisme est obligatoire",
-      when: () => this.estOrganisme()
+      when: () => this.estOrganisme() && this.invitation() === null
     });
   });
 
@@ -201,7 +214,15 @@ export class Formulaire {
       corps['telephone'] = m.telephone.trim();
     }
     if (this.estOrganisme()) {
-      corps['nomOrganisme'] = m.nomOrganisme.trim();
+      const invitation = this.jetonInvitation && this.invitation() ? this.jetonInvitation : null;
+      const choisi = this.recherche.choisi();
+      if (invitation) {
+        corps['jetonInvitation'] = invitation;
+      } else if (choisi) {
+        corps['organismeId'] = choisi.id;
+      } else {
+        corps['nomOrganisme'] = m.nomOrganisme.trim();
+      }
     }
 
     const google = this.google();
@@ -249,6 +270,32 @@ export class Formulaire {
         this.messageErreur.set(err?.error?.message ?? "L'inscription a échoué. Réessayez.");
       }
     });
+  }
+
+  /** L’invitation impose l’organisme et l’adresse ; invalide, on le dit et l’inscription reste possible sans elle. */
+  private chargerInvitation(jeton: string): void {
+    this.equipeService.apercuInvitation(jeton).subscribe({
+      next: (apercu) => {
+        this.invitation.set(apercu);
+        this.modele.update((m) => ({ ...m, email: apercu.email, nomOrganisme: apercu.organismeNom }));
+      },
+      error: (err: HttpErrorResponse) => this.messageErreur.set(err?.error?.message
+        ?? 'Cette invitation n’est plus valable. Demandez une nouvelle invitation à votre organisme.'),
+    });
+  }
+
+  protected saisirOrganisme(evenement: Event): void {
+    this.recherche.saisir((evenement.target as HTMLInputElement).value);
+  }
+
+  protected toucheOrganisme(evenement: KeyboardEvent): void {
+    const choisi = this.recherche.clavier(evenement);
+    if (choisi) this.choisirOrganisme(choisi);
+  }
+
+  protected choisirOrganisme(organisme: OrganismeSuggestion): void {
+    this.recherche.choisir(organisme);
+    this.modele.update((m) => ({ ...m, nomOrganisme: organisme.nom }));
   }
 
   /** Adresse Google sans compte : on reprend ce que Google sait, la saisie déjà faite reste pour le reste. */

@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import ept.edu.sn.alumni_backend.enums.StatutCompte;
+import ept.edu.sn.alumni_backend.organisme.RoleOrganisme;
 import ept.edu.sn.alumni_backend.organisme.dto.CompleterOrganismeRequest;
 import ept.edu.sn.alumni_backend.organisme.dto.MembreOrganismeResponse;
 import ept.edu.sn.alumni_backend.organisme.dto.PageMembresOrganismeResponse;
@@ -132,11 +133,13 @@ public class OrganismeService {
     }
 
     private Utilisateur compteVisible(UUID organismeId) {
-        return utilisateurRepository.findOne(
+        // Plusieurs comptes peuvent représenter l'organisme (#215) : le plus ancien encore visible suffit.
+        return utilisateurRepository.findAll(
             MembreVisibilite.visibleDansAnnuaire()
                 .and((racine, requete, cb) -> cb.equal(racine.get("role"), TypeRole.ORGANISME))
-                .and((racine, requete, cb) -> cb.equal(racine.get("organisme").get("id"), organismeId))
-        ).orElseThrow(OrganismeIntrouvableException::new);
+                .and((racine, requete, cb) -> cb.equal(racine.get("organisme").get("id"), organismeId)),
+            PageRequest.of(0, 1, org.springframework.data.domain.Sort.by("dateCreation", "id"))
+        ).stream().findFirst().orElseThrow(OrganismeIntrouvableException::new);
     }
 
     /** Poste en cours le plus récent, sinon le dernier quitté ; années de la première arrivée au départ. */
@@ -166,6 +169,10 @@ public class OrganismeService {
 
         if (organismeId == null) {
             throw new IllegalStateException("Ce compte n'est lié à aucun organisme");
+        }
+        // Plusieurs comptes représentent l'organisme (#215) : seuls ses administrateurs modifient sa fiche.
+        if (principal.getUtilisateur().getRoleOrganisme() == RoleOrganisme.RECRUTEUR) {
+            throw new SecurityException("Seul un administrateur de l'organisme modifie sa fiche.");
         }
 
         Organisme organisme = organismeRepository.findById(organismeId)

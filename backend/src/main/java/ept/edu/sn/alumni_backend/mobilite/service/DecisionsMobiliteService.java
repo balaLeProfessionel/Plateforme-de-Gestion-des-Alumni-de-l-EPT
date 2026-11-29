@@ -111,11 +111,10 @@ public class DecisionsMobiliteService {
             prevenirDecision(candidature);
         }
         historique.consigner(ObjetHistorique.OFFRE, offre.getId(), ActionHistorique.PUBLICATION_LISTE, retenues + " retenu(s)", null, auteur.getId());
-        Utilisateur contact = offre.getOrganisme().getContact();
-        if (contact != null && contact.getEmail() != null) {
-            evenements.publishEvent(new NotificationCompte(contact.getId(), contact.getEmail(), "Liste des candidats retenus",
-                "Bonjour, l'école a publié la liste de l'offre « " + offre.getTitre() + " » : " + retenues
-                    + " candidat(s) retenu(s). Leurs dossiers sont dans Mes offres de mobilité."));
+        String avis = "Bonjour, l'école a publié la liste de l'offre « " + offre.getTitre() + " » : " + retenues
+            + " candidat(s) retenu(s). Leurs dossiers sont dans Mes offres de mobilité.";
+        for (Utilisateur contact : offre.getOrganisme().equipeActive()) {
+            evenements.publishEvent(new NotificationCompte(contact.getId(), contact.getEmail(), "Liste des candidats retenus", avis));
         }
         candidatureRepository.flush();
         return reponse(offre);

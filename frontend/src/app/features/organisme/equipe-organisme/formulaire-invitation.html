@@ -1,0 +1,34 @@
+<form class="carte" (submit)="inviter($event)" novalidate aria-labelledby="titre-invitation">
+  <h2 id="titre-invitation">Inviter un collègue</h2>
+  <p class="aide">Il recevra un lien valable 7 jours pour créer son compte, directement rattaché à votre organisme.</p>
+
+  <div aria-live="polite">
+    @if (confirmation(); as texte) { <p class="message">{{ texte }}</p> }
+    @if (erreur(); as texte) { <p class="message erreur" role="alert">{{ texte }}</p> }
+  </div>
+
+  <div class="grille-champs">
+    <div class="champ">
+      <label for="email-invitation">Adresse e-mail</label>
+      <input id="email-invitation" type="email" autocomplete="off" [formField]="formulaire.email"
+             [attr.aria-invalid]="enErreur() ? 'true' : null"
+             [attr.aria-describedby]="enErreur() ? 'erreur-email-invitation' : null" />
+      @if (enErreur()) {
+        <small class="erreur-champ" id="erreur-email-invitation">{{ formulaire.email().errors()[0]?.message }}</small>
+      }
+    </div>
+    <div class="champ">
+      <label for="role-invitation">Rôle</label>
+      <select id="role-invitation" [formField]="formulaire.role">
+        @for (role of roles; track role) { <option [value]="role">{{ libelles[role] }}</option> }
+      </select>
+    </div>
+  </div>
+  <p class="aide">Un recruteur gère les offres et les candidatures ; un administrateur gère aussi l’équipe et le profil.</p>
+
+  <div class="boutons">
+    <button type="submit" class="bouton principal" [disabled]="envoi()" [attr.aria-busy]="envoi()">
+      <i class="pi pi-send" aria-hidden="true"></i>{{ envoi() ? 'Envoi…' : 'Envoyer l’invitation' }}
+    </button>
+  </div>
+</form>

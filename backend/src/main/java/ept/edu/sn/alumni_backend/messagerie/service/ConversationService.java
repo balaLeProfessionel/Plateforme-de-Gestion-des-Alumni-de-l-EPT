@@ -22,7 +22,9 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import ept.edu.sn.alumni_backend.annuaire.dto.PageResponse;
+import ept.edu.sn.alumni_backend.enums.StatutCompte;
 import ept.edu.sn.alumni_backend.messagerie.EtatEcriture;
+import ept.edu.sn.alumni_backend.organisme.RoleOrganisme;
 import ept.edu.sn.alumni_backend.messagerie.RoleParticipant;
 import ept.edu.sn.alumni_backend.messagerie.TypeConversation;
 import ept.edu.sn.alumni_backend.messagerie.dto.ConversationDetailResponse;
@@ -126,7 +128,9 @@ public class ConversationService {
      * Même règle que {@link #ouvrirDirecte}, le destinataire étant le compte qui représente l'organisme.
      */
     public Ouverture ouvrirAvecOrganisme(UUID moi, UUID organismeId) {
-        UUID contact = transaction.execute(statut -> utilisateurs.findFirstByOrganismeIdOrderByDateCreationAsc(organismeId)
+        UUID contact = transaction.execute(statut -> utilisateurs
+            .findFirstByOrganismeIdAndStatutCompteAndRoleOrganismeOrderByDateCreationAsc(organismeId, StatutCompte.ACTIF, RoleOrganisme.ADMINISTRATEUR)
+            .or(() -> utilisateurs.findFirstByOrganismeIdOrderByDateCreationAsc(organismeId))
             .map(Utilisateur::getId).orElse(null));
         if (contact == null) {
             throw new MessagerieIntrouvableException("Cet organisme ne peut pas être contacté pour l'instant.");

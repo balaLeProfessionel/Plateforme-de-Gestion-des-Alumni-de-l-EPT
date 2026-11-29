@@ -64,6 +64,9 @@
             }
           </dl>
         </section>
+        @if (gereComptes) {
+          <app-comptes-organisme-admin [organismeId]="fiche.id" />
+        }
       </aside>
     </div>
   }

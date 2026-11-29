@@ -99,10 +99,6 @@ class ListeDefinitiveIntegrationTests {
                 u.setOrganisme(null);
                 utilisateurRepository.save(u);
             });
-        organismeRepository.findAllById(organismesCrees).forEach(o -> {
-            o.setContact(null);
-            organismeRepository.save(o);
-        });
         organismeRepository.deleteAllById(organismesCrees);
     }
 
@@ -367,8 +363,6 @@ class ListeDefinitiveIntegrationTests {
         Utilisateur compte = nouveauCompte(TypeRole.ORGANISME);
         compte.setOrganisme(entite);
         compte = utilisateurRepository.saveAndFlush(compte);
-        entite.setContact(compte);
-        organismeRepository.saveAndFlush(entite);
         return compte;
     }
 

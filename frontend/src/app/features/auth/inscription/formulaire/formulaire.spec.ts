@@ -52,7 +52,7 @@ describe('Formulaire', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            snapshot: { paramMap: convertToParamMap({ role: 'ETUDIANT' }) },
+            snapshot: { paramMap: convertToParamMap({ role: 'ETUDIANT' }), queryParamMap: convertToParamMap({}) },
             paramMap: of(convertToParamMap({ role: 'ETUDIANT' }))
           }
         }
@@ -157,7 +157,7 @@ describe('Formulaire avec Google', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            snapshot: { paramMap: convertToParamMap({ role: 'ALUMNI' }) },
+            snapshot: { paramMap: convertToParamMap({ role: 'ALUMNI' }), queryParamMap: convertToParamMap({}) },
             paramMap: of(convertToParamMap({ role: 'ALUMNI' }))
           }
         },
@@ -227,5 +227,132 @@ describe('Formulaire avec Google', () => {
 
     expect(fixture.nativeElement.textContent).toContain('La validation par Google a expiré');
     expect(TestBed.inject(InscriptionGoogle).enAttente()).toBeNull();
+  });
+});
+
+describe('Formulaire d’un organisme (#215)', () => {
+  let fixture: ComponentFixture<Formulaire>;
+  let http: HttpTestingController;
+  let router: Router;
+
+  async function creer(invitation: string | null = null) {
+    await TestBed.configureTestingModule({
+      imports: [Formulaire],
+      providers: [
+        provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: convertToParamMap({ role: 'ORGANISME' }),
+              queryParamMap: convertToParamMap(invitation ? { invitation } : {}),
+            },
+            paramMap: of(convertToParamMap({ role: 'ORGANISME' }))
+          }
+        },
+      ],
+    }).compileComponents();
+    http = TestBed.inject(HttpTestingController);
+    router = TestBed.inject(Router);
+    vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    fixture = TestBed.createComponent(Formulaire);
+    fixture.detectChanges();
+    http.match((r) => r.url.endsWith('/api/public/filieres')).forEach((r) => r.flush([]));
+    http.match((r) => r.url.includes('/api/auth/google/configuration')).forEach((r) => r.flush({ clientId: null }));
+  }
+
+  function bouton(racine: HTMLElement, texte: string): HTMLButtonElement {
+    return [...racine.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent?.trim() === texte)!;
+  }
+
+  function remplirEtCreer(racine: HTMLElement): void {
+    const m = fixture.componentInstance['modele'];
+    m.update((v) => ({ ...v, prenom: 'Awa', nom: 'Diop', email: v.email || 'awa@sonatel.sn', password: 'MotDePasse123' }));
+    fixture.detectChanges();
+    bouton(racine, 'Continuer').click();
+    fixture.detectChanges();
+    bouton(racine, 'Créer mon compte').click();
+  }
+
+  afterEach(() => {
+    vi.useRealTimers();
+    http.verify();
+  });
+
+  it('propose les organismes déjà inscrits et rattache au choix fait au clavier', async () => {
+    vi.useFakeTimers();
+    await creer();
+    const racine = fixture.nativeElement as HTMLElement;
+    const champ = racine.querySelector<HTMLInputElement>('#nomOrganisme')!;
+    expect(champ.getAttribute('role')).toBe('combobox');
+    expect(champ.getAttribute('aria-expanded')).toBe('false');
+
+    champ.value = 'sona';
+    champ.dispatchEvent(new Event('input'));
+    vi.advanceTimersByTime(250);
+    const requete = http.expectOne((r) => r.url === '/api/auth/organismes');
+    expect(requete.request.params.get('q')).toBe('sona');
+    requete.flush([{ id: 'org-1', nom: 'Sonatel' }, { id: 'org-2', nom: 'Sonatel Mobiles' }]);
+    fixture.detectChanges();
+
+    expect(champ.getAttribute('aria-expanded')).toBe('true');
+    expect(racine.querySelectorAll('#suggestions-organismes [role="option"]')).toHaveLength(2);
+    champ.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    fixture.detectChanges();
+    expect(champ.getAttribute('aria-activedescendant')).toBe('suggestion-organisme-0');
+    champ.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+
+    expect(champ.getAttribute('aria-expanded')).toBe('false');
+    expect(fixture.componentInstance['modele']().nomOrganisme).toBe('Sonatel');
+    expect(racine.textContent).toContain('votre demande sera envoyée à ses administrateurs');
+
+    remplirEtCreer(racine);
+    const inscription = http.expectOne('/api/auth/register');
+    expect(inscription.request.body.organismeId).toBe('org-1');
+    expect(inscription.request.body.nomOrganisme).toBeUndefined();
+    inscription.flush({ email: 'awa@sonatel.sn' });
+  });
+
+  it('crée un nouvel organisme quand aucun n’est choisi', async () => {
+    await creer();
+    const racine = fixture.nativeElement as HTMLElement;
+    fixture.componentInstance['modele'].update((v) => ({ ...v, nomOrganisme: 'Nouvelle Entreprise' }));
+
+    remplirEtCreer(racine);
+    const inscription = http.expectOne('/api/auth/register');
+    expect(inscription.request.body.nomOrganisme).toBe('Nouvelle Entreprise');
+    expect(inscription.request.body.organismeId).toBeUndefined();
+    inscription.flush({ email: 'awa@sonatel.sn' });
+  });
+
+  it('suit l’invitation reçue : organisme et adresse imposés, jeton envoyé', async () => {
+    await creer('jeton-123');
+    http.expectOne('/api/auth/invitations-organisme/jeton-123')
+      .flush({ organismeNom: 'Sonatel', email: 'ibou@sonatel.sn', role: 'RECRUTEUR' });
+    fixture.detectChanges();
+    const racine = fixture.nativeElement as HTMLElement;
+
+    expect(racine.querySelector('.bandeau-invitation')?.textContent).toContain('Sonatel');
+    expect(racine.querySelector('.bandeau-invitation')?.textContent).toContain('recruteur');
+    expect(racine.querySelector('#nomOrganisme')).toBeNull();
+    expect(racine.querySelector<HTMLInputElement>('#email')!.readOnly).toBe(true);
+
+    remplirEtCreer(racine);
+    const inscription = http.expectOne('/api/auth/register');
+    expect(inscription.request.body).toMatchObject({ email: 'ibou@sonatel.sn', jetonInvitation: 'jeton-123' });
+    expect(inscription.request.body.nomOrganisme).toBeUndefined();
+    inscription.flush({ email: 'ibou@sonatel.sn' });
+  });
+
+  it('dit qu’une invitation n’est plus valable et laisse s’inscrire sans elle', async () => {
+    await creer('perime');
+    http.expectOne('/api/auth/invitations-organisme/perime')
+      .flush({ message: 'Invitation introuvable ou expirée.' }, { status: 404, statusText: 'Not Found' });
+    fixture.detectChanges();
+    const racine = fixture.nativeElement as HTMLElement;
+
+    expect(racine.querySelector('[role="alert"]')?.textContent).toContain('Invitation introuvable ou expirée.');
+    expect(racine.querySelector('#nomOrganisme')).not.toBeNull();
   });
 });

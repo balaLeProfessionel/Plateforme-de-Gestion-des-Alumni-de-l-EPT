@@ -38,11 +38,37 @@
       }
 
       @if (estOrganisme()) {
-        <app-champ-formulaire #cOrg="champ" pour="nomOrganisme" libelle="Nom de l'organisme" icone="pi-building"
-                              [obligatoire]="true" [erreur]="erreur('nomOrganisme')" [valide]="valide('nomOrganisme')">
-          <input id="nomOrganisme" [formField]="formulaire.nomOrganisme" [attr.aria-invalid]="erreur('nomOrganisme') ? 'true' : null" placeholder="ex. Sonatel" autocomplete="organization"
-                 [attr.aria-describedby]="cOrg.idMessage" />
-        </app-champ-formulaire>
+        @if (invitation(); as invite) {
+          <div class="bandeau-invitation" role="status">
+            <i class="pi pi-envelope" aria-hidden="true"></i>
+            <p>Vous rejoignez <strong>{{ invite.organismeNom }}</strong> comme
+              {{ libellesRole[invite.role].toLowerCase() }}, avec l’adresse <strong>{{ invite.email }}</strong>.</p>
+          </div>
+        } @else {
+          <div class="choix-organisme">
+            <app-champ-formulaire #cOrg="champ" pour="nomOrganisme" libelle="Nom de l'organisme" icone="pi-building"
+                                  [obligatoire]="true" [erreur]="erreur('nomOrganisme')" [valide]="valide('nomOrganisme')"
+                                  [aide]="recherche.choisi()
+                                    ? 'Organisme déjà inscrit : votre demande sera envoyée à ses administrateurs.'
+                                    : 'Choisissez votre organisme s’il est proposé, sinon il sera créé.'">
+              <input id="nomOrganisme" [formField]="formulaire.nomOrganisme" [attr.aria-invalid]="erreur('nomOrganisme') ? 'true' : null"
+                     placeholder="ex. Sonatel" autocomplete="off" role="combobox" aria-autocomplete="list"
+                     aria-controls="suggestions-organismes" [attr.aria-expanded]="recherche.visible()"
+                     [attr.aria-activedescendant]="recherche.actif() >= 0 ? 'suggestion-organisme-' + recherche.actif() : null"
+                     [attr.aria-describedby]="cOrg.idMessage"
+                     (input)="saisirOrganisme($event)" (keydown)="toucheOrganisme($event)" (blur)="recherche.fermer()" />
+            </app-champ-formulaire>
+            <ul id="suggestions-organismes" class="suggestions" role="listbox" aria-label="Organismes déjà inscrits"
+                [hidden]="!recherche.visible()">
+              @for (organisme of recherche.suggestions(); track organisme.id; let i = $index) {
+                <li [id]="'suggestion-organisme-' + i" role="option" [attr.aria-selected]="i === recherche.actif()"
+                    [class.active]="i === recherche.actif()" (mousedown)="$event.preventDefault()" (click)="choisirOrganisme(organisme)">
+                  <i class="pi pi-building" aria-hidden="true"></i>{{ organisme.nom }}
+                </li>
+              }
+            </ul>
+          </div>
+        }
       }
 
       <div class="ligne-double">

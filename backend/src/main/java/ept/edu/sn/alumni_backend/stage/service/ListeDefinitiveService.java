@@ -327,8 +327,7 @@ public class ListeDefinitiveService {
 
     /** Un organisme sans compte n'est pas prévenu : l'école le contacte elle-même. */
     private void prevenirOrganisme(OffreStage offre, String sujet, String message) {
-        Utilisateur contact = offre.getOrganisme().getContact();
-        if (contact != null && contact.getEmail() != null) {
+        for (Utilisateur contact : offre.getOrganisme().equipeActive()) {
             evenements.publishEvent(new NotificationCompte(contact.getId(), contact.getEmail(), sujet, "Bonjour, " + message));
         }
     }

@@ -116,7 +116,7 @@ public class SollicitationsService {
 
     private static Optional<String> adresse(Organisme o) {
         if (o.getEmail() != null && !o.getEmail().isBlank()) return Optional.of(o.getEmail().strip());
-        return Optional.ofNullable(o.getContact()).map(c -> c.getEmail()).filter(e -> !e.isBlank());
+        return o.equipeActive().stream().map(c -> c.getEmail()).filter(e -> e != null && !e.isBlank()).findFirst();
     }
 
     private static SollicitationResponse versReponse(Sollicitation s, boolean avecDestinataires) {

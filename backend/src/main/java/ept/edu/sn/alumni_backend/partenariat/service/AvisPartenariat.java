@@ -26,8 +26,7 @@ class AvisPartenariat {
     }
 
     void aLOrganisme(Organisme organisme, String titre, String message, String lien) {
-        Utilisateur contact = organisme.getContact();
-        if (contact != null) {
+        for (Utilisateur contact : organisme.equipeActive()) {
             evenements.publishEvent(new NouvelleNotification(contact.getId(), TypeNotification.PARTENARIAT, titre, message, lien));
         }
     }

@@ -17,6 +17,7 @@ import ept.edu.sn.alumni_backend.enums.StatutCompte;
 import ept.edu.sn.alumni_backend.enums.TypeDiplome;
 import ept.edu.sn.alumni_backend.enums.TypeRole;
 import ept.edu.sn.alumni_backend.filiere.entity.Filiere;
+import ept.edu.sn.alumni_backend.organisme.RoleOrganisme;
 import ept.edu.sn.alumni_backend.organisme.entity.Organisme;
 import ept.edu.sn.alumni_backend.parcours.entity.ExperienceProfessionelle;
 import ept.edu.sn.alumni_backend.parcours.entity.Formation;
@@ -35,7 +36,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.PrePersist;
 import lombok.Getter;
 import lombok.Setter;
@@ -124,9 +124,23 @@ public class Utilisateur {
     @OneToMany(mappedBy = "utilisateur")
     private List<ExperienceProfessionelle> experiences = new ArrayList<>();
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "organisme_id", unique = true)
-    private Organisme organisme; // uniquement si role = ORGANISME
+    /** Organisme représenté (rôle ORGANISME) : plusieurs comptes peuvent représenter le même organisme (#215). */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organisme_id")
+    private Organisme organisme;
+
+    /** Rôle dans l'organisme représenté ; vide hors rôle ORGANISME. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role_organisme", length = 20)
+    private RoleOrganisme roleOrganisme;
+
+    /**
+     * Organisme que le compte demande à rejoindre, tant que sa demande n'est pas acceptée : le compte n'est alors
+     * rattaché à aucun organisme et ne voit ni offres privées ni candidatures.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organisme_demande_id")
+    private Organisme organismeDemande;
 
     /**
      * Responsabilités d'un compte d'administration, cochées par un super administrateur (vide hors administration).

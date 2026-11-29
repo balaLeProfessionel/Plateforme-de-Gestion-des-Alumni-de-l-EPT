@@ -31,7 +31,8 @@ import ept.edu.sn.alumni_backend.auth.exception.RoleNonAutoriseException;
 import ept.edu.sn.alumni_backend.auth.exception.TokenInvalideException;
 import ept.edu.sn.alumni_backend.enums.StatutCompte;
 import ept.edu.sn.alumni_backend.enums.TypeRole;
-import ept.edu.sn.alumni_backend.organisme.repository.OrganismeRepository;
+import ept.edu.sn.alumni_backend.organisme.equipe.InscriptionOrganisme;
+import ept.edu.sn.alumni_backend.organisme.equipe.Rattachements;
 import ept.edu.sn.alumni_backend.security.JwtService;
 import ept.edu.sn.alumni_backend.security.RefreshTokenService;
 import ept.edu.sn.alumni_backend.utilisateur.CodeReinitialisationMotDePasseRepository;
@@ -61,7 +62,8 @@ class ParcoursAuthentificationTests {
         refreshTokenService = mock(RefreshTokenService.class);
         authService = new AuthService(
             utilisateurRepository,
-            mock(OrganismeRepository.class),
+            mock(InscriptionOrganisme.class),
+            mock(Rattachements.class),
             codeRepository,
             mock(CodeReinitialisationMotDePasseRepository.class),
             passwordEncoder,
@@ -180,7 +182,7 @@ class ParcoursAuthentificationTests {
     private RegisterRequest inscription(TypeRole role, String email) {
         return new RegisterRequest(
             "Diop", "Awa", email, "MotDePasse2026!", role,
-            null, null, null, null
+            null, null, null, null, null, null
         );
     }
 

@@ -91,6 +91,8 @@ public class SecurityConfig {
                     "/api/auth/renvoyer-otp",
                     "/api/auth/refresh"
                 ).permitAll()
+                // Aperçu d'une invitation à représenter un organisme (#215), avant la création du compte.
+                .requestMatchers(HttpMethod.GET, "/api/auth/invitations-organisme/*", "/api/auth/organismes").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/public/annuaire", "/api/public/evenements", "/api/public/temoignages", "/api/public/filieres").permitAll()
                 .requestMatchers("/api/photos/**").permitAll()
                 .requestMatchers("/api/evenement-images/**").permitAll()
@@ -98,7 +100,8 @@ public class SecurityConfig {
                 // Administration : chaque domaine exige sa permission (voir PermissionAdmin).
                 .requestMatchers("/api/admin/tableau-de-bord").hasAuthority(PermissionAdmin.CONSULTER_TABLEAU_DE_BORD.name())
                 .requestMatchers("/api/admin/journal/**", "/api/admin/journal").hasAuthority(PermissionAdmin.CONSULTER_JOURNAL.name())
-                .requestMatchers("/api/admin/comptes/**", "/api/admin/comptes", "/api/admin/filieres/**", "/api/admin/filieres")
+                .requestMatchers("/api/admin/comptes/**", "/api/admin/comptes", "/api/admin/filieres/**", "/api/admin/filieres",
+                        "/api/admin/organismes/**", "/api/admin/organismes")
                     .hasAuthority(PermissionAdmin.GERER_COMPTES.name())
                 .requestMatchers("/api/admin/signalements/**", "/api/admin/signalements").hasAuthority(PermissionAdmin.MODERER_PUBLICATIONS.name())
                 .requestMatchers("/api/admin/communautes/**", "/api/admin/communautes").hasAuthority(PermissionAdmin.GERER_COMMUNAUTES.name())

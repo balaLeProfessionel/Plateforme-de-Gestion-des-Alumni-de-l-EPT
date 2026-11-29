@@ -10,6 +10,7 @@ import { MessagerieService } from '../../../core/services/messagerie/messagerie'
 import { OrganismePublic, ResumeReseauOrganisme } from '../../../core/services/models/organisme.model';
 import { OrganismeService } from '../../../core/services/organisme/organisme-service';
 import { BoutonRetour } from '../../../shared/bouton-retour/bouton-retour';
+import { ComptesOrganismeAdmin } from '../comptes-organisme-admin/comptes-organisme-admin';
 import { EnteteOrganisme } from '../entete-organisme/entete-organisme';
 import { EvenementsOrganisme } from '../evenements-organisme/evenements-organisme';
 import { MembresOrganisme } from '../membres-organisme/membres-organisme';
@@ -17,7 +18,7 @@ import { PartenariatOrganisme } from '../../partenaires/partenariat-organisme/pa
 
 @Component({
   selector: 'app-consultation-organisme',
-  imports: [DatePipe, BoutonRetour, EnteteOrganisme, MembresOrganisme, EvenementsOrganisme, PartenariatOrganisme],
+  imports: [DatePipe, BoutonRetour, ComptesOrganismeAdmin, EnteteOrganisme, MembresOrganisme, EvenementsOrganisme, PartenariatOrganisme],
   templateUrl: './consultation-organisme.html',
   styleUrl: './consultation-organisme.scss',
 })
@@ -40,6 +41,8 @@ export class ConsultationOrganisme {
   protected readonly estMaFiche = computed(() =>
     this.monOrganismeId() !== null && this.monOrganismeId() === this.organisme()?.id);
   private readonly compteOrganisme = inject(AuthService).utilisateur()?.role === 'ORGANISME';
+  /** L’administration voit les comptes qui représentent l’organisme (#215). */
+  protected readonly gereComptes = inject(AuthService).aPermission('GERER_COMPTES');
   /** « Écrire » : pas sur sa propre fiche ; un compte organisme attend de savoir laquelle est la sienne. */
   protected readonly peutEcrire = computed(() =>
     !this.compteOrganisme || (this.monOrganismeId() !== null && !this.estMaFiche()));

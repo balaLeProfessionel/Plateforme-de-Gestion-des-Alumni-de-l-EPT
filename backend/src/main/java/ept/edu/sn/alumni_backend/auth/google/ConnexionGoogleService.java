@@ -73,7 +73,7 @@ public class ConnexionGoogleService {
         }
         return authService.inscrireAvecGoogle(identite.email(), identite.sub(), new AuthService.ProfilInscription(
             requete.nom().trim(), requete.prenom().trim(), requete.role(), requete.telephone(),
-            requete.anneeSortie(), requete.filiere(), requete.nomOrganisme()));
+            requete.anneeSortie(), requete.filiere(), requete.nomOrganisme(), requete.organismeId(), requete.jetonInvitation()));
     }
 
     // ==================== LIAISON DEPUIS LES PARAMÈTRES ====================

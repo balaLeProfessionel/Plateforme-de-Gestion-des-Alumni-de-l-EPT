@@ -26,5 +26,15 @@ public enum TypeActionAdmin {
     /** Offre d'emploi publiée retirée par l'administration, avec un motif (#224). */
     RETRAIT_OFFRE_EMPLOI,
     /** Signalements d'une offre d'emploi classés : l'offre reste publiée (#224). */
-    CLASSEMENT_SIGNALEMENTS_OFFRE_EMPLOI
+    CLASSEMENT_SIGNALEMENTS_OFFRE_EMPLOI,
+    /** Demande de rattachement à un organisme acceptée (#215) ; la cible est le compte, le détail l'organisme. */
+    RATTACHEMENT_ORGANISME,
+    /** Demande de rattachement à un organisme refusée (#215) : le compte est désactivé. */
+    REFUS_RATTACHEMENT_ORGANISME,
+    /** Compte retiré de l'équipe d'un organisme (#215) : il est désactivé, ses offres restent à l'organisme. */
+    RETRAIT_EQUIPE_ORGANISME,
+    /** Rôle d'un compte dans son organisme changé (#215) : « RECRUTEUR → ADMINISTRATEUR ». */
+    CHANGEMENT_ROLE_ORGANISME,
+    /** Deux organismes en double fusionnés (#215) ; la cible est l'organisme gardé, le détail ce qui a été rattaché. */
+    FUSION_ORGANISMES
 }

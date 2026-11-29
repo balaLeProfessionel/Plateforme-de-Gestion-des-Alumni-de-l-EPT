@@ -8,6 +8,7 @@ import {
   visiteurGuard,
   visiteurMatch
 } from './core/guards/auth.guard';
+import { rattachementOrganismeGuard } from './core/guards/rattachement.guard';
 import { AuthService } from './core/services/auth/auth-service';
 import { titreProfil } from './features/profil/consultation-profil/titre-profil';
 
@@ -185,9 +186,18 @@ export const routes: Routes = [
       import('./features/organisme/completer-organisme/completer-organisme').then((m) => m.CompleterOrganisme)
   },
   {
+    path: 'organisme/attente',
+    title: 'Demande en attente | EPT Alumni',
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['ORGANISME'] },
+    loadComponent: () =>
+      import('./features/organisme/attente-rattachement/attente-rattachement').then((m) => m.AttenteRattachement)
+  },
+  {
     path: '',
     loadComponent: () =>
       import('./features/espace-membre/espace-membre').then((m) => m.EspaceMembre),
+    canActivateChild: [rattachementOrganismeGuard],
     children: [
       {
         path: 'organisme/parametres',
@@ -198,6 +208,14 @@ export const routes: Routes = [
           import('./features/organisme/completer-organisme/completer-organisme').then(
             (m) => m.CompleterOrganisme
           )
+      },
+      {
+        path: 'organisme/equipe',
+        title: 'Équipe de mon organisme | EPT Alumni',
+        canActivate: [authGuard, changementInitialRequisGuard, roleGuard],
+        data: { roles: ['ORGANISME'] },
+        loadComponent: () =>
+          import('./features/organisme/equipe-organisme/equipe-organisme').then((m) => m.EquipeOrganisme)
       },
       {
         path: 'accueil',

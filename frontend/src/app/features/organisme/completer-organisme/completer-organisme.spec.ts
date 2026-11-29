@@ -1,10 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ActivatedRoute, provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { OrganismeService } from '../../../core/services/organisme/organisme-service';
+import { EquipeOrganismeService } from '../../../core/services/organisme/equipe-organisme';
+import { Rattachement } from '../../../core/services/models/equipe-organisme.model';
+
+const ADMINISTRATEUR: Rattachement = { etat: 'RATTACHE', organismeId: 'org-1', organismeNom: 'Sonatel', role: 'ADMINISTRATEUR' };
+const equipeService = { rattachement: vi.fn() };
 
 import { CompleterOrganisme } from './completer-organisme';
 
@@ -25,11 +30,13 @@ describe('CompleterOrganisme', () => {
   beforeEach(async () => {
     organismeService.obtenirMonProfil.mockReturnValue(of(profil));
     organismeService.completerMonProfilOrganisme.mockClear();
+    equipeService.rattachement.mockReturnValue(of(ADMINISTRATEUR));
     await TestBed.configureTestingModule({
       imports: [CompleterOrganisme],
       providers: [
         provideRouter([]),
-        { provide: OrganismeService, useValue: organismeService }
+        { provide: OrganismeService, useValue: organismeService },
+        { provide: EquipeOrganismeService, useValue: equipeService }
       ]
     }).compileComponents();
 
@@ -40,6 +47,30 @@ describe('CompleterOrganisme', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('envoie vers la page d’attente un compte dont la demande de rattachement attend', async () => {
+    equipeService.rattachement.mockReturnValue(of({ etat: 'DEMANDE_EN_ATTENTE', organismeId: null, organismeNom: 'Sonatel', role: null }));
+    organismeService.obtenirMonProfil.mockClear();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+
+    TestBed.createComponent(CompleterOrganisme).detectChanges();
+
+    expect(navigate).toHaveBeenCalledWith(['/organisme/attente']);
+    expect(organismeService.obtenirMonProfil).not.toHaveBeenCalled();
+  });
+
+  it('ne propose pas le formulaire à un recruteur, seulement le profil public', () => {
+    equipeService.rattachement.mockReturnValue(of({ ...ADMINISTRATEUR, role: 'RECRUTEUR' }));
+    organismeService.obtenirMonProfil.mockClear();
+    const recruteur = TestBed.createComponent(CompleterOrganisme);
+    recruteur.detectChanges();
+
+    const page: HTMLElement = recruteur.nativeElement;
+    expect(page.querySelector('#secteur')).toBeNull();
+    expect(page.textContent).toContain('Seuls les administrateurs de votre organisme modifient son profil.');
+    expect(page.querySelector('a')?.getAttribute('href')).toBe('/organismes/org-1');
+    expect(organismeService.obtenirMonProfil).not.toHaveBeenCalled();
   });
 
   it('charge et affiche les informations déjà enregistrées pour son profil', () => {
@@ -99,11 +130,13 @@ describe('CompleterOrganisme dans les paramètres', () => {
   };
 
   function creer(parametres: boolean) {
+    equipeService.rattachement.mockReturnValue(of(ADMINISTRATEUR));
     TestBed.configureTestingModule({
       imports: [CompleterOrganisme],
       providers: [
         provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
         { provide: OrganismeService, useValue: organismeService },
+        { provide: EquipeOrganismeService, useValue: equipeService },
         { provide: ActivatedRoute, useValue: { snapshot: { data: parametres ? { parametres: true } : {} } } }
       ]
     });
