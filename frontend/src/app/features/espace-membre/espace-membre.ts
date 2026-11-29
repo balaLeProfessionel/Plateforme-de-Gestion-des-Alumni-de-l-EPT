@@ -221,6 +221,10 @@ export class EspaceMembre implements OnDestroy {
     return null;
   });
 
+  /** Modification du profil : membres seulement (l’organisme et l’administrateur modifient sur leur page de compte). */
+  protected readonly lienParametres = computed(() =>
+    ['ETUDIANT', 'ALUMNI', 'PERSONNEL', 'VISITEUR'].includes(this.authService.utilisateur()?.role ?? '') ? '/profil/parametres' : null);
+
   /** Un administrateur n’a pas de profil de membre : son nom et son mot de passe sont dans « Mon compte ». */
   protected readonly libelleProfil = computed(() => ({ ORGANISME: 'Mon organisme', ADMIN: 'Mon compte' } as Record<string, string>)
     [this.authService.utilisateur()?.role ?? ''] ?? 'Mon profil');

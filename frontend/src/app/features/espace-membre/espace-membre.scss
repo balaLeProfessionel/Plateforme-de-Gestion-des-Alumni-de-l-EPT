@@ -127,6 +127,9 @@
   font-weight: 700;
 }
 
+/* Raccourcis du compte, en bas : séparés de la navigation par un filet. */
+.barre-laterale .pied-lateral { border-top: 1px solid var(--nav-separateur); }
+
 @keyframes apparition-badge {
   from { visibility: hidden; }
 }

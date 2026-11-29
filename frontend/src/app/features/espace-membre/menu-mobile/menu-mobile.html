@@ -24,9 +24,11 @@
       </a>
     }
   }
-  <p class="titre-panneau">À découvrir bientôt</p>
-  @for (rubrique of rubriques(); track rubrique.libelle) {
-    <span class="rubrique-a-venir"><i class="pi" [class]="'pi ' + rubrique.icone" aria-hidden="true"></i>{{ rubrique.libelle }}</span>
+  @if (rubriques().length) {
+    <p class="titre-panneau">À découvrir bientôt</p>
+    @for (rubrique of rubriques(); track rubrique.libelle) {
+      <span class="rubrique-a-venir"><i class="pi" [class]="'pi ' + rubrique.icone" aria-hidden="true"></i>{{ rubrique.libelle }}</span>
+    }
   }
   <button type="button" class="deconnexion-menu" (click)="seDeconnecter()">
     <i class="pi pi-sign-out" aria-hidden="true"></i>Déconnexion
