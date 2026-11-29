@@ -78,36 +78,9 @@ public class AuthService {
                 && (request.nomOrganisme() == null || request.nomOrganisme().isBlank())) {
             throw new NomOrganismeManquantException("Le nom de l'organisme est obligatoire");
         }
-
-        Utilisateur utilisateur = new Utilisateur();
-        utilisateur.setNom(request.nom());
-        utilisateur.setPrenom(request.prenom());
-        utilisateur.setEmail(email);
-        utilisateur.setPassword(passwordEncoder.encode(request.password()));
-        utilisateur.setRole(request.role());
-        utilisateur.setEmailVerifie(false);
-        utilisateur.setStatutCompte(StatutCompte.EN_ATTENTE);
-        utilisateur.setTelephone(request.telephone());
-        utilisateur.setAnneeSortie(request.anneeSortie());
-        utilisateur.setGenre(request.role() == TypeRole.ORGANISME ? null : request.genre());
-        utilisateur.setFiliere(filiereService.exigerExistante(request.filiere()));
-
-        if (request.role() == TypeRole.ORGANISME) {
-            Organisme organisme = new Organisme();
-            organisme.setNom(request.nomOrganisme());
-            organisme.setEmail(email);
-            organisme.setTelephone(request.telephone());
-            organisme.setStatutValidation(StatutCompte.EN_ATTENTE);
-            organisme = organismeRepository.save(organisme);
-            
-            utilisateur.setOrganisme(organisme);
-        }
-
-        utilisateur = utilisateurRepository.save(utilisateur);
-    
         Utilisateur utilisateur = creerCompte(email, passwordEncoder.encode(request.password()), new ProfilInscription(
             request.nom(), request.prenom(), request.role(), request.telephone(),
-            request.anneeSortie(), request.filiere(), request.nomOrganisme()));
+            request.anneeSortie(), request.filiere(), request.nomOrganisme(), request.genre()));
         genererEtEnvoyerCode(utilisateur);
 
         return new InscriptionResponse(email,
