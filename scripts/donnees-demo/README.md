@@ -84,3 +84,24 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
     salaire selon le pays et l'ancienneté). Les autres comptes invités, dont le compte modèle s'il est concerné, voient
     l'enquête dans le bandeau de l'accueil et dans la cloche ;
   - pour les modifier : éditer `generer-sql-enquetes.py` puis `python generer-sql-enquetes.py donnees-demo-enquetes.sql`.
+- Pile de démonstration isolée : `demo/demo.ps1` (voir [`demo/README.md`](../../demo/README.md)) recharge tout
+  dans une pile Docker à part, avec un mot de passe connu pour tous les comptes. `charger.sh` charge toujours aussi
+  dans la pile de développement, comme avant.
+- Compte principal (`donnees-demo-compte-principal.sql`) : Ibrahima Faye, alumni GIT 2016, profil complet. Il sert de
+  compte modèle dans la pile de démonstration (messages non lus, communautés, candidatures…).
+- Offres d'emploi (`donnees-demo-emploi-organismes.sql` puis `generer-sql-emploi.mjs`, exécuté à chaque chargement) :
+  ~60 offres gérées et relayées dans tous les états, candidatures avec historique et CV, questions, signalements ; six
+  organismes en attente de validation pour la file de vérification. Pour les modifier : éditer `generer-sql-emploi.mjs`.
+- Mobilités (`donnees-demo-mobilites.sql`) : offres de trois établissements partenaires (publiée, close, liste
+  publiée, retirée), candidatures à chaque statut avec leurs pièces, mobilités sortantes et entrantes (proposée,
+  prévue, en cours, terminée, refusée, annulée), historique.
+- Partenariats (`donnees-demo-partenariats.sql`) : conventions-cadres dans tous les statuts (dont une qui expire dans
+  45 jours et une en préavis de résiliation), accords de stage et de mobilité, pièces et historique.
+- Profils (`donnees-demo-profils.sql`) : compétences tirées de la filière et langues pour tous les membres.
+- Modération (`donnees-demo-moderation.sql`) : publications signalées (en attente, masquée, rejetée), blocages,
+  journal des décisions de l'administration.
+- Compléments (`donnees-demo-complements.sql`) : fiches de poste jointes aux offres de stage, historique des imports
+  de CV par l'IA (validés, abandonnés, en échec, sans brouillon conservé), ciblage par filière de la campagne
+  d'enquête programmée.
+- Pièces jointes : `generer-pdf-pieces.mjs` (Node) crée un PDF pour chaque pièce déclarée en base par les modules
+  ci-dessus.

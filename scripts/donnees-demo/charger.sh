@@ -1,35 +1,66 @@
 #!/usr/bin/env bash
-# Charge les données de démonstration dans la pile Docker de développement (alumni-db, alumni-api).
+# Charge les données de démonstration.
 # Usage : scripts/donnees-demo/charger.sh [email-d-un-compte-modele]
-# Les comptes créés reprennent le mot de passe du compte modèle ; sans lui, ils ne permettent pas
-# de se connecter. Le script est rejouable : rien n'est dupliqué.
+#
+# - Par défaut : dans la pile Docker de développement (conteneurs alumni-db et alumni-api).
+#   Les comptes créés reprennent le mot de passe du compte modèle ; sans lui, ils ne permettent pas
+#   de se connecter.
+# - Avec DOSSIER_FICHIERS (chargeur de la pile de démonstration, voir demo/) : psql se connecte avec
+#   les variables PG* et les fichiers sont écrits directement dans DOSSIER_FICHIERS.
+# Le script est rejouable : rien n'est dupliqué.
 set -euo pipefail
 dossier="$(cd "$(dirname "$0")" && pwd)"
 compte_modele="${1:-}"
 temporaire="$(mktemp -d)"
 trap 'rm -rf "$temporaire"' EXIT
 
-python "$dossier/generer-images.py" "$temporaire" > /dev/null
-# Données étendues : portraits illustrés, logos d'organismes et visuels d'événements supplémentaires.
-python "$dossier/generer-visuels.py" "$temporaire" "$dossier/visuels-etendus.json" > /dev/null
-# Photos libres de droits (Wikimedia Commons) : remplacent les visuels dessinés des événements et illustrent
-# publications et articles. Écrit aussi photos-libres.sql, qui les rattache en base.
-python "$dossier/telecharger-photos.py" "$temporaire" > /dev/null
-# MSYS_NO_PATHCONV : Git Bash (Windows) convertirait les chemins /data/… du conteneur en chemins Windows.
-MSYS_NO_PATHCONV=1 docker exec alumni-api mkdir -p /data/alumni/photos/evenements /data/alumni/photos/publications
-tar -C "$temporaire" --exclude=photos-libres.sql -cf - . | MSYS_NO_PATHCONV=1 docker exec -i alumni-api tar -C /data/alumni/photos -xf -
-docker exec -i alumni-db psql -q -U root -d alumni_db -v compte_modele="$compte_modele" < "$dossier/donnees-demo.sql"
-docker exec -i alumni-db psql -q -U root -d alumni_db -v compte_modele="$compte_modele" < "$dossier/donnees-demo-etendues.sql"
-docker exec -i alumni-db psql -q -U root -d alumni_db < "$dossier/donnees-demo-temoignages.sql"
+if [ -n "${DOSSIER_FICHIERS:-}" ]; then
+  executer_sql() { psql -q -v ON_ERROR_STOP=1 "$@"; }
+  deposer_fichiers() { mkdir -p "$DOSSIER_FICHIERS" && tar -C "$DOSSIER_FICHIERS" -xf -; }
+  export PSQL_COMMANDE="psql"
+else
+  executer_sql() { docker exec -i alumni-db psql -q -v ON_ERROR_STOP=1 -U root -d alumni_db "$@"; }
+  # MSYS_NO_PATHCONV : Git Bash (Windows) convertirait les chemins /data/… du conteneur en chemins Windows.
+  deposer_fichiers() { MSYS_NO_PATHCONV=1 docker exec -i alumni-api tar -C /data/alumni/photos -xf -; }
+  export PSQL_COMMANDE="docker exec -i alumni-db psql -U root -d alumni_db"
+fi
+charger() { echo "  · $1"; executer_sql "${@:2}" < "$dossier/$1"; }
+
+if [ -n "${IMAGES_PRETES:-}" ]; then
+  # Pile de démonstration : le conteneur « visuels » a déjà écrit les images et le SQL des photos libres.
+  photos_libres="$IMAGES_PRETES/photos-libres.sql"
+else
+  echo "Images…"
+  python "$dossier/generer-images.py" "$temporaire" > /dev/null
+  # Données étendues : portraits illustrés, logos d'organismes et visuels d'événements supplémentaires.
+  python "$dossier/generer-visuels.py" "$temporaire" "$dossier/visuels-etendus.json" > /dev/null
+  # Portrait du compte principal de la démonstration.
+  python "$dossier/generer-visuels.py" "$temporaire" "$dossier/visuels-compte-principal.json" > /dev/null
+  # Photos libres de droits (Wikimedia Commons) : remplacent les visuels dessinés des événements et illustrent
+  # publications et articles. Écrit aussi photos-libres.sql, qui les rattache en base.
+  python "$dossier/telecharger-photos.py" "$temporaire" > /dev/null
+  mkdir -p "$temporaire/evenements" "$temporaire/publications"
+  tar -C "$temporaire" --exclude=photos-libres.sql -cf - . | deposer_fichiers
+  photos_libres="$temporaire/photos-libres.sql"
+fi
+
+echo "Données…"
+charger donnees-demo.sql -v compte_modele="$compte_modele"
+charger donnees-demo-etendues.sql -v compte_modele="$compte_modele"
+# Compte principal de la démonstration (Ibrahima Faye) : profil complet, compétences, langues.
+charger donnees-demo-compte-principal.sql -v compte_modele="$compte_modele"
+charger donnees-demo-temoignages.sql
 # Fil d'actualité : publications, annonces, appels à projets, commentaires et « J'aime » des membres ci-dessus.
-docker exec -i alumni-db psql -q -U root -d alumni_db < "$dossier/donnees-demo-publications.sql"
+charger donnees-demo-publications.sql
 # Articles de fond et leur publication porteuse dans le fil.
-docker exec -i alumni-db psql -q -U root -d alumni_db < "$dossier/donnees-demo-articles.sql"
+charger donnees-demo-articles.sql
 # Messagerie : communautés de ville, de secteur et d'intérêt, groupes privés, conversations directes. Le compte modèle
 # y est invité (quelques communautés, deux groupes, des messages non lus).
-docker exec -i alumni-db psql -q -U root -d alumni_db -v compte_modele="$compte_modele" < "$dossier/donnees-demo-messagerie.sql"
+charger donnees-demo-messagerie.sql -v compte_modele="$compte_modele"
 # Images des publications et des événements (rejouable : seuls ceux sans image sont complétés).
-docker exec -i alumni-db psql -q -U root -d alumni_db < "$temporaire/photos-libres.sql"
+echo "  · photos-libres.sql"
+executer_sql < "$photos_libres"
+
 # Module stages : PDF de démonstration (CV, conventions signées, rapports) puis données (offres, stages…).
 pdfs="$temporaire/pdf"
 mkdir -p "$pdfs/documents/cv" "$pdfs/documents/conventions" "$pdfs/documents/rapports"
@@ -42,8 +73,39 @@ contenu_pdf() {
 for n in 101 102 103 104 105 106 107 108 109; do contenu_pdf "CV de demonstration" > "$pdfs/documents/cv/f0000000-0000-4000-8000-000000000$n.pdf"; done
 for n in 301 302 303; do contenu_pdf "Convention de stage signee - demonstration" > "$pdfs/documents/conventions/f0000000-0000-4000-8000-000000000$n.pdf"; done
 for n in 501 503; do contenu_pdf "Rapport de stage - demonstration" > "$pdfs/documents/rapports/f0000000-0000-4000-8000-000000000$n.pdf"; done
-tar -C "$pdfs" -cf - . | MSYS_NO_PATHCONV=1 docker exec -i alumni-api tar -C /data/alumni/photos -xf -
-docker exec -i alumni-db psql -q -v ON_ERROR_STOP=1 -U root -d alumni_db < "$dossier/donnees-demo-stages.sql"
+tar -C "$pdfs" -cf - . | deposer_fichiers
+charger donnees-demo-stages.sql
 # Enquêtes : questionnaires, campagnes dans tous les statuts, invitations, réponses, relances et notifications.
-docker exec -i alumni-db psql -q -v ON_ERROR_STOP=1 -U root -d alumni_db < "$dossier/donnees-demo-enquetes.sql"
+charger donnees-demo-enquetes.sql
+
+# Offres d'emploi : organismes manquants, puis offres gérées et relayées, candidatures, CV et signalements.
+charger donnees-demo-emploi-organismes.sql -v compte_modele="$compte_modele"
+node "$dossier/generer-sql-emploi.mjs" "$temporaire/emploi" "$compte_modele"
+echo "  · offres d'emploi (généré)"
+executer_sql < "$temporaire/emploi/donnees.sql"
+tar -C "$temporaire/emploi/fichiers" -cf - . | deposer_fichiers
+
+# Mobilités : offres des établissements partenaires, candidatures, mobilités sortantes et entrantes, historique.
+charger donnees-demo-mobilites.sql
+# Partenariats : conventions-cadres et accords de stage ou de mobilité dans tous les statuts, historique.
+charger donnees-demo-partenariats.sql
+# Compétences et langues de tous les membres, modération (signalements, blocages), journal de l'administration.
+charger donnees-demo-profils.sql
+charger donnees-demo-moderation.sql
+# Fiches de poste des offres de stage, historique des imports de CV, ciblage par filière d'une enquête.
+charger donnees-demo-complements.sql
+
+# PDF de toutes les pièces jointes déclarées ci-dessus (offres, candidatures, accords, conventions).
+echo "  · pièces jointes (PDF)"
+executer_sql -At -F $'\t' > "$temporaire/pieces.tsv" <<'SQL'
+select 'documents/offres', nom_stocke, nom_fichier from piece_jointe_offre where id::text like 'd3%'
+union all select 'documents/mobilites/offres', nom_stocke, nom_fichier from piece_jointe_offre_mobilite where id::text like 'd3%'
+union all select 'documents/mobilites/candidatures', nom_stocke, nom_fichier from piece_candidature_mobilite where id::text like 'd3%'
+union all select 'documents/partenariats/accords', nom_stocke, nom_fichier from piece_accord where id::text like 'd3%'
+union all select 'documents/partenariats/conventions', nom_stocke, nom_fichier from piece_convention_partenariat where id::text like 'd3%';
+SQL
+mkdir -p "$temporaire/pieces"
+node "$dossier/generer-pdf-pieces.mjs" "$temporaire/pieces" < "$temporaire/pieces.tsv" > /dev/null
+tar -C "$temporaire/pieces" -cf - . | deposer_fichiers
+
 echo "Données de démonstration chargées."
