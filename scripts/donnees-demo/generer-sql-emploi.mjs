@@ -164,7 +164,7 @@ geree({ org: 'Ciments de la Petite Côte', titre: 'Ingénieur·e maintenance él
   intro: 'Rejoignez l’équipe maintenance de la cimenterie de Bargny (fours, broyeurs, convoyeurs).', cands: [['a24', 'RECUE', 3], ['e15', 'RECUE', 2]] });
 geree({ org: 'Direction régionale de l’hydraulique', titre: 'Ingénieur·e hydraulicien·ne', type: 'FONCTION_PUBLIQUE', lieu: 'Kédougou', exp: 33, pub: 14, comp: ['Hydraulique', 'SIG'], fil: ['civil'],
   intro: 'Poste de la fonction publique : suivi des forages et des adductions d’eau de la région.', cands: [['a25', 'PRESELECTIONNEE', 12]] });
-geree({ org: 'Kër Data', titre: 'Mission freelance — tableau de bord Power BI', type: 'FREELANCE', lieu: 'Télétravail', exp: 12, pub: 2, comp: ['Power BI', 'SQL'],
+geree({ org: 'Saloum Analytics', titre: 'Mission freelance — tableau de bord Power BI', type: 'FREELANCE', lieu: 'Télétravail', exp: 12, pub: 2, comp: ['Power BI', 'SQL'],
   intro: 'Mission de 20 jours pour une ONG : un tableau de bord de suivi de programmes.', cands: [['alumni', 'RECUE', 1]] });
 geree({ org: 'AéroTech Ingénierie', titre: 'Ingénieur·e calcul de structures aéronautiques', type: 'CDI', lieu: 'Toulouse (France)', exp: 55, pub: 21, comp: ['Calcul de structures', 'Catia', 'Nastran'], fil: ['aero'],
   intro: 'Poste basé en France, visa pris en charge.', cands: [['a26', 'ENTRETIEN', 19], ['a27', 'NON_RETENUE', 18, { chemin: ['RECUE', 'NON_RETENUE'] }]] });

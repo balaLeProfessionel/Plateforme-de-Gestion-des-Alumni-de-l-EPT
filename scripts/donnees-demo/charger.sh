@@ -17,11 +17,14 @@ trap 'rm -rf "$temporaire"' EXIT
 if [ -n "${DOSSIER_FICHIERS:-}" ]; then
   executer_sql() { psql -q -v ON_ERROR_STOP=1 "$@"; }
   deposer_fichiers() { mkdir -p "$DOSSIER_FICHIERS" && tar -C "$DOSSIER_FICHIERS" -xf -; }
+  # Copie un fichier déjà déposé (chemins relatifs au dossier des fichiers) ; sans erreur si la source manque.
+  copier_fichier() { [ -f "$DOSSIER_FICHIERS/$1" ] && mkdir -p "$(dirname "$DOSSIER_FICHIERS/$2")" && cp "$DOSSIER_FICHIERS/$1" "$DOSSIER_FICHIERS/$2" || true; }
   export PSQL_COMMANDE="psql"
 else
   executer_sql() { docker exec -i alumni-db psql -q -v ON_ERROR_STOP=1 -U root -d alumni_db "$@"; }
   # MSYS_NO_PATHCONV : Git Bash (Windows) convertirait les chemins /data/… du conteneur en chemins Windows.
   deposer_fichiers() { MSYS_NO_PATHCONV=1 docker exec -i alumni-api tar -C /data/alumni/photos -xf -; }
+  copier_fichier() { MSYS_NO_PATHCONV=1 docker exec alumni-api sh -c 'cd /data/alumni/photos && [ -f "$1" ] && mkdir -p "$(dirname "$2")" && cp "$1" "$2" || true' _ "$1" "$2"; }
   export PSQL_COMMANDE="docker exec -i alumni-db psql -U root -d alumni_db"
 fi
 charger() { echo "  · $1"; executer_sql "${@:2}" < "$dossier/$1"; }
@@ -36,6 +39,9 @@ else
   python "$dossier/generer-visuels.py" "$temporaire" "$dossier/visuels-etendus.json" > /dev/null
   # Portrait du compte principal de la démonstration.
   python "$dossier/generer-visuels.py" "$temporaire" "$dossier/visuels-compte-principal.json" > /dev/null
+  # Logos des organismes ajoutés ensuite, et vrai logo de l'école (nom de fichier fixé dans donnees-demo-fonctions.sql).
+  python "$dossier/generer-visuels.py" "$temporaire" "$dossier/visuels-logos-complements.json" > /dev/null
+  cp "$dossier/logo-ept.jpg" "$temporaire/35da4dd0-04b7-5395-adbb-9bd1177610c3.jpg"
   # Photos de profil : visages générés par IA (personnes qui n'existent pas), voir preparer-visages.py.
   python "$dossier/poser-visages.py" "$temporaire" > /dev/null
   # Photos libres de droits (Wikimedia Commons) : remplacent les visuels dessinés des événements et illustrent
@@ -59,7 +65,9 @@ charger donnees-demo-publications.sql
 # Articles de fond et leur publication porteuse dans le fil.
 charger donnees-demo-articles.sql
 # Messagerie : communautés de ville, de secteur et d'intérêt, groupes privés, conversations directes. Le compte modèle
-# y est invité (quelques communautés, deux groupes, des messages non lus).
+# y est invité (quelques communautés, deux groupes, des messages non lus). Les communautés de promo sont créées avant
+# (dans la pile de démonstration, l'API a démarré avant l'arrivée des membres).
+charger donnees-demo-communautes.sql
 charger donnees-demo-messagerie.sql -v compte_modele="$compte_modele"
 # Images des publications et des événements (rejouable : seuls ceux sans image sont complétés).
 echo "  · photos-libres.sql"
@@ -101,6 +109,9 @@ charger donnees-demo-complements.sql
 # Tous les statuts possibles : stages (offres refusées, stages annulés, déclarations…), programmes de mentorat,
 # séances annulées, événements annulés, comptes suspendus, accord résilié, convention et mobilité annulées.
 charger donnees-demo-statuts.sql
+# Fonctions sans données jusqu'ici : fiches des organismes, équipe d'administration, journal, liens dans le fil,
+# pièces jointes de la messagerie, images des offres de stage, notifications de chaque type…
+charger donnees-demo-fonctions.sql
 # Photos de profil (visages générés, fichiers posés par poser-visages.py), une fois tous les membres créés.
 charger donnees-demo-visages.sql
 
@@ -114,10 +125,27 @@ union all select 'documents/rapports', fichier, nom_original from rapport_stage 
 union all select 'documents/mobilites/offres', nom_stocke, nom_fichier from piece_jointe_offre_mobilite where id::text like 'd3%'
 union all select 'documents/mobilites/candidatures', nom_stocke, nom_fichier from piece_candidature_mobilite where id::text like 'd3%'
 union all select 'documents/partenariats/accords', nom_stocke, nom_fichier from piece_accord where id::text like 'd3%'
-union all select 'documents/partenariats/conventions', nom_stocke, nom_fichier from piece_convention_partenariat where id::text like 'd3%';
+union all select 'documents/partenariats/conventions', nom_stocke, nom_fichier from piece_convention_partenariat where id::text like 'd3%'
+union all select 'messagerie', piece_jointe_fichier, piece_jointe_nom from messages where id::text like 'd3%' and piece_jointe_type = 'application/pdf';
 SQL
 mkdir -p "$temporaire/pieces"
 node "$dossier/generer-pdf-pieces.mjs" "$temporaire/pieces" < "$temporaire/pieces.tsv" > /dev/null
 tar -C "$temporaire/pieces" -cf - . | deposer_fichiers
+
+# Images reprises de photos d'événements déjà déposées : images des offres de stage, photos jointes aux messages.
+echo "  · images des offres et des messages"
+executer_sql -At -F $'\t' > "$temporaire/copies.tsv" <<'SQL'
+select 'evenements/' || split_part(url_image, '/', 4), 'offres/' || split_part(url_image, '/', 4)
+from offre_stage where url_image like '/api/offre-images/%'
+union all
+select 'evenements/' || split_part(e.url_image, '/', 4), 'messagerie/' || m.piece_jointe_fichier
+from (select piece_jointe_fichier, row_number() over (order by id) as rang from messages
+      where id::text like 'd3%' and piece_jointe_type like 'image/%') m
+join (select url_image, row_number() over (order by md5(url_image)) as rang from evenements
+      where url_image like '/api/evenement-images/%') e on e.rang = m.rang;
+SQL
+while IFS=$'\t' read -r source cible; do
+  [ -n "$source" ] && copier_fichier "$source" "$cible"
+done < "$temporaire/copies.tsv"
 
 echo "Données de démonstration chargées."

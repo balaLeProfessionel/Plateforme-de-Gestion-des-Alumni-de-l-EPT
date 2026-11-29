@@ -17,7 +17,7 @@ create function pg_temp.id(n int) returns uuid language sql as
 insert into convention_partenariat (id, organisme_id, objet, domaines, message, origine, statut, date_signature, date_debut, date_fin,
   motif_decision, resiliation_demandee_le, resiliation_demandee_par, date_effet_resiliation, alerte_expiration_envoyee,
   cree_par_id, creee_le, modifiee_le, version) values
- (pg_temp.id(101), pg_temp.org('Kër Data'), 'Convention-cadre de partenariat EPT – Kër Data',
+ (pg_temp.id(101), pg_temp.org('Saloum Analytics'), 'Convention-cadre de partenariat EPT – Saloum Analytics',
   'Stages, recrutement des diplômés, projets de fin d’études en science des données', null, 'ECOLE', 'ACTIVE',
   current_date - 600, current_date - 590, current_date + 1235, null, null, null, null, false,
   pg_temp.u('admin'), now() - interval '610 days', now() - interval '590 days', 2),
@@ -70,7 +70,7 @@ on conflict (id) do nothing;
 insert into accord_collaboration (id, organisme_id, convention_id, type, objet, description, nombre_places, propose_par, statut,
   date_debut, date_fin, motif_decision, resiliation_demandee_le, resiliation_demandee_par, date_effet_resiliation,
   cree_par_id, cree_le, modifie_le, version) values
- (pg_temp.id(201), pg_temp.org('Kër Data'), pg_temp.id(101), 'STAGE', 'Stages de fin d’études en science des données',
+ (pg_temp.id(201), pg_temp.org('Saloum Analytics'), pg_temp.id(101), 'STAGE', 'Stages de fin d’études en science des données',
   'Quatre places par an pour les DIC3 de GIT, encadrement par un ingénieur senior, gratification mensuelle.', 4, 'ECOLE', 'ACTIF',
   current_date - 300, current_date + 430, null, null, null, null, pg_temp.u('admin'), now() - interval '320 days', now() - interval '300 days', 2),
  (pg_temp.id(202), pg_temp.org('Institut d’études supérieures de Paris'), pg_temp.id(103), 'MOBILITE', 'Échanges et double diplôme en énergie',
@@ -115,7 +115,7 @@ on conflict do nothing;
 
 -- ---------- Pièces ----------
 insert into piece_convention_partenariat (id, convention_id, nom_fichier, nom_stocke, taille, deposee_par_organisme, ajoutee_par_id, ajoutee_le) values
- (pg_temp.id(301), pg_temp.id(101), 'Convention signée Kër Data.pdf', pg_temp.id(301) || '.pdf', 640, false, pg_temp.u('admin'), now() - interval '590 days'),
+ (pg_temp.id(301), pg_temp.id(101), 'Convention signée Saloum Analytics.pdf', pg_temp.id(301) || '.pdf', 640, false, pg_temp.u('admin'), now() - interval '590 days'),
  (pg_temp.id(302), pg_temp.id(102), 'Convention signée Teranga Télécom.pdf', pg_temp.id(302) || '.pdf', 640, false, pg_temp.u('admin'), now() - interval '1050 days'),
  (pg_temp.id(303), pg_temp.id(103), 'Accord-cadre signé.pdf', pg_temp.id(303) || '.pdf', 640, false, pg_temp.u('admin'), now() - interval '790 days'),
  (pg_temp.id(304), pg_temp.id(105), 'Présentation Baobab Énergie.pdf', pg_temp.id(304) || '.pdf', 640, true, pg_temp.u('baobab-energie'), now() - interval '3 days'),
@@ -133,7 +133,7 @@ select pg_temp.id(1000 + row_number() over (order by v.quand desc)::int), v.conv
 from (values
   (pg_temp.id(101), 'SAISIE', pg_temp.u('admin'), interval '610 days', null, null),
   (pg_temp.id(101), 'ACTIVATION', pg_temp.u('admin'), interval '590 days', null, null),
-  (pg_temp.id(101), 'AJOUT_PIECE', pg_temp.u('admin'), interval '590 days', 'Convention signée Kër Data.pdf', null),
+  (pg_temp.id(101), 'AJOUT_PIECE', pg_temp.u('admin'), interval '590 days', 'Convention signée Saloum Analytics.pdf', null),
   (pg_temp.id(102), 'SAISIE', pg_temp.u('admin'), interval '1060 days', null, null),
   (pg_temp.id(102), 'ACTIVATION', pg_temp.u('admin'), interval '1050 days', null, null),
   (pg_temp.id(103), 'SAISIE', pg_temp.u('admin'), interval '820 days', null, null),

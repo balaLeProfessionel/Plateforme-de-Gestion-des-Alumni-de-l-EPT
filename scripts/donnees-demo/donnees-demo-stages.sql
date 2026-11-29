@@ -105,7 +105,7 @@ values
    make_date(extract(year from current_date)::int - 1, 4, 15)::timestamp, make_date(extract(year from current_date)::int - 1, 3, 20)::timestamp, null, 0)
 on conflict do nothing;
 
--- 6. Stages : liste en préparation (Cap-Vert), stages confirmés (Baobab cette année, Kër Data l'an dernier),
+-- 6. Stages : liste en préparation (Cap-Vert), stages confirmés (Baobab cette année, Saloum Analytics l'an dernier),
 --    déclaration validée (Jàmm Pay, PFE en cours) et déclaration en attente.
 insert into stage (id, etudiant_id, organisme_id, organisme_propose, offre_id, candidature_id, type_stage, sujet, lieu, date_debut, date_fin,
   statut, encadrant_interne_id, tuteur_nom, tuteur_fonction, tuteur_email, tuteur_telephone, motif, cree_par_id, cree_le, confirme_le,
@@ -130,7 +130,7 @@ values
   ('d0000000-0000-4000-8000-000000000204', '6904214d-a1f0-5cf9-b47d-c8344e8ff2c0', '9a407d0c-7bf8-5252-8fdd-29fc61c80b63', null,
    'd0000000-0000-4000-8000-000000000005', 'd0000000-0000-4000-8000-000000000109', 'MAITRISE', 'Application de suivi des tickets clients', 'Dakar',
    make_date(extract(year from current_date)::int - 1, 6, 16), make_date(extract(year from current_date)::int - 1, 8, 29),
-   'CONFIRME', '5423dc6e-6e27-5e4f-8e0f-9abe99fc159c', 'Awa Ndiaye', 'Responsable produit', 'awa.ndiaye@kerdata.example.invalid', null,
+   'CONFIRME', '5423dc6e-6e27-5e4f-8e0f-9abe99fc159c', 'Awa Ndiaye', 'Responsable produit', 'awa.ndiaye@saloumanalytics.example.invalid', null,
    null, 'f7de9858-2346-53fe-a544-d2cc267a6f17', make_date(extract(year from current_date)::int - 1, 4, 28)::timestamp,
    make_date(extract(year from current_date)::int - 1, 5, 2)::timestamp, null, null, null, 0),
   ('d0000000-0000-4000-8000-000000000205', 'ef6c88cb-7f71-5f28-b013-f3dc3f90329a', 'ef43641a-d71b-5aee-ba0f-7725c094609d', null,

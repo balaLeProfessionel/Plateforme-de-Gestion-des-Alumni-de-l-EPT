@@ -6,12 +6,12 @@
 begin;
 
 insert into organisme (id, nom, type_organisme, secteur_activite, adresse, pays, statut_validation, etablissement_ept, description, date_creation)
-values ('9a407d0c-7bf8-5252-8fdd-29fc61c80b63', 'Kër Data', 'ENTREPRISE', 'Données et intelligence artificielle', 'Dakar, Plateau', 'Sénégal', 'ACTIF', false,
-  'Kër Data accueille régulièrement des stagiaires et des diplômés de l’EPT.', date '2015-01-01' + (487 * interval '1 day'))
+values ('9a407d0c-7bf8-5252-8fdd-29fc61c80b63', 'Saloum Analytics', 'ENTREPRISE', 'Données et intelligence artificielle', 'Dakar, Plateau', 'Sénégal', 'ACTIF', false,
+  'Saloum Analytics accueille régulièrement des stagiaires et des diplômés de l’EPT.', date '2015-01-01' + (487 * interval '1 day'))
 on conflict (id) do nothing;
 insert into utilisateur (id, email, email_verifie, password, doit_changer_mot_de_passe, nom, role, statut_compte, organisme_id, date_creation)
 select '457a91ad-b197-58e1-a26a-1134b376b601', 'kerdata@demo.ept-alumni.invalid', true, coalesce((select password from utilisateur where email = :'compte_modele'), '!'), false,
-  'Kër Data', 'ORGANISME', 'ACTIF', '9a407d0c-7bf8-5252-8fdd-29fc61c80b63', now()
+  'Saloum Analytics', 'ORGANISME', 'ACTIF', '9a407d0c-7bf8-5252-8fdd-29fc61c80b63', now()
 on conflict do nothing;
 insert into organisme (id, nom, type_organisme, secteur_activite, adresse, pays, statut_validation, etablissement_ept, description, date_creation)
 values ('ad907e30-c5ea-5d71-bcee-e646c8faba85', 'Baobab Énergie', 'ENTREPRISE', 'Énergies renouvelables', 'Thiès, Route de Mbour', 'Sénégal', 'ACTIF', false,
@@ -396,7 +396,7 @@ insert into participations_evenement (id, evenement_id, utilisateur_id, reponse,
 insert into participations_evenement (id, evenement_id, utilisateur_id, reponse, repondu_le) values ('1a12ee22-dd96-5f01-a02d-f92cdbe4f62f', '3f870157-716c-539e-a90f-6c9ebf273532', '0f494f58-6c35-57f1-b27c-9d4b676f3b63', 'PARTICIPERA', now()) on conflict do nothing;
 insert into participations_evenement (id, evenement_id, utilisateur_id, reponse, repondu_le) values ('c5ff7768-92fe-5cae-9847-9ebdf28b5262', '3f870157-716c-539e-a90f-6c9ebf273532', '51225c77-6d76-5efb-8d46-5e0ab767ae87', 'NE_PARTICIPERA_PAS', now()) on conflict do nothing;
 insert into evenements (id, titre, description, lieu, date_debut, date_fin, audience, nombre_places, officiel_ept, statut, organisateur_id, url_image, cree_le, modifie_le)
-values ('9938e3f0-5f5f-5f9d-97d9-981ccf9ae464', 'Hackathon IA et agriculture', 'Hackathon IA et agriculture. Un moment d’échange ouvert à la communauté EPT : retrouvez les diplômés, les étudiants et les partenaires de l’école autour d’un programme préparé par Fatou Diagne. Pensez à confirmer votre participation pour faciliter l’organisation.', 'Kër Data, Dakar Plateau',
+values ('9938e3f0-5f5f-5f9d-97d9-981ccf9ae464', 'Hackathon IA et agriculture', 'Hackathon IA et agriculture. Un moment d’échange ouvert à la communauté EPT : retrouvez les diplômés, les étudiants et les partenaires de l’école autour d’un programme préparé par Fatou Diagne. Pensez à confirmer votre participation pour faciliter l’organisation.', 'Saloum Analytics, Dakar Plateau',
   date_trunc('hour', now()) + interval '25 days' + interval '18 hours' - extract(hour from now()) * interval '1 hour',
   date_trunc('hour', now()) + interval '25 days' + interval '48 hours' - extract(hour from now()) * interval '1 hour',
   'TOUS', 80, false, 'PUBLIE', 'fd215a7e-7fbb-57c5-b04b-57f515003008', '/api/evenement-images/9938e3f0-5f5f-5f9d-97d9-981ccf9ae464.jpg', now(), now())

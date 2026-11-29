@@ -397,7 +397,7 @@ declare type_stage int;
 begin
   type_stage := case when classe = 'DIC3' then pg_temp.tirer(array[0, 2, 8, 1]) else pg_temp.tirer(array[3, 7, 0, 1]) end;
   perform pg_temp.choix(reponse, '@q3.1@', array[(array['@o3.1.1@','@o3.1.2@','@o3.1.3@','@o3.1.4@']::uuid[])[type_stage]]);
-  perform pg_temp.rq(reponse, '@q3.2@', p_texte => pg_temp.parmi(array['Sonatel', 'Senelec', 'Kër Data', 'Teranga Télécom',
+  perform pg_temp.rq(reponse, '@q3.2@', p_texte => pg_temp.parmi(array['Sonatel', 'Senelec', 'Saloum Analytics', 'Teranga Télécom',
     'Baobab Énergie', 'Eiffage Sénégal', 'Ciments du Sahel', 'Industries Chimiques du Sénégal', 'AéroTech Ingénierie',
     'Air Sénégal', 'Cap-Vert Construction', 'Wave Mobile Money', 'AGEROUTE', 'Laboratoire de l’EPT']));
   if not complete then return; end if;

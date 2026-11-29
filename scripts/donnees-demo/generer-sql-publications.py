@@ -54,7 +54,7 @@ PUBLICATIONS = [
      "La plateforme sera indisponible samedi de 7 h à 9 h pour une mise à jour. Les messages et publications en "
      "cours de rédaction seront conservés.", 70, None, "merci"),
     ("stage-kerdata", "fatou.diagne", "PUBLICATION", "TOUS", None,
-     "Kër Data recrute deux stagiaires data pour six mois à partir de janvier : nettoyage de données, tableaux de bord "
+     "Saloum Analytics recrute deux stagiaires data pour six mois à partir de janvier : nettoyage de données, tableaux de bord "
      "et premiers modèles de prévision. Profil GIT de 3e année idéalement. Envoyez-moi votre CV en message, je transmets "
      "directement à l'équipe.", 3, None, "offre"),
     ("retour-forum", "khady.sow", "PUBLICATION", "TOUS", None,
@@ -109,7 +109,7 @@ PUBLICATIONS = [
      "On monte une équipe pour le hackathon agritech du mois prochain : il nous manque un profil électronique et un "
      "profil design. Écrivez-moi si ça vous tente !", 22, None, "pratique"),
     ("mentorat-merci", "aminata.thiam", "PUBLICATION", "TOUS", None,
-     "Six mois de mentorat avec une alumni de Kër Data qui m'a aidée à choisir ma spécialité et à décrocher mon stage. "
+     "Six mois de mentorat avec une alumni de Saloum Analytics qui m'a aidée à choisir ma spécialité et à décrocher mon stage. "
      "Si vous hésitez à demander un mentor sur la plateforme : faites-le, ça change tout.", 40, None, "felicitations"),
     ("btp-securite", "ibrahima.gueye", "PUBLICATION", "TOUS", None,
      "Rappel utile pour les jeunes ingénieurs travaux : la sécurité sur chantier commence au planning. Un poste de "

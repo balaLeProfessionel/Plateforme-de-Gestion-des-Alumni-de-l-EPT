@@ -86,6 +86,8 @@ chargé dans cet ordre par `charger.sh` :
 | Modération, blocages, journal admin | `donnees-demo-moderation.sql` |
 | Fiches de poste des stages, imports de CV, ciblage d'enquête par filière | `donnees-demo-complements.sql` |
 | Tous les statuts possibles (stages, mentorat, événements, comptes, partenariats, mobilités) | `donnees-demo-statuts.sql` |
+| Fiches d'organisme, équipe d'administration, journal, liens dans le fil, pièces jointes de la messagerie, images des offres de stage, notifications de chaque type | `donnees-demo-fonctions.sql` |
+| Communautés de promo (avant la messagerie) | `donnees-demo-communautes.sql` |
 | Photos de profil | `donnees-demo-visages.sql` (et `visages/`) |
 
 **Photos de profil** : des visages photoréalistes de personnes qui n'existent pas (images générées par IA, jeu de
@@ -113,7 +115,12 @@ Pour ajouter un module :
 - ajouter une ligne `charger …` dans `charger.sh`.
 
 `demo.ps1 bilan` liste les tables encore vides : c'est souvent le signe d'un nouveau module de l'application sans
-données de démo.
+données de démo. Une table remplie peut aussi cacher une fonction sans données : une colonne toujours vide (pièce
+jointe, lien, motif…) ou une valeur d'enum du backend jamais utilisée. Quand le code évolue, comparer les enums
+`Statut*`, `Type*`, `Action*` du backend aux valeurs présentes en base.
+
+Après le chargement, `demo.ps1` **redémarre l'API** : c'est à son démarrage qu'elle range chaque membre dans ses
+communautés automatiques (promo, filière, promo × filière), et les membres n'existaient pas encore au premier.
 
 ## Fichiers de ce dossier
 

@@ -40,7 +40,7 @@ insert into adresses_fixes values
  ('ingenieurs-solidaires', 'contact@ingenieurs-solidaires.org'),
  ('institut-paris', 'relations.internationales@iesp-paris.fr'),
  ('jamm-pay', 'talents@jammpay.sn'),
- ('kerdata', 'jobs@kerdata.sn'),
+ ('kerdata', 'jobs@saloumanalytics.sn'),
  ('lumen-conseil', 'contact@lumen-conseil.sn'),
  ('mines-orientales', 'rh@mso-mines.sn'),
  ('sahel-agritech', 'hello@sahelagritech.com'),
@@ -100,7 +100,12 @@ update sollicitation_destinataire d set email = u.email
 from (select distinct on (organisme_id) organisme_id, email from utilisateur where organisme_id is not null
       order by organisme_id, date_creation) u
 where u.organisme_id = d.organisme_id and d.email like '%.invalid';
--- tuteurs de stage : « awa.ndiaye@kerdata.example.invalid » devient « awa.ndiaye@kerdata.sn » ;
+-- adresse de contact des fiches d'organisme : celle de leur compte ;
+update organisme o set email = u.email
+from (select distinct on (organisme_id) organisme_id, email from utilisateur where organisme_id is not null
+      order by organisme_id, date_creation) u
+where u.organisme_id = o.id and (o.email is null or o.email like '%.invalid');
+-- tuteurs de stage : « awa.ndiaye@saloumanalytics.example.invalid » devient « awa.ndiaye@saloumanalytics.sn » ;
 update stage set tuteur_email = replace(tuteur_email, '.example.invalid', '.sn') where tuteur_email like '%.example.invalid';
 -- étudiants entrants des établissements partenaires : adresse étudiante du domaine de leur établissement
 -- (« etu.iesp-paris.fr »), ou tirée de son nom s'il n'a pas de compte.

@@ -54,6 +54,11 @@ case "${1:-reinitialiser}" in
     compose --profile chargeur build visuels chargeur
     compose --profile chargeur run --rm visuels
     compose --profile chargeur run --rm --no-deps chargeur
+    # L'API range chaque membre dans ses communautés automatiques (promo, filière) au démarrage : on la redémarre
+    # maintenant que les membres sont là, puis on pose la photo des communautés qu'elle vient de créer.
+    echo "Redémarrage de l'API (communautés de promo et de filière)…"
+    compose restart api
+    MSYS_NO_PATHCONV=1 compose --profile chargeur run --rm --no-deps chargeur bash /demo/chargeur/apres-redemarrage.sh
     comptes ;;
   demarrer) arreter_developpement; compose up -d db api web; comptes ;;
   arreter) compose stop ;;

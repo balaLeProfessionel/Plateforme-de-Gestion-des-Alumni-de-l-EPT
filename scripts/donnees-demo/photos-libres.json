@@ -474,5 +474,358 @@
   "licence": "Public domain",
   "alt": "Robot à chenilles posé sur une grille",
   "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Inukton_Pipeline_Robot_%2815524584490%29.jpg/1280px-Inukton_Pipeline_Robot_%2815524584490%29.jpg"
+ },
+ "communaute:ville-dakar": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Senegal_624.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Senegal_624.jpg",
+  "auteur": "Arensond",
+  "licence": "Public domain",
+  "alt": "Vue sur les toits de Dakar",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Senegal_624.jpg/1280px-Senegal_624.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Alumni EPT à Dakar"
+  ]
+ },
+ "communaute:ville-petite-cote": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Champ_%C3%A0_Mbour_au_S%C3%A9n%C3%A9gal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Champ_%C3%A0_Mbour_au_S%C3%A9n%C3%A9gal.jpg",
+  "auteur": "Jackson yv",
+  "licence": "CC0",
+  "alt": "Baobab au bord d’un champ irrigué",
+  "miniature": "https://upload.wikimedia.org/wikipedia/commons/3/33/Champ_%C3%A0_Mbour_au_S%C3%A9n%C3%A9gal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "conversations": [
+   "EPT Petite-Côte et Sud"
+  ]
+ },
+ "communaute:ville-canada": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Montreal_Skyline_from_Mont_Royal_50mm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Montreal_Skyline_from_Mont_Royal_50mm.jpg",
+  "auteur": "Wilfredor",
+  "licence": "CC0",
+  "alt": "Panorama de Montréal",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Montreal_Skyline_from_Mont_Royal_50mm.jpg/1280px-Montreal_Skyline_from_Mont_Royal_50mm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "EPT au Canada"
+  ]
+ },
+ "communaute:ville-maroc": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/%D9%81%D8%B3%D9%8A%D9%81%D8%B3%D8%A7%D8%A1_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B3%D9%86_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%B3%D9%8A%D9%81%D8%B3%D8%A7%D8%A1_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B3%D9%86_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.jpg",
+  "auteur": "Sakina Ben",
+  "licence": "CC0",
+  "alt": "Mosaïque de zellige",
+  "miniature": "https://upload.wikimedia.org/wikipedia/commons/3/37/%D9%81%D8%B3%D9%8A%D9%81%D8%B3%D8%A7%D8%A1_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B3%D9%86_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "conversations": [
+   "EPT au Maroc"
+  ]
+ },
+ "communaute:ville-france": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Paris_skyline%2C_summer_of_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_skyline,_summer_of_2023.jpg",
+  "auteur": "Dazaikrosan48",
+  "licence": "CC0",
+  "alt": "Toits de Paris et tour Eiffel",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Paris_skyline%2C_summer_of_2023.jpg/1280px-Paris_skyline%2C_summer_of_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "EPT en France"
+  ]
+ },
+ "communaute:ville-abidjan": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Abidjan_Marcory.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Abidjan_Marcory.png",
+  "auteur": "ព្រះមហាក្សត្ររាជ",
+  "licence": "CC0",
+  "alt": "Vue aérienne d’Abidjan et de la lagune",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Abidjan_Marcory.png/1280px-Abidjan_Marcory.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "EPT à Abidjan"
+  ]
+ },
+ "communaute:ville-thies": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Thi%C3%A8s-La_Gare_%28AOF%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Thi%C3%A8s-La_Gare_(AOF).jpg",
+  "auteur": "François-Edmond Fortier (1862-1928)",
+  "licence": "Public domain",
+  "alt": "Carte postale ancienne de la gare de Thiès",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Thi%C3%A8s-La_Gare_%28AOF%29.jpg/1280px-Thi%C3%A8s-La_Gare_%28AOF%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "EPT à Thiès"
+  ]
+ },
+ "communaute:secteur-aero": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Caradonna_Aviation_Aircraft_Maintenance_hangars%2C_Southbridge_Airport_2026-08-29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Caradonna_Aviation_Aircraft_Maintenance_hangars,_Southbridge_Airport_2026-08-29.jpg",
+  "auteur": "Peter Cooper Jr.",
+  "licence": "CC0",
+  "alt": "Hangars d’aviation",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Caradonna_Aviation_Aircraft_Maintenance_hangars%2C_Southbridge_Airport_2026-08-29.jpg/1280px-Caradonna_Aviation_Aircraft_Maintenance_hangars%2C_Southbridge_Airport_2026-08-29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Aéronautique"
+  ]
+ },
+ "communaute:secteur-btp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/2005%2C_Amsterdam_photo_of_a_view_over_the_construction_site_Oosterdokseiland%2C_seen_from_the_CS_Post_building._To_the_left_the_curving_river_IJ._City_photography_of_The_Netherlands_by_Fons_Heijnsbroek_-_free_download_photo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:2005,_Amsterdam_photo_of_a_view_over_the_construction_site_Oosterdokseiland,_seen_from_the_CS_Post_building._To_the_left_the_curving_river_IJ._City_photography_of_The_Netherlands_by_Fons_Heijnsbroek_-_free_download_photo.jpg",
+  "auteur": "Fons Heijnsbroek",
+  "licence": "CC0",
+  "alt": "Grue sur un chantier en ville",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2005%2C_Amsterdam_photo_of_a_view_over_the_construction_site_Oosterdokseiland%2C_seen_from_the_CS_Post_building._To_the_left_the_curving_river_IJ._City_photography_of_The_Netherlands_by_Fons_Heijnsbroek_-_free_download_photo.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "BTP et infrastructures"
+  ]
+ },
+ "communaute:secteur-industrie": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/JFC-UA_to_transfer_ETU_resupply_mission_to_World_Food_Program_141126-A-CG673-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:JFC-UA_to_transfer_ETU_resupply_mission_to_World_Food_Program_141126-A-CG673-002.jpg",
+  "auteur": "Sgt. Matthew Britton",
+  "licence": "Public domain",
+  "alt": "Entrepôt industriel",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/JFC-UA_to_transfer_ETU_resupply_mission_to_World_Food_Program_141126-A-CG673-002.jpg/1280px-JFC-UA_to_transfer_ETU_resupply_mission_to_World_Food_Program_141126-A-CG673-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Industrie et supply chain"
+  ]
+ },
+ "communaute:secteur-numerique": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Data_center_roof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg",
+  "auteur": "Rsparks3",
+  "licence": "CC0",
+  "alt": "Centre de données vu d’en haut",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Data_center_roof.jpg/1280px-Data_center_roof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Numérique et télécoms"
+  ]
+ },
+ "communaute:secteur-energie": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Solar_panels_%2848306990857%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Solar_panels_(48306990857).jpg",
+  "auteur": "U.S. Fish and Wildlife Service - Midwest Region",
+  "licence": "Public domain",
+  "alt": "Panneaux solaires",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Solar_panels_%2848306990857%29.jpg/1280px-Solar_panels_%2848306990857%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Énergie et solaire"
+  ]
+ },
+ "communaute:interet-cyber": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Cybersecurity.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Cybersecurity.png",
+  "auteur": "jaydeep_",
+  "licence": "CC0",
+  "alt": "Cadenas sur un circuit imprimé",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Cybersecurity.png/1280px-Cybersecurity.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Cybersécurité"
+  ]
+ },
+ "communaute:interet-data": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Fritz%21Box_Fon_WLAN_7270_v3_Details_2012-10-14-0778.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Fritz!Box_Fon_WLAN_7270_v3_Details_2012-10-14-0778.jpg",
+  "auteur": "Slick",
+  "licence": "CC0",
+  "alt": "Circuit imprimé",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Fritz%21Box_Fon_WLAN_7270_v3_Details_2012-10-14-0778.jpg/1280px-Fritz%21Box_Fon_WLAN_7270_v3_Details_2012-10-14-0778.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Data et IA"
+  ]
+ },
+ "communaute:interet-foot": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Adidas_soccer_ball_on_a_grass_pitch_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Adidas_soccer_ball_on_a_grass_pitch_(Unsplash).jpg",
+  "auteur": "Peter Glaser baraida",
+  "licence": "CC0",
+  "alt": "Ballon de football sur la pelouse",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Adidas_soccer_ball_on_a_grass_pitch_%28Unsplash%29.jpg/1280px-Adidas_soccer_ball_on_a_grass_pitch_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "EPT Football Club"
+  ]
+ },
+ "communaute:interet-femmes": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Hard_hat_20111111.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Hard_hat_20111111.jpg",
+  "auteur": "Batholith (talk)",
+  "licence": "Public domain",
+  "alt": "Casque de chantier jaune",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hard_hat_20111111.jpg/1280px-Hard_hat_20111111.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Femmes ingénieures EPT"
+  ]
+ },
+ "communaute:interet-masters": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Bookshelves_in_Hove_Library_2025-08-20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Bookshelves_in_Hove_Library_2025-08-20.jpg",
+  "auteur": "Andy Li",
+  "licence": "CC0",
+  "alt": "Rayonnages d’une bibliothèque",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Bookshelves_in_Hove_Library_2025-08-20.jpg/1280px-Bookshelves_in_Hove_Library_2025-08-20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Masters, concours et mobilité"
+  ]
+ },
+ "communaute:interet-mentors": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Gold-Silver_Chess_Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Gold-Silver_Chess_Set.jpg",
+  "auteur": "The People's Internet",
+  "licence": "CC0",
+  "alt": "Pièces d’échecs",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Gold-Silver_Chess_Set.jpg/1280px-Gold-Silver_Chess_Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Mentors EPT",
+   "Mentors du programme orientation"
+  ]
+ },
+ "communaute:interet-offres": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/EFTA00002464_-_Cluttered_office_desk_with_a_laptop_notebooks_papers_and_a_microwave_on_top_of_a_small_refrigerator.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:EFTA00002464_-_Cluttered_office_desk_with_a_laptop_notebooks_papers_and_a_microwave_on_top_of_a_small_refrigerator.jpg",
+  "auteur": "Federal Bureau of Investigation",
+  "licence": "Public domain",
+  "alt": "Bureau avec ordinateur portable",
+  "miniature": "https://upload.wikimedia.org/wikipedia/commons/3/34/EFTA00002464_-_Cluttered_office_desk_with_a_laptop_notebooks_papers_and_a_microwave_on_top_of_a_small_refrigerator.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "conversations": [
+   "Offres de stage et d’emploi"
+  ]
+ },
+ "communaute:filiere-aero": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Jet_engine_turbine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Jet_engine_turbine.JPG",
+  "auteur": "Dtom",
+  "licence": "Public domain",
+  "alt": "Entrée d’air d’un réacteur",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Jet_engine_turbine.JPG/1280px-Jet_engine_turbine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Génie Aéronautique et Aérospatial%"
+  ]
+ },
+ "communaute:filiere-civil": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Amsterdam_photo_of_construction_cranes_2016%2C_free_download%3B_view_on_the_construction_sites_of_the_future_Pontsteiger_and_residential_area_Houthavens._Fons_Heijnsbroek%2C_street_photography_of_The_Netherlands_in_high_resolution%3B_free_image.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_photo_of_construction_cranes_2016,_free_download;_view_on_the_construction_sites_of_the_future_Pontsteiger_and_residential_area_Houthavens._Fons_Heijnsbroek,_street_photography_of_The_Netherlands_in_high_resolution;_free_image.tif",
+  "auteur": "Fons Heijnsbroek",
+  "licence": "CC0",
+  "alt": "Grues sur un chantier portuaire",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Amsterdam_photo_of_construction_cranes_2016%2C_free_download%3B_view_on_the_construction_sites_of_the_future_Pontsteiger_and_residential_area_Houthavens._Fons_Heijnsbroek%2C_street_photography_of_The_Netherlands_in_high_resolution%3B_free_image.tif/lossy-page1-1280px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Génie Civil%"
+  ]
+ },
+ "communaute:filiere-industriel": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Robot_arm_handles_an_assay_plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Robot_arm_handles_an_assay_plate.jpg",
+  "auteur": "National Institute of Allergy and Infectious Diseases",
+  "licence": "Public domain",
+  "alt": "Bras robotisé industriel",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Robot_arm_handles_an_assay_plate.jpg/1280px-Robot_arm_handles_an_assay_plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Génie Industriel%"
+  ]
+ },
+ "communaute:filiere-git": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Fujikura_optic_fiber_at_Science_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Fujikura_optic_fiber_at_Science_Museum.jpg",
+  "auteur": "Syced",
+  "licence": "CC0",
+  "alt": "Câbles de fibre optique",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Fujikura_optic_fiber_at_Science_Museum.jpg/1280px-Fujikura_optic_fiber_at_Science_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Génie Informatique et Télécommunications%"
+  ]
+ },
+ "communaute:filiere-gem": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg",
+  "auteur": "Novoklimov",
+  "licence": "CC0",
+  "alt": "Transformateur d’un poste électrique",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg/1280px-High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Génie Électromécanique%"
+  ]
+ },
+ "communaute:promo": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Graduation-cap-g6c3c0e4d0_1920.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Graduation-cap-g6c3c0e4d0_1920.jpg",
+  "auteur": "McElspeth",
+  "licence": "CC0",
+  "alt": "Toques de diplômés",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Graduation-cap-g6c3c0e4d0_1920.jpg/1280px-Graduation-cap-g6c3c0e4d0_1920.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Promo %"
+  ]
+ },
+ "communaute:groupe-pont": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Parkwegbrug_in_Heverlee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Parkwegbrug_in_Heverlee.jpg",
+  "auteur": "Landolso",
+  "licence": "CC0",
+  "alt": "Pont routier moderne",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Parkwegbrug_in_Heverlee.jpg/1280px-Parkwegbrug_in_Heverlee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Projet pont Diamniadio"
+  ]
+ },
+ "communaute:groupe-ctf": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/CSS_code_on_a_screen_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+  "auteur": "Sai Kiran Anagani _imkiran",
+  "licence": "CC0",
+  "alt": "Code sur un écran",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/CSS_code_on_a_screen_%28Unsplash%29.jpg/1280px-CSS_code_on_a_screen_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Équipe CTF EPT"
+  ]
+ },
+ "communaute:groupe-agritech": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Drip_emitter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Drip_emitter.jpg",
+  "auteur": "Alan.ca",
+  "licence": "Public domain",
+  "alt": "Goutteur d’irrigation",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drip_emitter.jpg/1280px-Drip_emitter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Équipe Sahel Agritech"
+  ]
+ },
+ "communaute:groupe-pfe": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Offshore_wind_turbines_with_helicopter_pads.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Offshore_wind_turbines_with_helicopter_pads.webp",
+  "auteur": "Wikideas1",
+  "licence": "CC0",
+  "alt": "Éolienne",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Offshore_wind_turbines_with_helicopter_pads.webp/1280px-Offshore_wind_turbines_with_helicopter_pads.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "PFE maintenance prédictive"
+  ]
+ },
+ "communaute:groupe-canada": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Rue_Ontario_at_night_in_the_snow%2C_Montreal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Rue_Ontario_at_night_in_the_snow,_Montreal.jpg",
+  "auteur": "Wilfredor",
+  "licence": "CC0",
+  "alt": "Rue de Montréal sous la neige",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Rue_Ontario_at_night_in_the_snow%2C_Montreal.jpg/1280px-Rue_Ontario_at_night_in_the_snow%2C_Montreal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "conversations": [
+   "Arrivants Canada 2026"
+  ]
+ },
+ "communaute:groupe-revisions": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Giuseppe_Maria_Crespi_-_Bookshelves_-_WGA05755.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Giuseppe_Maria_Crespi_-_Bookshelves_-_WGA05755.jpg",
+  "auteur": "Giuseppe Maria Crespi",
+  "licence": "Public domain",
+  "alt": "Bibliothèque ancienne",
+  "miniature": "https://upload.wikimedia.org/wikipedia/commons/7/75/Giuseppe_Maria_Crespi_-_Bookshelves_-_WGA05755.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "conversations": [
+   "Révisions GIT 2028"
+  ]
+ },
+ "communaute:groupe-gala": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/The_city%27s_Dancing_Assembly_held_weekly_balls_in_the_second_floor_ballroom._%286e689bb7-5c46-4cf0-840b-f149f3d3ebcb%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:The_city%27s_Dancing_Assembly_held_weekly_balls_in_the_second_floor_ballroom._(6e689bb7-5c46-4cf0-840b-f149f3d3ebcb).jpg",
+  "auteur": "NPS photo",
+  "licence": "Public domain",
+  "alt": "Salle de réception éclairée par des lustres",
+  "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/The_city%27s_Dancing_Assembly_held_weekly_balls_in_the_second_floor_ballroom._%286e689bb7-5c46-4cf0-840b-f149f3d3ebcb%29.jpg/1280px-The_city%27s_Dancing_Assembly_held_weekly_balls_in_the_second_floor_ballroom._%286e689bb7-5c46-4cf0-840b-f149f3d3ebcb%29.jpg",
+  "conversations": [
+   "Organisation du gala EPT"
+  ]
  }
 }

@@ -36,7 +36,7 @@ insert into formation (id, utilisateur_id, organisme_id, libelle, type_formation
 on conflict (id) do nothing;
 
 insert into experience_professionelle (id, utilisateur_id, organisme_id, poste, type_contrat, date_debut, date_fin, est_stage, est_valide, description) values
- ('d3000000-0000-4000-8000-000000000021', 'd3000000-0000-4000-8000-000000000001', (select id from organisme where nom = 'Kër Data'),
+ ('d3000000-0000-4000-8000-000000000021', 'd3000000-0000-4000-8000-000000000001', (select id from organisme where nom = 'Saloum Analytics'),
   'Stage de fin d’études — Science des données', 'STAGE', date '2016-02-01', date '2016-07-15', true, true,
   'Modèle de détection de transactions suspectes sur six mois d’historique ; tableau de bord de suivi pour l’équipe conformité.'),
  ('d3000000-0000-4000-8000-000000000022', 'd3000000-0000-4000-8000-000000000001', (select id from organisme where nom = 'Teranga Télécom'),

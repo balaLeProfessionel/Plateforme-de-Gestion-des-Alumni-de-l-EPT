@@ -68,7 +68,7 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
   - `admin@demo.ept-alumni.invalid` devient super administrateur (responsabilité Stages comprise) ;
   - tous les étudiants de démonstration reçoivent une classe ; Aminata Thiam est doctorante (stage de recherche) ;
   - Ousmane Badji est chef du département Génie Électromécanique ; Abdoulaye Sow et Pierre Mendy encadrent des stages ;
-  - offres : PFE et maîtrise de Kër Data, alternance de Teranga Télécom, stage ouvrier de Cap-Vert Construction
+  - offres : PFE et maîtrise de Saloum Analytics, alternance de Teranga Télécom, stage ouvrier de Cap-Vert Construction
     (candidatures closes, liste définitive en préparation), maîtrise de Baobab Énergie (liste publiée), PFE de Sahel
     AgriTech à vérifier ;
   - stages à chaque étape : convention, évaluation et rapport complets (Coumba Diagne, Yacine Diouf l'an dernier),
@@ -116,6 +116,17 @@ scripts/donnees-demo/charger.sh adresse.du.compte@modele
   annulées. Divers : événements annulés, article en brouillon et supprimé, comptes suspendus, accord résilié,
   convention annulée, mobilité annulée. Les statuts possibles sont ceux des enums `Statut*` du backend : quand un
   statut est ajouté au code, ajouter ici une ligne qui l'illustre.
+- Communautés de promo (`donnees-demo-communautes.sql`, avant la messagerie) : l'application crée les communautés
+  automatiques au démarrage ; dans la pile de démonstration, les membres arrivent après. Ce fichier crée les
+  communautés de promo (même clé que l'application) pour y écrire les discussions ; `demo.ps1` redémarre ensuite
+  l'API, qui y range tous les membres et crée les communautés de filière.
+- Fonctions (`donnees-demo-fonctions.sql`) : ce qu'aucun module ne montrait. Fiches complètes des organismes
+  (secteur, statut juridique, effectif, téléphone, adresse) et un organisme suspendu ; deux administrateurs aux
+  responsabilités limitées (stages et partenariats ; communication) ; journal avec toutes les actions ; motifs
+  d'annulation des mentorats ; aperçus de liens dans le fil ; déclarations de situation reportées ; licences et
+  mastères ; séminaires ; offre de stage de recherche ; images des offres de stage ; résiliation à l'initiative de
+  l'école ; historiques complets ; pièces jointes (PDF et photos) dans la messagerie ; **notifications de chaque
+  type** (compte, emploi, événement, mentorat, message, mobilité, partenariat), tirées des données.
 - Photos de profil (`visages/`, `visages.json`, `donnees-demo-visages.sql`) : visages photoréalistes de personnes
   **qui n'existent pas**, générés par IA. Ils viennent du jeu de données SFHQ-T2I (David Beniaguev, licence MIT,
   https://github.com/SelfishGene/SFHQ-T2I-dataset), échantillon publié sur Hugging Face
