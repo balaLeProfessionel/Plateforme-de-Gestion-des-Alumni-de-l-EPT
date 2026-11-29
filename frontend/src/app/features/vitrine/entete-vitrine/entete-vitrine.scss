@@ -81,6 +81,10 @@
 
 .compte { display: flex; align-items: center; gap: 0.5rem; }
 
+/* Sous 360 px, le bouton de thème ne laisse plus la place au libellé : l'icône seule reste visible,
+   le texte reste lu par les lecteurs d'écran. */
+.texte-connexion { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Barre sombre : les variables héritées éclaircissent l'icône du bouton partagé. */
 .theme-barre {
   --ept-primary: var(--ept-text-on-dark);
@@ -225,7 +229,7 @@
 }
 
 @include a-partir-de(telephone) {
-  .nom-marque { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .nom-marque, .texte-connexion { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 }
 
 @include a-partir-de(tablette) {
